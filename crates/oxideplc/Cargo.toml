@@ -1,0 +1,16 @@
+[package]
+name = "oxideplc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license = "MIT"
+
+[lints]
+workspace = true
+
+[dependencies]
+oxideplc-macros = { path = "../oxideplc-macros" }
+
+[dev-dependencies]
+oxide-compiler = { path = "../oxide-compiler" }

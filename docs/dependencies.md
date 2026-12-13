@@ -1,0 +1,75 @@
+# Dependencies and licensing
+
+The workspace uses stable Rust 1.95 or newer, edition 2024 and Cargo resolver 3.
+All six first-party packages are nonpublishable (`publish = false`). First-party
+license scopes are [GPL Community tools and MIT application-facing support](../LICENSING.md).
+[Third-party notices](../THIRD_PARTY_NOTICES.md) record separate dependency grants.
+
+## Dependency roles
+
+| Dependency family | Purpose |
+| --- | --- |
+| syn / proc-macro2 | Standard Rust syntax and source spans; semantic validation remains first-party |
+| clap / derive support | CLI argument parsing |
+| serde / serde_json / derive support | Explicit structured reports and Cargo metadata handling |
+| cargo_metadata / camino and supporting types | Trusted offline no-deps Cargo project discovery |
+| Standard library | File/process boundaries, synchronization, deterministic output and test assertions |
+
+Cargo.lock records the exact registry graph and checksums, including target-specific
+transitive dependencies. Use `cargo tree --workspace --locked` to inspect the
+current graph. Derive macros and dependency build scripts execute only during
+trusted native builds, never from PLC compiler input. Cargo/toolchain/configuration
+and wrappers are trusted tooling, not a sandbox.
+
+## Maintenance policy
+
+For dependency changes, review necessity, maintenance, compatible stable/MSRV,
+checksums, licenses/notices and build-script/proc-macro behavior. Prefer existing
+standard-library or workspace capabilities where sufficient. Use the committed
+lockfile for tests and builds; do not silently loosen versions to bypass a failure.
+Run `cargo audit --deny warnings` with a current RustSec database when the tool is
+installed, and record its actual result. An advisory scan is dated evidence, not
+proof against unknown vulnerabilities.
+
+Selected notices use MIT where the published alternatives permit it; unicode-ident
+also has a Unicode-3.0 obligation. Recheck the exact selected package license files
+when changing dependencies and retain applicable notices in any approved artifact.
+Future commercial terms, names and distribution remain owner decisions.
+
+Development tools use the nonpublishable `xtask` Rust package and Node for extension
+checks; Python and pip/npm dependencies are not needed. An external
+ST development validator is optional, not a product dependency or bundled binary.
+Its unresolved advisory limits remain documented in [the ST guide](iec-st.md).
+
+
+## Rust development harness dependencies
+
+`xtask` reuses clap and serde_json. Its additional dependencies are confined to
+trusted local development tooling; compiler/product packages do not depend on them:
+
+| Package (locked) | Decision |
+| --- | --- |
+| sha2 0.11.3 | RustCrypto SHA-256 for provenance and output identity; default features disabled to omit unused OID support. MIT selected; MSRV 1.88. |
+| tempfile 3.27.0 | RAII temporary capture files and disposable projects/profiles; avoids output-pipe deadlocks and hand-written temporary name handling. MIT selected; MSRV 1.63. |
+| wait4 0.2.0 | Safe API over per-child Unix wait4 and Windows retained-handle PeakWorkingSetSize. MIT; MSRV 1.95. Exact pin because process lifecycle/accounting is methodology-critical. Source reviewed for specific-child reaping, EINTR handling, Darwin/Linux unit conversion and Windows handle lifetime. Zero/unavailable counters remain unavailable; unsupported platforms do not use cumulative fallback accounting. |
+
+These actively published registry versions and their manifests/source were reviewed
+on 2026-12-13. `wait4` is a small, less widely used dependency: retain its focused
+allocation-isolation and timeout tests when updating. No first-party unsafe code
+is introduced; dependencies encapsulate platform FFI as the standard library does.
+The locked added transitive graph selects MIT grants, including platform-specific
+packages; its full texts are in the third-party notices. Registry checksums are
+locked. cpufeatures, getrandom, libc and rustix run trusted dependency build scripts
+for platform/configuration detection, not PLC input. No new input macros, network
+calls or tool downloads occur in harness commands. Cargo can fetch dependencies
+when building the trusted harness; use `cargo --offline xtask ...` with cached
+packages when an entirely offline invocation is required.
+
+Unit/methodology tests run in ordinary workspace CI on Linux, macOS and Windows.
+Actual rust-analyzer and VS Code host checks remain explicit commands requiring
+installed executables; automated framing tests are not evidence of an editor run.
+
+On 2026-12-13, `cargo audit --deny warnings` passed for this migration's lockfile:
+zero advisories and warnings, RustSec database commit
+`9af89d8dc6de67777f9d58b78106c8add835ea2b` (updated 2026-12-11).
+This is dated dependency evidence, not release authorization.

@@ -1,0 +1,32 @@
+ON_DELAY Ton PT=5ms
+t=0 IN=false Q=false ET=0
+t=10 IN=true Q=false ET=0
+t=14 IN=true Q=false ET=4
+t=15 IN=true Q=true ET=5
+t=20 IN=false Q=false ET=0
+t=20 IN=true Q=false ET=0
+t=25 IN=true Q=true ET=5
+OFF_DELAY Tof PT=5ms
+t=0 IN=false Q=false ET=0
+t=1 IN=true Q=true ET=0
+t=2 IN=false Q=true ET=0
+t=6 IN=false Q=true ET=4
+t=7 IN=false Q=false ET=5
+t=8 IN=true Q=true ET=0
+t=9 IN=false Q=true ET=0
+t=10 IN=true Q=true ET=0
+t=11 IN=false Q=true ET=0
+t=16 IN=false Q=false ET=5
+PULSE Tp PT=5ms
+t=0 IN=false Q=false ET=0
+t=1 IN=true Q=true ET=0
+t=2 IN=false Q=true ET=1
+t=3 IN=true Q=true ET=2
+t=6 IN=true Q=false ET=5
+t=7 IN=true Q=false ET=5
+t=8 IN=false Q=false ET=0
+t=9 IN=true Q=true ET=0
+t=10 IN=false Q=true ET=1
+t=14 IN=true Q=true ET=0
+t=19 IN=false Q=false ET=0
+t=20 IN=true Q=true ET=0

@@ -1,0 +1,44 @@
+UP Ctu PV=2
+CU=false CD=false R=false LD=false CV=0 QU=false QD=true
+CU=true CD=false R=false LD=false CV=1 QU=false QD=false
+CU=true CD=false R=false LD=false CV=1 QU=false QD=false
+CU=false CD=false R=false LD=false CV=1 QU=false QD=false
+CU=true CD=false R=false LD=false CV=2 QU=true QD=false
+CU=false CD=false R=false LD=false CV=2 QU=true QD=false
+CU=true CD=false R=false LD=false CV=3 QU=true QD=false
+CU=true CD=false R=true LD=false CV=0 QU=false QD=true
+CU=true CD=false R=true LD=false CV=0 QU=false QD=true
+CU=true CD=false R=false LD=false CV=0 QU=false QD=true
+CU=false CD=false R=false LD=false CV=0 QU=false QD=true
+CU=true CD=false R=false LD=false CV=1 QU=false QD=false
+DOWN Ctd PV=2
+CU=false CD=false R=false LD=false CV=0 QU=false QD=true
+CU=false CD=true R=false LD=true CV=2 QU=true QD=false
+CU=false CD=true R=false LD=true CV=2 QU=true QD=false
+CU=false CD=true R=false LD=false CV=2 QU=true QD=false
+CU=false CD=false R=false LD=false CV=2 QU=true QD=false
+CU=false CD=true R=false LD=false CV=1 QU=false QD=false
+CU=false CD=true R=false LD=false CV=1 QU=false QD=false
+CU=false CD=false R=false LD=false CV=1 QU=false QD=false
+CU=false CD=true R=false LD=false CV=0 QU=false QD=true
+CU=false CD=false R=false LD=false CV=0 QU=false QD=true
+CU=false CD=true R=false LD=false CV=-1 QU=false QD=true
+UP_DOWN Ctud PV=2
+CU=false CD=false R=false LD=false CV=0 QU=false QD=true
+CU=false CD=false R=false LD=true CV=2 QU=true QD=false
+CU=false CD=false R=false LD=false CV=2 QU=true QD=false
+CU=true CD=true R=false LD=false CV=2 QU=true QD=false
+CU=true CD=false R=false LD=false CV=2 QU=true QD=false
+CU=true CD=true R=false LD=false CV=1 QU=false QD=false
+CU=false CD=false R=false LD=false CV=1 QU=false QD=false
+CU=true CD=false R=false LD=false CV=2 QU=true QD=false
+CU=false CD=false R=false LD=false CV=2 QU=true QD=false
+CU=true CD=true R=true LD=true CV=0 QU=false QD=true
+CU=true CD=true R=false LD=true CV=2 QU=true QD=false
+CU=true CD=true R=false LD=false CV=2 QU=true QD=false
+CU=false CD=false R=false LD=false CV=2 QU=true QD=false
+CU=false CD=true R=false LD=false CV=1 QU=false QD=false
+CU=false CD=false R=false LD=false CV=1 QU=false QD=false
+CU=false CD=true R=false LD=false CV=0 QU=false QD=true
+CU=false CD=false R=false LD=false CV=0 QU=false QD=true
+CU=false CD=true R=false LD=false CV=-1 QU=false QD=true

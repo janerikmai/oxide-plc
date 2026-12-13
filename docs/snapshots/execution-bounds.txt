@@ -1,0 +1,3 @@
+trip=0 iterations=0 calls=0 aggregate_cells=0 steps=5 call_depth=1
+trip=1 iterations=1 calls=0 aggregate_cells=0 steps=8 call_depth=1
+trip=32 iterations=32 calls=0 aggregate_cells=0 steps=101 call_depth=1

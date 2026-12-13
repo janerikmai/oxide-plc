@@ -1,0 +1,18 @@
+# Changelog
+
+## 1.0.0-alpha
+
+Initial alpha source baseline for a bounded Rust-to-PLC compiler.
+
+- Static Rust subset analysis, located diagnostics and deterministic typed IR.
+- Experimental Siemens SCL and generic scalar IEC Structured Text output.
+- Selected bounded records, arrays, enums, specialization and static repeats.
+- Documented function-block/instance-DB source forms and explicit native/IR models.
+- CLI, Cargo integration/templates, structured reports/maps and local editor support.
+- Focused compiler/native/CLI/consumer tests and development verification tooling.
+- GPLv3 Community tools, MIT support/templates and explicit proprietary-output permissions.
+
+This is prerelease software, not final 1.0. TIA/PLCSIM/vendor/runtime and physical
+hardware compatibility remain unvalidated. Physical mappings, production readiness
+and safety certification are not claimed. Windows raw executable reproducibility
+is unestablished. See the [roadmap](docs/roadmap.md) and [limits](docs/target-platforms.md).

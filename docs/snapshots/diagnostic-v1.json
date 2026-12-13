@@ -1,0 +1,1 @@
+{"code":"OXIDE-E0003","kind":"diagnostic","location":{"column":20,"line":1},"message":"expected Bool, found I16","schema_version":1,"severity":"error","source":{"package":null,"path":"source.rs"}}

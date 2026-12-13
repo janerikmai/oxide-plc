@@ -1,0 +1,15 @@
+target/
+/build/
+*.snap.new
+.DS_Store
+/docs/internal/
+
+# Local Python tooling
+__pycache__/
+*.py[cod]
+
+# Private local development instructions
+/AGENTS.md
+
+# Local editor history
+.history/

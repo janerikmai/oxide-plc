@@ -1,0 +1,7 @@
+task=SCAN
+instance=CONTROL
+period_ms=10 (requested, host-driven)
+inputs=Start,Stop,Value
+output=Run
+startup=explicit lifecycle hook before sampling
+order=sample all -> compute once -> commit once

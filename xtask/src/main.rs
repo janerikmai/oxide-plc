@@ -1,0 +1,69 @@
+//! Explicit local development checks. No tool installation or downloads.
+mod benchmark;
+mod lsp;
+mod support;
+mod vscode;
+
+use clap::{Parser, Subcommand};
+use std::path::PathBuf;
+use support::Result;
+
+#[derive(Parser)]
+#[command(about = "Local OxidePLC development checks", version)]
+struct Cli {
+    #[command(subcommand)]
+    command: Task,
+}
+
+#[derive(Subcommand)]
+enum Task {
+    /// Clean builds, CLI measurements and cross-host comparison.
+    Benchmark {
+        #[command(subcommand)]
+        command: benchmark::Action,
+    },
+    /// Check an explicitly selected, installed rust-analyzer over local stdio.
+    CheckNativeIde {
+        #[arg(long)]
+        rust_analyzer: PathBuf,
+        #[arg(long)]
+        oxidec: PathBuf,
+        #[arg(long)]
+        report: PathBuf,
+    },
+    /// Run installed VS Code in disposable trusted and restricted profiles.
+    CheckVscode {
+        #[arg(long)]
+        code: PathBuf,
+        #[arg(long)]
+        oxidec: PathBuf,
+        #[arg(long)]
+        report: PathBuf,
+    },
+}
+
+fn run() -> Result<()> {
+    match Cli::parse().command {
+        Task::Benchmark { command } => benchmark::run(command),
+        Task::CheckNativeIde {
+            rust_analyzer,
+            oxidec,
+            report,
+        } => lsp::run(&rust_analyzer, &oxidec, &report),
+        Task::CheckVscode {
+            code,
+            oxidec,
+            report,
+        } => vscode::run(&code, &oxidec, &report),
+    }
+}
+
+fn main() -> std::process::ExitCode {
+    match run() {
+        Ok(()) => std::process::ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("xtask: {error}");
+            std::process::ExitCode::FAILURE
+        }
+    }
+}

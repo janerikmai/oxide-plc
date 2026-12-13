@@ -1,0 +1,9 @@
+---
+source: crates/oxide-compiler/tests/compiler.rs
+expression: "check(source, TARGET).unwrap_err().render(\"overflow.rs\", source)"
+---
+error[OXIDE-E0007]: arithmetic may overflow i16 or divide by zero; use provably bounded operands
+  --> overflow.rs:2:5
+   |
+  2 |     value + 1
+   |     ^
