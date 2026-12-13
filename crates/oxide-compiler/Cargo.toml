@@ -17,6 +17,6 @@ include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE
 workspace = true
 
 [dependencies]
-syn = { version = "2.0.119", features = ["full", "visit"] }
+syn = { version = "3.0.10", features = ["full", "visit"] }
 proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
 serde_json = "1.0.157"
