@@ -1,9 +1,11 @@
 # Security
 
 Do not put credentials, proprietary PLC files, private source or vulnerability
-exploit details in public issues. Report sensitive findings privately to the
-repository owner through an agreed private channel. No public security endpoint
-or response-time guarantee is currently advertised.
+exploit details in public issues. Report vulnerabilities through GitHub's
+[private vulnerability reporting form](https://github.com/oxide-plc/oxide-plc/security/advisories/new).
+Describe the affected version, impact and minimal reproduction without unrelated
+private data or live credentials. Reports are reviewed privately by the maintainer;
+no response-time guarantee is advertised.
 
 ## Compiler boundary
 
