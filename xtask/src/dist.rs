@@ -252,16 +252,17 @@ fn smoke(target: &str, archive: &Path, commit: &str, report: &Path) -> Result<()
         target,
     )?;
     let temp = tempfile::tempdir()?;
+    let work = temp.path().canonicalize()?;
     command(
         Command::new(tar())
             .arg("-x")
             .arg("-f")
             .arg(&archive)
             .arg("-C")
-            .arg(temp.path()),
+            .arg(&work),
         60,
     )?;
-    let directory = temp.path().join(base(target));
+    let directory = work.join(base(target));
     let metadata = read_json(&directory.join("BUILD.json"))?;
     require(
         metadata["schema_version"] == 1
@@ -283,11 +284,11 @@ fn smoke(target: &str, archive: &Path, commit: &str, report: &Path) -> Result<()
     }
     let cli = directory.join(exe("oxideplc", target));
     let adapter = directory.join(exe("cargo-oxideplc", target));
-    let empty = temp.path().join("empty-path");
+    let empty = work.join("empty-path");
     fs::create_dir(&empty)?;
     for (binary, name) in [(&cli, "oxideplc"), (&adapter, "cargo-oxideplc")] {
         require(
-            command(isolated(binary, temp.path(), &empty).arg("--version"), 30)?
+            command(isolated(binary, &work, &empty).arg("--version"), 30)?
                 == format!("{name} {VERSION}"),
             "Extracted version mismatch",
         )?;
@@ -296,15 +297,15 @@ fn smoke(target: &str, archive: &Path, commit: &str, report: &Path) -> Result<()
     let mut profiles = Vec::new();
     for (profile, extension) in [("s7-1200", "scl"), ("s7-1500", "scl"), ("iec-st", "st")] {
         command(
-            isolated(&cli, temp.path(), &empty)
+            isolated(&cli, &work, &empty)
                 .arg("check")
                 .arg(&input)
                 .args(["--target", profile]),
             30,
         )?;
-        let output = temp.path().join(format!("{profile}.{extension}"));
+        let output = work.join(format!("{profile}.{extension}"));
         let map = command(
-            isolated(&cli, temp.path(), &empty)
+            isolated(&cli, &work, &empty)
                 .arg("build")
                 .arg(&input)
                 .args(["--target", profile, "--source-map", "-o"])
@@ -319,7 +320,7 @@ fn smoke(target: &str, archive: &Path, commit: &str, report: &Path) -> Result<()
         let bytes = fs::read(&output)?;
         require(!bytes.is_empty(), "Empty generated source")?;
         let failed = capture(
-            isolated(&cli, temp.path(), &empty)
+            isolated(&cli, &work, &empty)
                 .arg("build")
                 .arg(&input)
                 .args(["--target", profile, "-o"])
@@ -334,13 +335,15 @@ fn smoke(target: &str, archive: &Path, commit: &str, report: &Path) -> Result<()
         )?;
         profiles.push(profile);
     }
-    let bad = temp.path().join("rejected.rs");
-    fs::write(&bad, "pub fn recurse(x: i32) -> i32 { recurse(x) }\n")?;
+    let bad = work.join("rejected.rs");
+    fs::write(&bad, "pub fn recurse(x: i16) -> i16 { recurse(x) }\n")?;
     let failed = capture(
-        isolated(&cli, temp.path(), &empty)
-            .arg("check")
-            .arg(&bad)
-            .args(["--target", "s7-1500", "--message-format", "json"]),
+        isolated(&cli, &work, &empty).arg("check").arg(&bad).args([
+            "--target",
+            "s7-1500",
+            "--message-format",
+            "json",
+        ]),
         Duration::from_secs(30),
         8192,
         false,
@@ -349,9 +352,9 @@ fn smoke(target: &str, archive: &Path, commit: &str, report: &Path) -> Result<()
         !failed.status.success() && String::from_utf8_lossy(&failed.stderr).contains("OXIDE-E0008"),
         "Recursion rejection failed",
     )?;
-    let project = temp.path().join("starter");
+    let project = work.join("starter");
     command(
-        isolated(&adapter, temp.path(), &empty)
+        isolated(&adapter, &work, &empty)
             .arg("new")
             .arg(&project)
             .args(["--target", "s7-1500"]),
@@ -361,7 +364,7 @@ fn smoke(target: &str, archive: &Path, commit: &str, report: &Path) -> Result<()
     for action in ["check", "build"] {
         command(
             Command::new(&adapter)
-                .current_dir(temp.path())
+                .current_dir(&work)
                 .arg(action)
                 .arg("--manifest-path")
                 .arg(&manifest),
@@ -369,9 +372,9 @@ fn smoke(target: &str, archive: &Path, commit: &str, report: &Path) -> Result<()
         )?;
     }
     // The adapter and direct CLI must generate exactly the same bytes from the starter.
-    let direct = temp.path().join("starter-direct.scl");
+    let direct = work.join("starter-direct.scl");
     command(
-        isolated(&cli, temp.path(), &empty)
+        isolated(&cli, &work, &empty)
             .arg("build")
             .arg(project.join("src/logic.rs"))
             .args(["--target", "s7-1500", "-o"])
