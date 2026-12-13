@@ -2,7 +2,7 @@
 
 The workspace uses stable Rust 1.95 or newer, edition 2024 and Cargo resolver 3.
 All six first-party packages are nonpublishable (`publish = false`). First-party
-license scopes are [GPL Community tools and MIT application-facing support](../LICENSING.md).
+code is [Apache-2.0 licensed, with proprietary-output permissions](../LICENSING.md).
 [Third-party notices](../THIRD_PARTY_NOTICES.md) record separate dependency grants.
 
 ## Dependency roles

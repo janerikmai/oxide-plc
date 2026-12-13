@@ -383,13 +383,14 @@ fn new_projects_are_deterministic_private_and_do_not_invoke_tooling() {
         assert!(!destination.join("target").exists());
         assert!(!destination.join("build").exists());
         assert!(!destination.join(".git").exists());
-        assert_eq!(fs::read_dir(&destination).unwrap().count(), 5);
+        assert_eq!(fs::read_dir(&destination).unwrap().count(), 6);
         assert_eq!(fs::read_dir(destination.join("src")).unwrap().count(), 2);
     }
     for file in [
         "Cargo.toml",
         "README.md",
         "LICENSE-OXIDEPLC-TEMPLATE.txt",
+        "NOTICE-OXIDEPLC-TEMPLATE.txt",
         ".gitignore",
         "src/lib.rs",
         "src/logic.rs",
@@ -408,7 +409,9 @@ fn new_projects_are_deterministic_private_and_do_not_invoke_tooling() {
         "Do not choose a license for user additions"
     );
     let license = fs::read_to_string(root.join("one/plant/LICENSE-OXIDEPLC-TEMPLATE.txt")).unwrap();
-    assert!(license.contains("MIT License") && license.contains("Permission is hereby granted"));
+    assert!(license.contains("Apache License") && license.contains("Version 2.0, January 2004"));
+    let notice = fs::read_to_string(root.join("one/plant/NOTICE-OXIDEPLC-TEMPLATE.txt")).unwrap();
+    assert!(notice.contains("OxidePLC") && notice.contains("Copyright 2026 Jan-Erik Mai"));
     let readme = fs::read_to_string(root.join("one/plant/README.md")).unwrap();
     assert!(readme.contains("Proprietary PLC applications and generated SCL/ST are permitted"));
 }

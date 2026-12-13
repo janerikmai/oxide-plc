@@ -6,10 +6,9 @@ OxidePLC is an experimental compiler for a restricted subset of ordinary
 Rust. It checks source, lowers it into typed IR and emits readable Siemens SCL
 or scalar IEC Structured Text. Current version: **1.0.0-alpha**.
 
-The Community compiler/tools are **GPL-3.0-only**; support crates, macros, examples
-and starter templates are **MIT**. You may write proprietary PLC applications and
-distribute generated SCL/ST without adopting GPL solely because you use OxidePLC.
-See [licensing and output permissions](LICENSING.md).
+OxidePLC is licensed under **Apache-2.0**. Commercial use and proprietary PLC
+applications are allowed; using the compiler does not require publishing your
+Rust application or generated SCL/ST. See [licensing and output permissions](LICENSING.md).
 
 This is experimental alpha software. Generated source requires engineering review: TIA Portal, PLCSIM and physical hardware compatibility
 remain unverified. There is no production-readiness or safety-certification claim.

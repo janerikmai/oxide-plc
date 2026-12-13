@@ -110,7 +110,7 @@ claim. The later [The compiler extension](vscode.md) adds explicit PLC commands;
 host evidence is separate from this native LSP verification. Native success cannot authorize
 unsupported PLC constructs or physical retention/task/timer/counter mappings.
 Vendor/hardware/release gates and package version are unchanged. See
-[first-party licensing](../LICENSING.md) for application-facing MIT scopes.
+[first-party licensing](../LICENSING.md) for Apache-2.0 terms and proprietary-output permissions.
 Tool provenance is same-origin official checksum verification, not a full external
 binary/dependency/advisory audit or reproducible tool build. Prior dated security
 and secret scans are not relabeled fresh. See [validation scope](testing.md)

@@ -10,7 +10,7 @@ Initial alpha source baseline for a bounded Rust-to-PLC compiler.
 - Documented function-block/instance-DB source forms and explicit native/IR models.
 - CLI, Cargo integration/templates, structured reports/maps and local editor support.
 - Focused compiler/native/CLI/consumer tests and development verification tooling.
-- GPLv3 Community tools, MIT support/templates and explicit proprietary-output permissions.
+- Apache-2.0 licensing, ordinary open-source contributions and proprietary-output permissions.
 
 This is prerelease software, not final 1.0. TIA/PLCSIM/vendor/runtime and physical
 hardware compatibility remain unvalidated. Physical mappings, production readiness

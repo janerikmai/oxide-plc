@@ -1,66 +1,51 @@
 # OxidePLC licensing
 
-Copyright (c) 2026 Jan-Erik Mai.
+## Apache-2.0
 
-## Community edition
+The first-party code and documentation in this repository are licensed under the
+[Apache License, Version 2.0](LICENSE) (`Apache-2.0`). This includes the compiler,
+CLI, Cargo adapter, native support crates, annotation macros, development tooling,
+VS Code extension, examples, snapshots and starter templates.
 
-Except for the explicitly listed MIT scopes below and separately licensed
-third-party material, this repository is licensed under the GNU General Public
-License, version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE) for its full terms.
-This covers the compiler, CLI, Cargo adapter implementation, development tooling,
-VS Code extension and documentation.
-
-You may use the Community compiler for commercial development. Distribution of
-the compiler or covered derivatives must comply with GPLv3, including applicable
-source-code and notice obligations. GPLv3 permits compliant forks, renaming and
-commercial redistribution; it does not reserve the Community edition exclusively
-to its original developer. No trademark license is granted by this notice.
+You may use, modify and distribute the software, including in commercial and
+proprietary products, subject to the Apache license's conditions. Those conditions
+include applicable license, attribution, NOTICE and modified-file obligations.
+The license includes a patent grant subject to its terms; it does not grant rights
+to use the project's trademarks. See [NOTICE](NOTICE) for first-party attribution
+and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for separate dependency grants.
 
 ## Proprietary PLC applications and generated output
 
-Using OxidePLC does not, by itself, impose its compiler license on your input
-programs or generated SCL/ST. You may develop proprietary applications and
-distribute their generated output under terms of your choice, subject to any
-independently applicable third-party licenses.
+Using OxidePLC does not, by itself, impose a license on your own Rust applications
+or generated SCL/ST. You may develop proprietary PLC applications and distribute
+their generated output under terms of your choice, subject to independently
+applicable third-party licenses and any incorporated licensed material.
 
-To the extent first-party copyrightable material from OxidePLC is incorporated
-into generated SCL/ST, source maps, macro expansions, or files emitted by
-`cargo oxideplc new`, that incorporated material is additionally licensed under
-the [MIT License](LICENSE-MIT). This permission covers generated declarations,
-helpers and starter-project boilerplate. It does not relicense the compiler,
-emitter, scaffolder or other tool implementation itself under MIT.
-
-The following first-party scopes are MIT licensed:
-
-- `crates/oxideplc/`: native support and logical models, including its tests.
-- `crates/oxideplc-macros/`: annotation macros and generated native support.
-- `crates/cargo-oxideplc/templates/`: starter source files and their license.
-- `examples/`: sample applications and native host fixtures.
-- `docs/snapshots/`: generated source, source maps and model examples.
-
-The MIT notice must be retained as required when distributing copies or
-substantial portions of MIT-covered material. New scaffolded projects include
-`LICENSE-OXIDEPLC-TEMPLATE.txt` for that purpose. This notice does not select a
-license for your own additions or require you to publish your application's source.
+Any first-party OxidePLC material incorporated into generated SCL/ST, source maps,
+macro expansions or starter projects is available under Apache-2.0. Retain the
+applicable notices and comply with the license when distributing that material;
+this does not require publishing your application's source code. New projects
+include `LICENSE-OXIDEPLC-TEMPLATE.txt` and `NOTICE-OXIDEPLC-TEMPLATE.txt` for the
+starter material. These files do not select a license for your own additions.
 Generated output is not validated for production merely because it is licensed.
 
-## Professional edition and commercial terms
+## Contributions
 
-The owner may offer a future Professional edition with additional features and
-separate proprietary commercial terms, or separately license code for which the
-owner has the necessary rights. No Professional edition or commercial entitlement
-is supplied by this Community repository. Third-party licenses remain applicable.
-Previously granted GPL/MIT rights are not withdrawn by a later paid edition.
+Contributors retain ownership of their work. Unless explicitly stated otherwise,
+contributions intentionally submitted for inclusion are offered under Apache-2.0,
+without additional terms or conditions, as described in section 5 of the license.
+Submit only work you are authorized to contribute, and identify any third-party
+material and its license. A separate contributor license agreement or copyright
+assignment is not required. See [Contributing](CONTRIBUTING.md).
 
-External code contributions require a separate contributor agreement granting the
-rights needed to include them in commercially licensed editions. That agreement
-is not yet available; maintainers must not merge external code contributions until
-the required agreement has been reviewed and signed. Opening a pull request does
-not itself grant commercial relicensing rights. See [Contributing](CONTRIBUTING.md).
+## Community and future Professional editions
 
-## Third-party code
+The Community edition remains Apache-2.0. A future Professional edition may add
+separately licensed proprietary features while using Community code under its
+Apache terms. Apache-2.0 also permits others to create forks and competing products;
+this project does not reserve those rights exclusively to its original developer.
+No Professional edition or paid entitlement is supplied by this repository.
 
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) records dependency license texts.
-Dependencies retain their own licenses; this project's output permission cannot
-waive third-party obligations. Review separately supplied libraries, copied code
-and other inputs when distributing applications or compiler artifacts.
+The Apache license applies to this revision and future contributions accepted
+under it. Permissions already granted for earlier GPL/MIT revisions remain in
+place for those revisions. Third-party dependencies retain their own licenses.

@@ -46,6 +46,7 @@ pub fn inputs() -> Result<Value> {
         "docs/benchmark-protocol.json",
         "xtask/Cargo.toml",
         "crates/cargo-oxideplc/templates/LICENSE",
+        "crates/cargo-oxideplc/templates/NOTICE",
         ".cargo/config.toml",
     ]
     .iter()

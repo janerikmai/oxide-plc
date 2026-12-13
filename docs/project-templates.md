@@ -15,10 +15,11 @@ from hardware, environment variables or an existing workspace. The generated
 metadata fixes that selection, `source = "src/logic.rs"`, `output-dir = "build/plc"`
 and `strict = true`. Later check/build overrides retain their documented behavior.
 
-Six deterministic files are created: Cargo.toml, src/logic.rs, src/lib.rs,
-.gitignore, README.md and LICENSE-OXIDEPLC-TEMPLATE.txt. The project is a standalone Cargo workspace, edition
+Seven deterministic files are created: Cargo.toml, src/logic.rs, src/lib.rs,
+.gitignore, README.md, LICENSE-OXIDEPLC-TEMPLATE.txt and
+NOTICE-OXIDEPLC-TEMPLATE.txt. The project is a standalone Cargo workspace, edition
 2024, minimum Rust 1.95, version 0.0.0, `publish = false`, with unsafe code forbidden.
-Starter files are MIT licensed and include their notice. No license is selected
+Starter files are Apache-2.0 licensed and include their license and attribution. No license is selected
 for your own additions; proprietary applications and generated SCL/ST are allowed.
 See [output permissions](../LICENSING.md). The scalar example has no dependency.
 The function-block example uses the explicitly selected local oxideplc path and

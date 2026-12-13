@@ -136,7 +136,7 @@ See [validation scope](testing.md), [validation scope](testing.md),
 The ordinary node tests additionally cover executable errors, malformed reports,
 quoting, Unicode, timeout/cancellation/overflow, trust/configuration guards, changed
 source and same-length stale output hashes. No npm dependency is introduced.
-The extension is GPL-3.0-only; see [Licensing](../LICENSING.md).
+The extension is Apache-2.0; see [Licensing](../LICENSING.md).
 
 API decisions follow the official [Workspace Trust guide](https://code.visualstudio.com/api/extension-guides/workspace-trust),
 [stable API reference](https://code.visualstudio.com/api/references/vscode-api) and

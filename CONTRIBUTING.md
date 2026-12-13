@@ -3,15 +3,20 @@
 OxidePLC is experimental alpha software. Start with the
 [documentation index](docs/README.md), [semantics](docs/semantics.md),
 [language subset](docs/language-subset.md) and [security policy](SECURITY.md).
-See [licensing](LICENSING.md) for GPL Community tools, MIT application-facing
-scopes, and proprietary-output permissions. The owner intends to preserve the
-option of a separately licensed Professional edition.
+OxidePLC is licensed under [Apache-2.0](LICENSE). Contributions intentionally
+submitted for inclusion are offered under Apache-2.0 without additional terms or
+conditions, unless explicitly stated otherwise. You retain ownership; no separate
+CLA or copyright assignment is required. See [licensing](LICENSING.md).
 
-External code contributions require a separate signed contributor agreement
-granting the necessary commercial relicensing rights. That agreement is not yet
-available: maintainers must not merge external code contributions until it has
-been reviewed and signed. A pull request, issue or DCO sign-off alone is not that
-agreement. Bug reports and discussion remain welcome.
+Submit only work you have the right to contribute. Check employer/client rights
+when relevant. Identify third-party material, its source, license and any required
+notices; an incompatible or separately restricted contribution cannot be merged
+as first-party Apache-2.0 code without resolving its permissions. Do not submit
+proprietary PLC projects or confidential data in issues, tests or pull requests.
+
+Community code may be used in a future proprietary Professional edition under the
+same Apache terms available to everyone. Existing Community releases remain open
+source; contributing does not transfer ownership or promise a paid entitlement.
 
 Use English, stable Rust 1.95+, edition 2024 and standard Cargo layouts. Keep
 changes focused. Preserve accepted Rust semantics or reject constructs with a
