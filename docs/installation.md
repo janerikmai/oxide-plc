@@ -44,10 +44,10 @@ Windows ARM64 and Intel macOS downloads are not supplied. Platform tests are nat
 runner tests, not coverage of every Windows/macOS/Linux release.
 
 On Linux, verify the selected archive with `sha256sum --check --ignore-missing SHA256SUMS`.
-On macOS, use `shasum -a 256 <archive>` and compare the entire hash to the matching
-line in `SHA256SUMS`. Then extract with `tar -xzf <archive>`.
-On PowerShell, use `Get-FileHash .\<archive>.zip -Algorithm SHA256`, compare the hash,
-and extract with `Expand-Archive .\<archive>.zip -DestinationPath .\oxideplc-tools`.
+On macOS, use `shasum -a 256 <filename.tar.gz>` and compare the entire hash to the matching
+line in `SHA256SUMS`. Then extract with `tar -xzf <filename.tar.gz>`.
+On PowerShell, use `Get-FileHash .\<filename.zip> -Algorithm SHA256`, compare the hash,
+and extract with `Expand-Archive .\<filename.zip> -DestinationPath .\oxideplc-tools`.
 Angle-bracket names are placeholders: substitute the complete downloaded filename.
 
 Add the extracted directory containing both executables to your user PATH, or run

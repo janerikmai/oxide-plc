@@ -3,24 +3,23 @@
 **Distribution status and plan.** The project-owned
 [Homebrew tap](https://github.com/oxide-plc/homebrew-tap) is live for source-built
 `1.0.0-alpha`; its macOS installation/smoke CI passed. The compiler and CLI
-**1.0.0-alpha** packages are published on crates.io; other planned channels remain
-unpublished. See the [distribution record](releases/1.0.0-alpha.md).
-Current compiler version is **1.0.0-alpha.1**. Native archive candidate verification
-is recorded in [the alpha.1 release record](releases/1.0.0-alpha.1.md). The compiler and direct CLI are
-published; other
-Rust workspace packages remain nonpublishable. The editor still uses local/private
-publisher metadata. The
-[organization roadmap](roadmap.md) defines the target release milestones.
+**1.0.0-alpha** packages are published on crates.io. Native **1.0.0-alpha.1**
+archives are published on GitHub Releases. See the [initial package record](releases/1.0.0-alpha.md)
+and [binary release evidence](releases/1.0.0-alpha.1.md); later planned channels remain unpublished.
+Current compiler version is **1.0.0-alpha.1**. Compiler/direct CLI crates are
+published at the original alpha version; other Rust workspace packages remain
+nonpublishable. The editor still uses local publisher metadata. The
+[organization roadmap](roadmap.md) defines the next release milestones.
 
 ## Alpha.1: binary prereleases
 
-Target the following native build-and-run profiles first:
+The published native build-and-run profiles are:
 
 | Host | Rust target | Archive |
 | --- | --- | --- |
-| Linux x64 | `x86_64-unknown-linux-gnu` | `.tar.gz`; state/test minimum supported glibc |
-| Windows x64 | `x86_64-pc-windows-msvc` | `.zip`; state/test any runtime prerequisites |
-| macOS ARM64 | `aarch64-apple-darwin` | `.tar.gz`; state/test minimum macOS and unsigned-binary installation behavior |
+| Linux x64 | `x86_64-unknown-linux-gnu` | `.tar.gz`; Ubuntu 22.04, glibc 2.35+ |
+| Windows x64 | `x86_64-pc-windows-msvc` | `.zip`; Windows Server 2025 tested; static MSVC CRT |
+| macOS ARM64 | `aarch64-apple-darwin` | `.tar.gz`; macOS 15+; no Developer ID signing/notarization |
 
 Ship the `oxideplc` and `cargo-oxideplc` executables together with LICENSE, NOTICE,
 applicable third-party notices, version/target details and concise installation
@@ -34,9 +33,12 @@ and native smoke-test evidence. Signing/notarization status must be stated hones
 A release workflow should build/test on pull requests without publication rights.
 Only an approved release candidate may upload its reviewed artifacts as a GitHub
 prerelease. Keep immutable versioned downloads and hashes; do not make a mutable
-`latest` artifact the editor's test dependency. Release automation, signing,
-permissions and ownership are implementation work for this milestone, not already
-configured capabilities. No tag or release is created merely by updating this plan.
+`latest` artifact the editor's test dependency.
+
+The unprivileged download workflow builds and independently smoke-tests each
+archive; publication was a separate owner-authorized GitHub API operation. The
+prerelease tag points to the tested source commit. Developer ID signing/notarization
+and browser-quarantine approval remain outside the verified scope.
 
 ## Alpha.2: crates.io packages
 
@@ -63,8 +65,8 @@ shell commands and the user-only editor compiler path; see
 [the migration note](api-stability.md#alpha-package-and-command-naming-migration).
 
 The first-party name is not reserved by a missing API record. Recheck registry
-ownership and any future Homebrew formula name before publication. No Homebrew
-formula is created here; start with documented binary archives/crates.io. Registry
+ownership and any future Homebrew formula name before publication. The project-owned Homebrew tap now supplies the original alpha direct compiler;
+it does not reserve a homebrew-core short name. Registry
 availability is not trademark clearance, and GitHub organization names are separate
 from package/publisher names.
 
