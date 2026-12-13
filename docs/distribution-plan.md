@@ -1,7 +1,11 @@
 # Distribution plan
 
-**Planning document; none of these channels is published by this change.**
-Current compiler version is **1.0.0-alpha**. The compiler and direct CLI are being prepared for crates.io publication; other
+**Distribution status and plan.** The project-owned
+[Homebrew tap](https://github.com/oxide-plc/homebrew-tap) is live for source-built
+`1.0.0-alpha`; its macOS installation/smoke CI passed. Crates.io publication is
+prepared but not yet published; other planned channels remain unpublished.
+Current compiler version is **1.0.0-alpha**. The compiler and direct CLI are being
+prepared for crates.io publication; other
 Rust workspace packages remain nonpublishable. The editor still uses local/private
 publisher metadata. The
 [organization roadmap](roadmap.md) defines the target release milestones.
@@ -141,9 +145,9 @@ version requirement for the compiler. Package allowlists include source and
 licenses/notices, while upstream integration fixtures stay in the repository.
 The full upstream regression suite is run separately from package verification.
 
-An organization-owned Homebrew tap is being prepared under
-`oxide-plc/homebrew-tap`, using a reviewed source commit and SHA-256 checksum.
-It does not reserve a homebrew-core short name. The intended explicit install is
-`brew install oxide-plc/tap/oxideplc`, after its formula has passed installation
-and smoke checks. Registry login/name ownership and actual publication are separate
+The organization-owned Homebrew tap is published under
+`oxide-plc/homebrew-tap`, using reviewed source commit `332a84d` and its SHA-256 checksum.
+It does not reserve a homebrew-core short name. The explicit install is
+`brew install oxide-plc/tap/oxideplc`; initial macOS installation/smoke checks passed.
+Registry login/name ownership and actual publication are separate
 from this preparation; do not infer a published crate from a local package build.

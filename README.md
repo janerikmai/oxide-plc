@@ -15,8 +15,21 @@ remain unverified. There is no production-readiness or safety-certification clai
 
 ## Quick start
 
-Install stable Rust **1.95 or newer**, Cargo, rustfmt and Clippy. Windows MSVC
-builds also need the matching C++ build tools and Windows SDK; Windows ARM64
+On macOS, install the experimental alpha from the project-owned Homebrew tap:
+
+```sh
+brew install oxide-plc/tap/oxideplc
+oxideplc --version
+```
+
+This builds from a checksum-pinned source commit and installs the Rust build
+dependency through Homebrew; no prebuilt bottle is provided. See the
+[tap and its installation checks](https://github.com/oxide-plc/homebrew-tap).
+Crates.io publication is being prepared; do not install the unrelated `oxidec`
+crate as a substitute.
+
+For source builds, install stable Rust **1.95 or newer**, Cargo, rustfmt and Clippy.
+Windows MSVC builds also need the matching C++ build tools and Windows SDK; Windows ARM64
 needs the ARM64 toolset. From the repository root:
 
 ```sh
