@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-alpha.1
+
+- Native downloadable compiler and Cargo adapter for Linux x64, Windows x64 and macOS ARM64.
+- License notices, source/toolchain provenance, SHA-256 checksums and independent extraction smoke checks.
+- Local VS Code integration accepts the reviewed alpha and alpha.1 CLI identities.
+- Cargo/Homebrew remain on 1.0.0-alpha; native support and macros remain source-only.
+
 ## 1.0.0-alpha
 
 Initial alpha source baseline for a bounded Rust-to-PLC compiler.

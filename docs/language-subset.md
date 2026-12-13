@@ -1,6 +1,6 @@
 # Supported language subset
 
-Scalar compilation implemented in 1.0.0-alpha:
+Scalar compilation implemented in 1.0.0-alpha.1:
 
 - Top-level private or `pub` ordinary functions with bool/i16 parameters and returns.
 - Initialized locals with optional explicit bool/i16 types, `mut` and assignment.

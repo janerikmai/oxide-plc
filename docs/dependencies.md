@@ -79,3 +79,9 @@ This is dated dependency evidence, not release authorization.
 The first-party direct CLI package is `oxideplc-cli`, its library is
 `oxideplc_cli`, and its executable is `oxideplc`. This naming change introduces
 no registry dependencies and leaves the selected dependency graph unchanged.
+
+Native download packaging reuses the existing Rust dependencies and the host's
+`tar` (`System32/tar.exe` on Windows). No archive library or Python runtime is
+added. The unprivileged download workflow builds with Rust 1.95.0 and pins official
+checkout/upload/download actions by full commit. Build and extraction/smoke jobs
+run separately; publishing remains a separate owner-authorized operation.

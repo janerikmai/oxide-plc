@@ -5,7 +5,8 @@
 `1.0.0-alpha`; its macOS installation/smoke CI passed. The compiler and CLI
 **1.0.0-alpha** packages are published on crates.io; other planned channels remain
 unpublished. See the [distribution record](releases/1.0.0-alpha.md).
-Current compiler version is **1.0.0-alpha**. The compiler and direct CLI are
+Current compiler version is **1.0.0-alpha.1**. Native archive candidate verification
+is recorded in [the alpha.1 release record](releases/1.0.0-alpha.1.md). The compiler and direct CLI are
 published; other
 Rust workspace packages remain nonpublishable. The editor still uses local/private
 publisher metadata. The

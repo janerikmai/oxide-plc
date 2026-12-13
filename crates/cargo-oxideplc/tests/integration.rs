@@ -584,7 +584,7 @@ fn new_refuses_symlinks_encodes_selected_support_paths_and_cleans_partial_writes
     assert!(!root.join("real/plant").exists());
     p.file(
         "support \"quoted\"/Cargo.toml",
-        "[package]\nname=\"oxideplc\"\nversion=\"1.0.0-alpha\"\nedition=\"2024\"\n",
+        "[package]\nname=\"oxideplc\"\nversion=\"1.0.0-alpha.1\"\nedition=\"2024\"\n",
     );
     p.file("support \"quoted\"/src/lib.rs", "");
     p.file(

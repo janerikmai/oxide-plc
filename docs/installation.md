@@ -1,6 +1,6 @@
 # Installation and command names
 
-Current distributed prerelease: **1.0.0-alpha**. The executable is **oxideplc**;
+Downloadable prerelease: **1.0.0-alpha.1**; Cargo/Homebrew: **1.0.0-alpha**. The executable is **oxideplc**;
 the crates.io package is **oxideplc-cli**. The old `oxidec` name refers to an
 unrelated registry project. See the [distribution record](releases/1.0.0-alpha.md)
 for published package checksums, source identity and validation limits.
@@ -9,14 +9,15 @@ for published package checksums, source identity and validation limits.
 
 | Method | Command | What it provides |
 | --- | --- | --- |
+| GitHub Releases | Download and verify the matching native archive | Both executables, version 1.0.0-alpha.1; direct compiler needs no Rust |
 | Homebrew on macOS | `brew install oxide-plc/tap/oxideplc` | Source-built direct compiler from the project-owned tap; Rust build dependency managed by Homebrew |
 | Cargo with Rust 1.95+ | `cargo install oxideplc-cli --version 1.0.0-alpha --locked` | Registry-built direct compiler, including Windows/Linux/macOS hosts with the required native build tools |
 | Trusted source checkout | `cargo install --path crates/oxideplc-cli --locked` | Direct compiler built from that checkout |
 
 Windows MSVC needs the matching C++ build tools and Windows SDK; Windows ARM64
 needs the ARM64 toolset. Cargo installation uses the installed host toolchain.
-The Homebrew formula does not provide prebuilt bottles; no standalone binary
-archive downloads are supplied by this initial rollout.
+The Homebrew formula does not provide prebuilt bottles. Standalone archives are
+available separately through GitHub Releases.
 
 Check the selected installation:
 
@@ -25,7 +26,44 @@ oxideplc --version
 oxideplc --help
 ```
 
-Expected version identity: `oxideplc 1.0.0-alpha`.
+Expected identity: `oxideplc 1.0.0-alpha.1` for downloads/source;
+`oxideplc 1.0.0-alpha` for the current Cargo/Homebrew packages.
+
+## Downloadable tools
+
+Open [release v1.0.0-alpha.1](https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.1)
+and download your archive and `SHA256SUMS` into a new directory:
+
+| Archive suffix | Native test platform / requirements |
+| --- | --- |
+| `x86_64-unknown-linux-gnu.tar.gz` | Ubuntu 22.04 x64; glibc 2.35 or newer |
+| `x86_64-pc-windows-msvc.zip` | Windows x64; tested on Windows Server 2025, built with static MSVC CRT |
+| `aarch64-apple-darwin.tar.gz` | Apple Silicon, macOS 15+ |
+
+Windows ARM64 and Intel macOS downloads are not supplied. Platform tests are native
+runner tests, not coverage of every Windows/macOS/Linux release.
+
+On Linux, verify the selected archive with `sha256sum --check --ignore-missing SHA256SUMS`.
+On macOS, use `shasum -a 256 <archive>` and compare the entire hash to the matching
+line in `SHA256SUMS`. Then extract with `tar -xzf <archive>`.
+On PowerShell, use `Get-FileHash .\<archive>.zip -Algorithm SHA256`, compare the hash,
+and extract with `Expand-Archive .\<archive>.zip -DestinationPath .\oxideplc-tools`.
+Angle-bracket names are placeholders: substitute the complete downloaded filename.
+
+Add the extracted directory containing both executables to your user PATH, or run
+`./oxideplc` (PowerShell: `.\oxideplc.exe`) there. Check `--version` before use.
+Archives include a sample, Apache license/notices and `BUILD.json` with source
+commit, tree, toolchain and payload hashes. Checksums identify published bytes;
+byte-reproducible executable/archive builds are not claimed.
+
+macOS binaries are not Developer ID signed or notarized. A browser download may
+trigger Gatekeeper; after reviewing the source and checksum, use macOS's explicit
+approval in System Settings → Privacy & Security if required. CI extraction does
+not reproduce browser quarantine or establish a successful Gatekeeper approval.
+
+The direct compiler and `cargo-oxideplc new` work without Rust/Cargo on PATH.
+Adapter `check` and `build` require installed Rust/Cargo 1.95+ for offline metadata;
+they do not execute the PLC input. Native support/macros remain source-only.
 
 ## Check Rust and generate PLC source
 
@@ -57,7 +95,8 @@ and [target limits](target-platforms.md) before considering engineering integrat
 ## Source checkout and Cargo integration
 
 The direct compiler does **not** install the `cargo oxideplc` adapter. That adapter
-is currently source-only, as are the native support/macro packages. From a trusted
+is included in the downloadable archives; it is not yet published on crates.io.
+The native support/macro packages remain source-only. From a trusted
 checkout:
 
 ```sh

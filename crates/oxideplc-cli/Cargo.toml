@@ -22,7 +22,7 @@ doc = false
 workspace = true
 
 [dependencies]
-oxide-compiler = { path = "../oxide-compiler", version = "=1.0.0-alpha" }
+oxide-compiler = { path = "../oxide-compiler", version = "=1.0.0-alpha.1" }
 clap = { version = "4.6", features = ["derive"] }
 
 [dev-dependencies]

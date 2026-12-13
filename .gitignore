@@ -13,3 +13,6 @@ __pycache__/
 
 # Local editor history
 .history/
+
+# Native release staging
+/dist/

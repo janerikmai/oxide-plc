@@ -4,7 +4,7 @@
 
 OxidePLC is an experimental compiler for a restricted subset of ordinary
 Rust. It checks source, lowers it into typed IR and emits readable Siemens SCL
-or scalar IEC Structured Text. Current version: **1.0.0-alpha**.
+or scalar IEC Structured Text. Current version: **1.0.0-alpha.1**.
 
 OxidePLC is licensed under **Apache-2.0**. Commercial use and proprietary PLC
 applications are allowed; using the compiler does not require publishing your
@@ -14,6 +14,14 @@ This is experimental alpha software. Generated source requires engineering revie
 remain unverified. There is no production-readiness or safety-certification claim.
 
 ## Quick start
+
+Download **1.0.0-alpha.1** tools for Linux x64, Windows x64 or macOS ARM64 from
+[GitHub Releases](https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.1).
+Verify `SHA256SUMS`, extract the archive and add its directory to PATH. Each archive
+includes `oxideplc` and `cargo-oxideplc`; the direct compiler needs no Rust installation.
+See [platform requirements and extraction instructions](docs/installation.md#downloadable-tools).
+
+Cargo and Homebrew currently provide the earlier **1.0.0-alpha** direct compiler.
 
 On macOS, install the experimental alpha from the project-owned Homebrew tap:
 
@@ -147,7 +155,7 @@ END_FUNCTION
 ```
 
 The generated SCL block’s `VERSION : 0.1` is block metadata, separate from the
-compiler package version `1.0.0-alpha`.
+compiler package version `1.0.0-alpha.1`.
 
 ## Supported behavior and boundaries
 

@@ -1,5 +1,6 @@
 //! Explicit local development checks. No tool installation or downloads.
 mod benchmark;
+mod dist;
 mod lsp;
 mod support;
 mod vscode;
@@ -17,6 +18,11 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Task {
+    /// Package or independently smoke-test native downloadable tools.
+    Dist {
+        #[command(subcommand)]
+        command: dist::Action,
+    },
     /// Clean builds, CLI measurements and cross-host comparison.
     Benchmark {
         #[command(subcommand)]
@@ -44,6 +50,7 @@ enum Task {
 
 fn run() -> Result<()> {
     match Cli::parse().command {
+        Task::Dist { command } => dist::run(command),
         Task::Benchmark { command } => benchmark::run(command),
         Task::CheckNativeIde {
             rust_analyzer,
