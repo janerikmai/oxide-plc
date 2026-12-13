@@ -34,7 +34,9 @@ oxideplc --version
 ```
 
 The executable is `oxideplc`. The unrelated crates.io package named `oxidec` is
-not this project. See the [alpha distribution record](docs/releases/1.0.0-alpha.md).
+not this project. See [installation and migration](docs/installation.md) for all
+methods, Cargo adapter setup and editor paths, or the
+[alpha distribution record](docs/releases/1.0.0-alpha.md) for checksums/evidence.
 
 For source builds, install stable Rust **1.95 or newer**, Cargo, rustfmt and Clippy.
 Windows MSVC builds also need the matching C++ build tools and Windows SDK; Windows ARM64

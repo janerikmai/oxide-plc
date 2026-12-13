@@ -14,17 +14,18 @@ This differs from oxideplc analysis, which parses source as data without executi
 it. Workspace/toolchain/user configuration remains trusted. Do not treat the IDE
 or the test harness as a sandbox for submitted/untrusted PLC projects.
 
-The official [installation guide](https://rust-analyzer.github.io/book/installation.html)
-provides the normal rustup component setup. rust-src is also required for sysroot
-navigation. The tested host had rust-src and the matching proc-macro server, but
-its rust-analyzer command was an uninstalled rustup proxy. For this task only,
-the matching official Rust 1.98.1 component was downloaded/checksum-verified and
-extracted into private temporary storage; no global installation was performed.
-[validation scope](testing.md) records archive/manifest/binary and
-license hashes. The extracted macOS component needs the installed matching
-librustc_driver via command-scoped DYLD_LIBRARY_PATH. An ordinary rustup component
-installation handles that runtime layout; do not globally override library paths.
-No external tool binary or third-party source is included in this repository.
+The official [rust-analyzer installation guide](https://rust-analyzer.github.io/book/installation.html)
+provides the normal rustup component setup. For an installed rustup toolchain:
+
+```sh
+rustup component add rust-analyzer rust-src
+rust-analyzer --version
+```
+
+Use an analyzer compatible with the project's installed Rust toolchain. Normal
+rustup installation handles its runtime library layout; do not globally override
+library paths. No external analyzer binary is bundled in this repository. Install
+`oxideplc` separately using the [CLI installation guide](installation.md).
 
 ## Configuration and reproduction
 
@@ -58,8 +59,6 @@ oxideplc check examples/ide/src/logic.rs --target s7-1500
 cargo xtask check-native-ide --rust-analyzer /reviewed/path/rust-analyzer --oxideplc /path/to/oxideplc --report /private/path/lsp-results.json
 ```
 
-For the temporary macOS component only, prepend
-`DYLD_LIBRARY_PATH="$(rustc --print sysroot)/lib"` to the final command.
 The Rust development tool uses local stdio LSP. It copies the
 trusted fixture to a temporary workspace, exercises navigation/hover and saved
 negative edits, then shuts down the server and removes the workspace. It does

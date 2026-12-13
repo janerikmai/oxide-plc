@@ -3,7 +3,7 @@
 Cargo package: `oxideplc-cli`. Executable: `oxideplc`. Shared Rust library:
 `oxideplc_cli`. Apache-2.0, Rust 1.95+, edition 2024.
 
-After this prerelease is published, install the exact alpha explicitly:
+Install the published alpha explicitly:
 
 ```sh
 cargo install oxideplc-cli --version 1.0.0-alpha --locked

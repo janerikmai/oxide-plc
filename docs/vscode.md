@@ -1,6 +1,6 @@
 # Minimal local VS Code integration
 
-The compiler provides the private [OxidePLC Local extension](../editors/vscode/README.md)
+The compiler provides the local/source-only [OxidePLC Local extension](../editors/vscode/README.md)
 for explicit check/build actions on the saved active `.rs` file. It uses the
 installed direct oxideplc CLI, not Cargo project discovery. Standard Rust editing,
 macros, hover, navigation and native diagnostics remain with rust-analyzer; this
@@ -8,11 +8,11 @@ extension registers no Rust parser, language server, completion or hover provide
 
 ## Local setup
 
-Build/review the compiler separately, then load the extension from this private
-checkout using the installed desktop editor:
+Install/review `oxideplc` through [Cargo, Homebrew or a source build](installation.md),
+then load the extension from a trusted source checkout using the installed desktop
+editor. If the compiler is already installed, its workspace build is unnecessary:
 
 ```sh
-cargo build --workspace --release --locked --offline
 code --extensionDevelopmentPath=/physical/path/to/oxide-plc/editors/vscode /physical/path/to/project
 ```
 
@@ -24,7 +24,9 @@ directory. VS Code expects an extension subdirectory containing package.json,
 extension.js and core.js (README/tests can remain). Do not use a shared/synchronized
 extension directory without reviewing its disclosure implications.
 
-In **user settings**, configure an absolute path to the reviewed local executable:
+Find the installed executable with `command -v oxideplc` (PowerShell:
+`(Get-Command oxideplc).Source`). In **user settings**, configure that reviewed
+absolute path. For example, a source-built compiler might use:
 
 ```json
 {

@@ -7,6 +7,7 @@ for setup and Rust-to-SCL commands, then the [organization roadmap](roadmap.md) 
 
 | Topic | Guide |
 | --- | --- |
+| Install/upgrade the CLI and update old commands | [Installation and migration](installation.md) |
 | Licensing and proprietary PLC applications | [License scopes and output permissions](../LICENSING.md) |
 | Accepted syntax and behavior | [Language subset](language-subset.md), [semantics](semantics.md) |
 | Targets and limits | [Backend capabilities](backend-capabilities.md), [target evidence](target-platforms.md), [scalar ST](iec-st.md) |

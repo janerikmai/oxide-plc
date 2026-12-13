@@ -1,5 +1,11 @@
 # Cargo check and build integration
 
+The published `oxideplc-cli` package and Homebrew formula install the direct
+`oxideplc` compiler only. The `cargo oxideplc` adapter is currently installed from
+a trusted source checkout using the command below; it is not yet on crates.io.
+See [installation and command names](installation.md).
+
+
 The compiler supports private `cargo-oxideplc`, delegating to the existing compiler
 library and oxideplc's shared bounded file handling. It generates source through the selected SCL/ST emitter;
 it does not build the native project or deploy PLC code.
