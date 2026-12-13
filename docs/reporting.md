@@ -5,8 +5,8 @@ the independent dependency revision and source-identity contract. Existing text
 reports and compile() remain available. No vendor/hardware or release gate changes.
 
 ```sh
-oxidec check input.rs --target iec-st --message-format json
-oxidec build input.rs --target iec-st -o output.st --source-map
+oxideplc check input.rs --target iec-st --message-format json
+oxideplc build input.rs --target iec-st -o output.st --source-map
 cargo oxideplc check -p plant --target s7-1500 --message-format json
 cargo oxideplc build -p plant --target iec-st --source src/logic.rs --source-map
 ```

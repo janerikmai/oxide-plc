@@ -10,7 +10,7 @@ parser, compiler plugin or vendor software is needed.
 
 Only enable native checking/procedural macros for a trusted project. rust-analyzer
 can invoke Cargo, dependency build scripts, wrappers and real procedural macros.
-This differs from oxidec analysis, which parses source as data without executing
+This differs from oxideplc analysis, which parses source as data without executing
 it. Workspace/toolchain/user configuration remains trusted. Do not treat the IDE
 or the test harness as a sandbox for submitted/untrusted PLC projects.
 
@@ -54,8 +54,8 @@ restoration to a clean project.
 CARGO_TARGET_DIR=target/ide-smoke cargo test --manifest-path examples/ide/Cargo.toml --locked --offline
 CARGO_TARGET_DIR=target/ide-smoke cargo clippy --manifest-path examples/ide/Cargo.toml --all-targets --locked --offline -- -D warnings
 cargo fmt --manifest-path examples/ide/Cargo.toml -- --check
-oxidec check examples/ide/src/logic.rs --target s7-1500
-cargo xtask check-native-ide --rust-analyzer /reviewed/path/rust-analyzer --oxidec /path/to/oxidec --report /private/path/lsp-results.json
+oxideplc check examples/ide/src/logic.rs --target s7-1500
+cargo xtask check-native-ide --rust-analyzer /reviewed/path/rust-analyzer --oxideplc /path/to/oxideplc --report /private/path/lsp-results.json
 ```
 
 For the temporary macOS component only, prepend

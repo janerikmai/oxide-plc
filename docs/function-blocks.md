@@ -7,7 +7,7 @@ Package version remains 1.0.0-alpha; no vendor compatibility is established.
 ## Build a reusable definition
 
 ```sh
-cargo run -p oxidec -- build examples/state/motor_definition.rs --target s7-1500 --output build/motor_fb.scl
+cargo run -p oxideplc-cli -- build examples/state/motor_definition.rs --target s7-1500 --output build/motor_fb.scl
 ```
 
 The output path must be new and its parent directory must exist. The

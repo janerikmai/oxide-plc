@@ -2,7 +2,8 @@
 
 This file records selected dependency grants for the locked 56 registry packages.
 These dependency grants are separate from the [first-party license scopes](LICENSING.md).
-All workspace packages remain publish=false.
+The compiler and direct CLI are prepared for publication; other workspace
+packages remain nonpublishable.
 
 Selected branch: MIT for each package; unicode-ident additionally requires
 Unicode-3.0. Include these copyright, permission and disclaimer texts with

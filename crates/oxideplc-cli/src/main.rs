@@ -4,6 +4,7 @@ use std::{path::PathBuf, process::ExitCode};
 
 #[derive(Parser)]
 #[command(
+    name = "oxideplc",
     version,
     about = "Compile a strictly validated Rust subset to experimental SCL or generic Structured Text"
 )]
@@ -53,7 +54,7 @@ impl From<TargetArg> for Target {
         }
     }
 }
-fn run(cli: Cli) -> Result<String, oxidec::FileError> {
+fn run(cli: Cli) -> Result<String, oxideplc_cli::FileError> {
     let json = matches!(cli.message_format, MessageFormat::Json);
     let (input, target, output, mapped) = match cli.command {
         Command::Check { input, target } => (input, Target::from(target), None, false),
@@ -68,7 +69,8 @@ fn run(cli: Cli) -> Result<String, oxidec::FileError> {
         package: None,
         path: input.to_string_lossy().into_owned(),
     };
-    let result = oxidec::run_file_report(&input, target, output.as_deref(), &identity, mapped)?;
+    let result =
+        oxideplc_cli::run_file_report(&input, target, output.as_deref(), &identity, mapped)?;
     if mapped {
         Ok(result.expect("build result").map_json(&identity, target))
     } else if json {
@@ -77,13 +79,13 @@ fn run(cli: Cli) -> Result<String, oxidec::FileError> {
             &identity,
         ))
     } else if let Some(output) = output {
-        Ok(format!("Generated {}", oxidec::display_path(&output)))
+        Ok(format!("Generated {}", oxideplc_cli::display_path(&output)))
     } else {
-        Ok(format!("Checked {}", oxidec::display_path(&input)))
+        Ok(format!("Checked {}", oxideplc_cli::display_path(&input)))
     }
 }
 fn main() -> ExitCode {
     let cli = Cli::parse();
     let json = matches!(cli.message_format, MessageFormat::Json);
-    oxidec::finish(run(cli), json)
+    oxideplc_cli::finish(run(cli), json)
 }

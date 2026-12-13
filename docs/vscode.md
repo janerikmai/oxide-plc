@@ -2,7 +2,7 @@
 
 The compiler provides the private [OxidePLC Local extension](../editors/vscode/README.md)
 for explicit check/build actions on the saved active `.rs` file. It uses the
-installed direct oxidec CLI, not Cargo project discovery. Standard Rust editing,
+installed direct oxideplc CLI, not Cargo project discovery. Standard Rust editing,
 macros, hover, navigation and native diagnostics remain with rust-analyzer; this
 extension registers no Rust parser, language server, completion or hover provider.
 
@@ -28,16 +28,16 @@ In **user settings**, configure an absolute path to the reviewed local executabl
 
 ```json
 {
-  "oxideplc.compilerPath": "/physical/path/to/oxide-plc/target/release/oxidec"
+  "oxideplc.compilerPath": "/physical/path/to/oxide-plc/target/release/oxideplc"
 }
 ```
 
-Use the corresponding absolute oxidec.exe path on Windows. The setting is machine
+Use the corresponding absolute oxideplc.exe path on Windows. The setting is machine
 scoped; the implementation reads only its plain user/global value and ignores
 workspace/folder/language overrides. There is no PATH search, automatic installation
 or Cargo fallback. The selected executable and its inherited environment must be
 trusted; a version handshake is compatibility checking, not authentication or a
-sandbox. The extension requires exact `oxidec 1.0.0-alpha` and schema version 1.
+sandbox. The extension requires exact `oxideplc 1.0.0-alpha` and schema version 1.
 A mismatched or missing tool fails explicitly before compilation. Package versions
 remain 1.0.0-alpha. The declared stable API baseline is VS Code 1.100; actual editor
 execution was tested on macOS ARM64 VS Code 1.149.0, not every allowed version/host.
@@ -115,7 +115,7 @@ behavior, timing, safe state, retention, certification or production readiness.
 
 ```sh
 node --test editors/vscode/test/*.test.js
-cargo xtask check-vscode --code /absolute/native/editor/executable --oxidec /absolute/oxidec --report /private/path/editor-results.json
+cargo xtask check-vscode --code /absolute/native/editor/executable --oxideplc /absolute/oxideplc --report /private/path/editor-results.json
 ```
 
 On macOS the native executable is typically

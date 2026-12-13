@@ -45,7 +45,7 @@ cargo oxideplc check --target iec-st
 cargo oxideplc build --target iec-st
 ```
 
-For motor, substitute its selected S7 target. Direct `oxidec check/build
+For motor, substitute its selected S7 target. Direct `oxideplc check/build
 src/logic.rs --target ...` accepts the same input; specify a new output file for
 build. Both adapters produce identical source. Existing generated outputs are
 refused. Native tests verify host semantics, not PLC runtime behavior.
@@ -87,7 +87,7 @@ Neither report establishes successful native/vendor compilation or hardware acce
 
 [validation scope](testing.md) and [validation scope](testing.md)
 cover all five supported template/target combinations through native tests, fmt,
-strict Clippy, Cargo PLC check/build and byte comparison with direct oxidec output.
+strict Clippy, Cargo PLC check/build and byte comparison with direct oxideplc output.
 Regression tests cover deterministic/no-tool creation, existing/path/option failures,
 Unix symlinks, quoted local support paths and forced partial-write cleanup.
 

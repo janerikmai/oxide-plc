@@ -243,13 +243,13 @@ fn has_code(d: &Value, code: &str) -> bool {
     d["code"] == code
 }
 
-pub fn run(analyzer: &Path, oxidec: &Path, report: &Path) -> Result<()> {
+pub fn run(analyzer: &Path, oxideplc: &Path, report: &Path) -> Result<()> {
     let analyzer = analyzer.canonicalize()?;
-    let oxidec = oxidec.canonicalize()?;
+    let oxideplc = oxideplc.canonicalize()?;
     let repo = root();
     let fixtures = files(&repo.join("examples/ide"))?;
     let before = hashes(&fixtures)?;
-    let compiler_hash = sha(fs::read(&oxidec)?);
+    let compiler_hash = sha(fs::read(&oxideplc)?);
     let analyzer_hash = sha(fs::read(&analyzer)?);
     let temporary = tempfile::Builder::new()
         .prefix("oxide-native-ide-")
@@ -386,7 +386,7 @@ pub fn run(analyzer: &Path, oxidec: &Path, report: &Path) -> Result<()> {
         ]),
         60,
     )?;
-    plc_check(&oxidec, &logic, "OXIDE-E0003")?;
+    plc_check(&oxideplc, &logic, "OXIDE-E0003")?;
     cases.push(
         json!({"case":"native-valid-plc-restricted", "native":"PASS", "plc_code":"OXIDE-E0003"}),
     );
@@ -399,7 +399,7 @@ pub fn run(analyzer: &Path, oxidec: &Path, report: &Path) -> Result<()> {
         !has_error(server.diagnostics(&uri)),
         "Retain native marker rejected",
     )?;
-    plc_check(&oxidec, &logic, "OXIDE-E0016")?;
+    plc_check(&oxideplc, &logic, "OXIDE-E0016")?;
     cases.push(json!({"case":"consumed-retain-marker", "native":"PASS", "plc_code":"OXIDE-E0016"}));
     server.change(&logic, &uri, &original, 8)?;
     server.wait(|s| !s.diagnostics.values().any(|ds| has_error(ds)))?;
@@ -407,7 +407,7 @@ pub fn run(analyzer: &Path, oxidec: &Path, report: &Path) -> Result<()> {
     server.close()?;
     require(
         before == hashes(&fixtures)?
-            && compiler_hash == sha(fs::read(&oxidec)?)
+            && compiler_hash == sha(fs::read(&oxideplc)?)
             && analyzer_hash == sha(fs::read(&analyzer)?),
         "Fixture/tools changed during LSP check",
     )?;

@@ -1,35 +1,102 @@
-# Roadmap
+# OxidePLC organization roadmap
 
-Current project version: **1.0.0-alpha**. OxidePLC is an experimental compiler for
-bounded Rust source and reviewable PLC source generation. This roadmap starts
-with the alpha and describes future package releases, not past development tasks.
+Current compiler/workspace version: **1.0.0-alpha**. Organization:
+[oxide-plc](https://github.com/oxide-plc). Main repository:
+[oxide-plc/oxide-plc](https://github.com/oxide-plc/oxide-plc).
 
-## 1.0.0-alpha — current
+This is the public plan for Community development, distribution and repository
+ownership. Each milestone targets a real release version. Versions are targets,
+not dates or proof of readiness; a milestone closes only when its exit criteria
+are met. Roadmap changes alone do not publish artifacts. The owner has selected initial
+direct-CLI crates.io and Homebrew preparation early; that scope covers the compiler
+and CLI, not the broader support/Cargo package rollout planned for alpha.2.
 
-- Bounded Rust analysis, source-located diagnostics and deterministic output.
-- Experimental S7-1200/S7-1500 SCL and scalar IEC Structured Text generation.
-- CLI, Cargo integration, local templates and local VS Code integration.
-- Explicit native/IR models for state, lifecycle, tasks, timers and counters.
-- Compiler/native tests and local host-build evidence with documented limits.
+## Release milestones
 
-TIA import/compilation, PLCSIM behavior and physical PLC compatibility are not yet
-validated. Physical lifecycle/task/I/O/timer/counter mappings remain unsupported.
-The VS Code extension is local; Marketplace installation is not available.
+| Target version | Outcome | Exit criteria | State |
+| --- | --- | --- | --- |
+| **1.0.0-alpha** | Public source alpha | Organization-owned Apache-2.0 source, onboarding, explicit target limits, compiler/native/CLI tests and host CI | Current source baseline; initial direct-CLI distribution being prepared |
+| **1.0.0-alpha.1** | Downloadable compiler tools | Native Linux x64, Windows x64 and macOS ARM64 archives; checksums/notices; clean-machine smoke tests; owner-approved GitHub prerelease | Planned |
+| **1.0.0-alpha.2** | crates.io installation | Verify distributable packages and registry dependencies; publish the reviewed dependency graph; test installation and a registry-only starter project | Planned; naming and packaging work required |
+| **1.0.0-alpha.3** | Installable VS Code integration | Marketplace publisher/extension identity, reviewed VSIX, trusted/restricted host tests and documented compiler compatibility; first extension prerelease **0.1.0** | Planned; extension stays in the main repository |
+| **1.0.0-alpha.4** | Independent editor maintenance | Extraction criteria below met; extension moves to `oxide-plc/vscode-oxideplc`; standalone CI, issue routing and compatibility checks; extension prerelease **0.1.1** | Planned; extract only if ready |
+| **1.0.0-beta.1** | Evidence-backed vendor profiles | Documented alpha feedback disposition; exact STEP 7/TIA import/compile profiles and PLCSIM behavior for the advertised subset; remaining gaps explicitly excluded | Gated on access to licensed engineering tools and validation evidence |
+| **1.0.0-rc.1** | Stable release candidate | Required vendor, isolated hardware and release evidence complete for the proposed stable scope; API/install/upgrade checks, exact artifacts and remaining exclusions reviewed | Gated; current software CI is insufficient |
+| **1.0.0** | Scoped stable Community release | RC evidence accepted, public compatibility/support statement, reviewed artifacts and owner release approval | Gated; not a safety certification or general production-readiness claim |
 
-## Toward stable 1.0.0 — planned
+The extension versions above are separate from compiler versions. VS Code uses
+numeric `major.minor.patch` versions with a prerelease channel; it cannot publish
+the current local `1.0.0-alpha` manifest version as-is. The exact CLI guard must be
+updated and tested for each supported compiler candidate. See the
+[distribution plan](distribution-plan.md) for packaging and compatibility details.
 
-- Validate Rust-to-SCL import and compilation in an authorized STEP 7/TIA Portal
-  environment, recording exact software, CPU and firmware profiles.
-- Compare behavior in PLCSIM and on authorized isolated hardware, including the
-  required lifecycle, I/O, timing and endurance studies.
-- Validate any advertised additional vendor profiles in their actual environments.
-- Improve onboarding, supported workflows, compatibility and installation based on
-  real alpha use; record breaking prerelease changes explicitly.
-- Finalize names, licensing, support scope, exact candidate artifacts and release
-  approval before making a stable-release claim.
+If editor extraction is not ready at alpha.4, keep the extension in the main
+repository and retarget that work explicitly. Moving files is not a prerequisite
+for Marketplace installation or vendor validation. Additional patch/prerelease
+candidates may be scheduled to fix concrete problems; they require their own
+changelog and compatibility review.
 
-Intermediate alpha/beta/RC identifiers will be assigned to concrete candidates as
-needed. No dates or automatic release sequence are promised. A version number
-cannot establish safety certification, production readiness or vendor compatibility.
-See [supported targets](target-platforms.md), [language subset](language-subset.md)
-and [safety boundaries](safety.md) for the current limits.
+## Repository structure
+
+| Repository | Purpose | When |
+| --- | --- | --- |
+| [`oxide-plc/oxide-plc`](https://github.com/oxide-plc/oxide-plc) | Compiler, CLI, Cargo integration, support crates, user/developer docs and current editor integration | Now; keep the Rust workspace together through this plan |
+| `oxide-plc/.github` | Small organization profile pointing to the project, roadmap, contribution and security guides | Alongside alpha.1; create only with real profile content |
+| `oxide-plc/vscode-oxideplc` | Independently released VS Code extension | Target alpha.4, after the extraction gate |
+| Separate documentation, examples or Professional repositories | Only when there is maintained content, a distinct audience or a demonstrated release/access need | No committed version; no empty placeholder repositories |
+
+Crates can be published from the shared Rust workspace. Neither crates.io nor
+Marketplace publishing requires a separate GitHub repository per package.
+A GitHub organization name does not reserve a crates.io name or Marketplace
+publisher identity.
+
+## When to extract the VS Code extension
+
+Keep it in `editors/vscode` while compiler/report changes require frequent atomic
+updates across the compiler and editor tests. Extract after all of these are true:
+
+- A working extension prerelease has been packaged and exercised by alpha users.
+- The CLI/report contract and compatibility policy are documented. Exact-version
+  checking is acceptable initially; a broader supported range needs explicit tests.
+- Editor CI can obtain reviewed compiler artifacts by immutable version/checksum
+  and run consumer plus real host tests without a sibling source checkout.
+- Compiler CI retains consumer-contract checks that catch changes affecting the
+  released editor; neither repository silently relies on the other's latest main.
+- A maintainer can own editor issues, releases, security updates and the publisher
+  account independently of compiler releases.
+- The move preserves relevant source history, Apache notices and stable publisher/
+  extension IDs, with old-path links and issue-routing guidance updated.
+
+Release the extension from the original repository first. At extraction, retain
+its Marketplace identity so users receive an ordinary update rather than being
+asked to install a duplicate extension. Keep compiler and extension version
+numbers independent, with a tested compatibility table.
+
+## Installation and publishing priorities
+
+1. Make the current compiler easy to try using reviewed binary prereleases.
+2. Make Rust consumers and CLI users install from crates.io without local paths.
+3. Offer the editor through Marketplace, still using an explicitly selected local
+   compiler; automatic compiler downloads are a separate future design decision.
+4. Split editor ownership when its release process can stand alone.
+5. Close the advertised vendor/runtime evidence gates before stable claims.
+
+See the [distribution plan](distribution-plan.md) for concrete package order,
+archive contents, release checks and the resolved `oxidec` naming collision.
+GitHub CI artifacts are development outputs; they are not automatically endorsed
+release downloads. Source availability and package publication do not establish
+TIA/PLCSIM, hardware, timing or industrial safety validation.
+
+## Current boundaries and future Professional edition
+
+The alpha provides bounded Rust analysis, source-located diagnostics, deterministic
+S7-1200/S7-1500 SCL and scalar IEC ST generation, Cargo/CLI tooling, local editor
+integration and explicit native/IR models. TIA import/compilation, PLCSIM behavior
+and physical PLC compatibility remain unvalidated. Physical lifecycle/task/I/O/
+timer/counter mappings remain unsupported and must not be inferred from this plan.
+
+Community remains Apache-2.0. A future Professional edition can add separately
+licensed capabilities and support, but its scope and schedule are uncommitted.
+Do not add speculative commercial code or weaken Community licensing to prepare
+for it. See [licensing](../LICENSING.md), [target compatibility](target-platforms.md),
+[language subset](language-subset.md) and [safety boundaries](safety.md).

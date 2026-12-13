@@ -5,7 +5,7 @@ OxidePLC is a stable Rust workspace with six first-party packages:
 | Package | Responsibility |
 | --- | --- |
 | `oxide-compiler` | Bounded syntax/semantic analysis, typed IR, target validation, SCL/ST source generation and source origins |
-| `oxidec` | Direct CLI, bounded/exclusive file IO, exit/report behavior and shared file helpers |
+| `oxideplc-cli` (`oxideplc` executable) | Direct CLI, bounded/exclusive file IO, exit/report behavior and shared file helpers |
 | `cargo-oxideplc` | Explicit trusted offline metadata discovery, check/build delegation and no-tool local project templates |
 | `oxideplc` | Trusted native annotations/reexports and explicit owned logical state/execution models |
 | `oxideplc-macros` | Native annotation shape checks and documented lifecycle implementation generation |

@@ -41,7 +41,7 @@ writes: bad retained types/tags or image shape fail without partial changes.
 Cold/reset discard current values, including corrupt enum tags, with valid
 constructor metadata. They are never selected automatically after an error.
 
-`analyze` success is **not** target validation. Both `oxidec check` and `build`
+`analyze` success is **not** target validation. Both `oxideplc check` and `build`
 (and Cargo delegation) reject retentive source with OXIDE-E0016. No output file
 is created, no RETAIN configuration/startup OB is generated, and no deployment
 exists. Removing the marker changes semantics; it is not a retention workaround.

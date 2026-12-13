@@ -32,7 +32,7 @@ See the exact snapshots: [motor](snapshots/motor_fb_db.scl),
 The new DB form is an FB reference, not a separately invented STRUCT layout.
 
 ```sh
-cargo run -p oxidec -- build examples/state/motor.rs --target s7-1500 --output build/motor.scl
+cargo run -p oxideplc-cli -- build examples/state/motor.rs --target s7-1500 --output build/motor.scl
 ```
 
 The parent directory must exist and output must be new. Full scalar + FB + root

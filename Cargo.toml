@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/oxide-compiler", "crates/oxidec", "crates/oxideplc", "crates/oxideplc-macros", "crates/cargo-oxideplc", "xtask"]
+members = ["crates/oxide-compiler", "crates/oxideplc-cli", "crates/oxideplc", "crates/oxideplc-macros", "crates/cargo-oxideplc", "xtask"]
 resolver = "3"
 
 [workspace.package]

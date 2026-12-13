@@ -1,7 +1,7 @@
 # Cargo check and build integration
 
 The compiler supports private `cargo-oxideplc`, delegating to the existing compiler
-library and oxidec's shared bounded file handling. It generates source through the selected SCL/ST emitter;
+library and oxideplc's shared bounded file handling. It generates source through the selected SCL/ST emitter;
 it does not build the native project or deploy PLC code.
 
 ## Install and invoke locally
@@ -80,7 +80,7 @@ Source and output-dir must be package-relative without parent traversal or
 absolute roots. Existing symlink components, including dangling links, are
 rejected; source must be a plain regular .rs file and retains the 256 KiB read
 limit before UTF-8 conversion. Output uses the same exclusive creation and
-ordinary partial-write cleanup as oxidec. These are checks in an owned filesystem
+ordinary partial-write cleanup as oxideplc. These are checks in an owned filesystem
 namespace, not an atomic defense against concurrent path swaps, crash durability
 or a blocked/network filesystem. No filename or output path comes from PLC source
 annotations. Metadata paths are explicit project configuration, distinct from

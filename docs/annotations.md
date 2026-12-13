@@ -36,12 +36,12 @@ Trusted native Cargo projects use a local path dependency on `crates/oxideplc`.
 The reexports invoke real procedural macros that preserve items unchanged after
 local shape validation. Rust performs ordinary native type checking. Macros do
 not provide complete PLC validation; native Rust outside the compiler subset may
-still compile. Run `oxidec check` separately. Native Cargo executes trusted build
+still compile. Run `oxideplc check` separately. Native Cargo executes trusted build
 code and must not be used by the compiler to analyze untrusted input.
 
 ```sh
 cargo test -p oxideplc --locked
-cargo run -p oxidec -- check examples/state/motor.rs --target s7-1500
+cargo run -p oxideplc-cli -- check examples/state/motor.rs --target s7-1500
 ```
 
 The native fixture's explicit `new()` intentionally has no generated Default;
@@ -50,7 +50,7 @@ All other applicable workspace lints remain enabled. The native trace checks
 independent instances, full field states, early-return effects and moves/fresh
 construction. These are native tests, not PLC retention/restart evidence.
 
-`oxidec check` parses and validates declarations, constructors, cycle bodies,
+`oxideplc check` parses and validates declarations, constructors, cycle bodies,
 types, arithmetic and linkage into complete typed state IR. It never imports
 support crates, expands annotations/macros, executes source, runs Cargo or reads
 paths found in source. Both definition-only sources and modules with root recipes

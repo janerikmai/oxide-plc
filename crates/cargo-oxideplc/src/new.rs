@@ -34,7 +34,7 @@ fn real_directory(path: &Path) -> Result<(), String> {
         let m = fs::symlink_metadata(&current).map_err(|e| {
             format!(
                 "cannot inspect directory {}: {e}",
-                oxidec::display_path(&current)
+                oxideplc_cli::display_path(&current)
             )
         })?;
         if m.file_type().is_symlink() || !m.is_dir() {
@@ -76,7 +76,7 @@ fn write_new(path: &Path, text: &str, created: &mut Vec<PathBuf>) -> Result<(), 
         .and_then(|_| f.sync_all())
         .map_err(|e| format!("cannot write template file: {e}"))
 }
-pub(super) fn create(options: NewOptions, json: bool) -> Result<String, oxidec::FileError> {
+pub(super) fn create(options: NewOptions, json: bool) -> Result<String, oxideplc_cli::FileError> {
     let target = parse_target(&options.target)?;
     let block = options.template == "function-block";
     if block && target == oxide_compiler::Target::IecSt {
@@ -153,7 +153,7 @@ pub(super) fn create(options: NewOptions, json: bool) -> Result<String, oxidec::
     fs::create_dir(&destination).map_err(|e| {
         format!(
             "cannot create new project {} (destination must not exist): {e}",
-            oxidec::display_path(&destination)
+            oxideplc_cli::display_path(&destination)
         )
     })?;
     let mut created = vec![];
@@ -189,7 +189,7 @@ pub(super) fn create(options: NewOptions, json: bool) -> Result<String, oxidec::
     } else {
         Ok(format!(
             "Created {} ({}; {})",
-            oxidec::display_path(&options.path),
+            oxideplc_cli::display_path(&options.path),
             options.template,
             target.name()
         ))

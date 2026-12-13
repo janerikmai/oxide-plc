@@ -215,7 +215,7 @@ fn build(toolchain: &str, directory: &Path) -> Result<Value> {
                     "cargo",
                     "build",
                     "-p",
-                    "oxidec",
+                    "oxideplc-cli",
                     "--release",
                     "--locked",
                     "--offline",
@@ -242,7 +242,7 @@ fn build(toolchain: &str, directory: &Path) -> Result<Value> {
             directory
                 .join(name)
                 .join("release")
-                .join(format!("oxidec{}", std::env::consts::EXE_SUFFIX)),
+                .join(format!("oxideplc{}", std::env::consts::EXE_SUFFIX)),
         )?));
     }
     require(
@@ -251,7 +251,7 @@ fn build(toolchain: &str, directory: &Path) -> Result<Value> {
     )?;
     Ok(
         json!({"kind":"builds", "input_files":before, "input_fingerprint":fingerprint(&before)?, "rustc":rust, "cargo":cargo,
-        "host":host(), "architecture":std::env::consts::ARCH, "commands":"rustup run TOOLCHAIN cargo build -p oxidec --release --locked --offline --target-dir FRESH",
+        "host":host(), "architecture":std::env::consts::ARCH, "commands":"rustup run TOOLCHAIN cargo build -p oxideplc-cli --release --locked --offline --target-dir FRESH",
         "controls":{"CARGO_INCREMENTAL":"0", "CARGO_NET_OFFLINE":"true"}, "hermetic":false, "executable_sha256":hashes,
         "identical":hashes[0]==hashes[1], "build_seconds":durations, "result":if hashes[0]==hashes[1] {"IDENTICAL"} else {"DIFFERENT"}}),
     )
@@ -275,7 +275,7 @@ fn measure(compiler: &Path, provenance: &Path) -> Result<Value> {
     let binary_hash = sha(fs::read(compiler)?);
     require(
         command(Command::new(compiler).arg("--version"), 10)?
-            == format!("oxidec {}", env!("CARGO_PKG_VERSION")),
+            == format!("oxideplc {}", env!("CARGO_PKG_VERSION")),
         "Unexpected compiler version",
     )?;
     let provenance = read_json(provenance)?;

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "scope": "Release oxidec end-to-end CLI subprocesses: launch, file read, analysis, target validation, optional source/map emission and report writing. Not library microbenchmarks, native PLC cycle timing, WCET or physical memory guarantees.",
+  "scope": "Release oxideplc end-to-end CLI subprocesses: launch, file read, analysis, target validation, optional source/map emission and report writing. Not library microbenchmarks, native PLC cycle timing, WCET or physical memory guarantees.",
   "required_platforms": [
     "Darwin",
     "Linux",
@@ -27,7 +27,7 @@
   "budget_policy": "Predeclared engineering investigation thresholds on the measured host, not service-level or real-time guarantees. Preserve failed samples/results; never retune budgets to pass measured data.",
   "statistics": "Median, nearest-rank p95 and maximum over 20 measured samples after three excluded warmups. Wall time includes spawn, wait and memory query overhead (1 ms wait4 polling on Unix). RSS is per-child kernel high-water resident memory, Darwin bytes/Linux KiB converted to bytes; The safe Rust wait4 dependency exposes these counters; Windows uses GetProcessMemoryInfo PeakWorkingSetSize in bytes on a retained process handle after exit. Never cumulative RUSAGE_CHILDREN subtraction or sampled current working-set maxima.",
   "source_reproducibility": "Every repeated invocation must agree on exit status, structured report and generated-source SHA-256. Fixed relative input.rs identity, LF corpus plus an explicit CRLF twin; output paths excluded from maps. Compare corpus/normalized source-input fingerprint and per-series hashes across hosts/toolchains, not timing equality. Harness report schema 2 fingerprints use SHA-256 of sorted-key compact JSON input hashes and include xtask sources; legacy Python reports are incompatible.",
-  "binary_reproducibility": "Two fresh, distinct target directories, same host/toolchain/source/lockfile, release --locked --offline and incremental disabled. Compare complete raw oxidec executable hashes without stripping or normalization. Record differences; do not compare executable hashes across different OS/architectures/toolchains or claim hermetic/reproducible distribution.",
+  "binary_reproducibility": "Two fresh, distinct target directories, same host/toolchain/source/lockfile, release --locked --offline and incremental disabled. Compare complete raw oxideplc executable hashes without stripping or normalization. Record differences; do not compare executable hashes across different OS/architectures/toolchains or claim hermetic/reproducible distribution.",
   "privacy": "Local controlled inputs, no input execution/macro expansion, source upload or telemetry. Benchmark never downloads or starts containers. Tool preparation/builds are separate explicit actions. No blanket environment/credentials capture; record versions, input hashes, OS/architecture/CPU count and selected build controls.",
   "missing_evidence": "Absent platform runs, unavailable RSS or build provenance remain unavailable/BLOCKED. A macOS Docker Linux run is Linux ARM64 container evidence, not independent bare-metal Linux or x86_64 Windows evidence. No fabricated host cells."
 }

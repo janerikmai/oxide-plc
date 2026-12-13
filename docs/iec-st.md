@@ -9,8 +9,8 @@ extensions or compatibility libraries. This proves the recorded common-subset
 fixtures on that validator, not full reference-edition or vendor conformance.
 
 ```sh
-cargo run -p oxidec -- check examples/iec/arithmetic.rs --target iec-st
-cargo run -p oxidec -- build examples/iec/arithmetic.rs --target iec-st --output build/arithmetic.st
+cargo run -p oxideplc-cli -- check examples/iec/arithmetic.rs --target iec-st
+cargo run -p oxideplc-cli -- build examples/iec/arithmetic.rs --target iec-st --output build/arithmetic.st
 cargo oxideplc build --target iec-st
 ```
 

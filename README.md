@@ -21,8 +21,8 @@ needs the ARM64 toolset. From the repository root:
 
 ```sh
 cargo build --workspace --locked
-cargo run -p oxidec -- check examples/valid/motor_control.rs --target s7-1500
-cargo run -p oxidec -- build examples/valid/motor_control.rs --target s7-1500 --output motor_control.scl
+cargo run -p oxideplc-cli -- check examples/valid/motor_control.rs --target s7-1500
+cargo run -p oxideplc-cli -- build examples/valid/motor_control.rs --target s7-1500 --output motor_control.scl
 ```
 
 The input must be a plain regular UTF-8 `.rs` file. Output is created exclusively:
@@ -39,9 +39,13 @@ For Cargo projects, see [project integration](docs/cargo-integration.md) and
 [project templates](docs/project-templates.md). To install the CLI locally:
 
 ```sh
-cargo install --path crates/oxidec --locked
-oxidec --help
+cargo install --path crates/oxideplc-cli --locked
+oxideplc --help
 ```
+
+The Cargo package is `oxideplc-cli`; the installed command is `oxideplc`.
+The old `oxidec` name belongs to an unrelated crates.io project; this compiler
+now uses `oxideplc` consistently. Update older executable paths in editor settings.
 
 ## From Rust to STEP 7 / TIA Portal
 
@@ -63,8 +67,8 @@ pub fn motor_control(start: bool, stop: bool, fault: bool) -> bool {
 2. Check the source, then generate a new SCL file:
 
    ```sh
-   oxidec check motor.rs --target s7-1500
-   oxidec build motor.rs --target s7-1500 --output motor.scl
+   oxideplc check motor.rs --target s7-1500
+   oxideplc build motor.rs --target s7-1500 --output motor.scl
    ```
 
    Select `s7-1200` instead for that output profile. `motor.scl` must not already
@@ -153,12 +157,15 @@ version attests this tree. Windows raw executable reproducibility is unestablish
 
 ## Documentation
 
-Start with the [documentation index](docs/README.md) and [release roadmap](docs/roadmap.md).
+Start with the [documentation index](docs/README.md) and [organization roadmap](docs/roadmap.md).
 
 - [Architecture](docs/architecture.md), [API compatibility](docs/api-stability.md)
   and [diagnostics/source maps](docs/reporting.md).
 - [Safety](docs/safety.md), [security](SECURITY.md) and [target evidence](docs/target-platforms.md).
 - [Contributing](CONTRIBUTING.md), [testing](docs/testing.md) and [roadmap](docs/roadmap.md).
+
+The [organization roadmap](docs/roadmap.md) schedules downloadable builds, crates.io
+packages, Marketplace installation and later editor extraction.
 
 Version milestones target actual package releases. This is an alpha toward 1.0;
 final stable 1.0.0 remains gated and unreleased. The local extension is not published

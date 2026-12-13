@@ -83,7 +83,7 @@ dependencies = [
  "cargo_metadata",
  "clap",
  "oxide-compiler",
- "oxidec",
+ "oxideplc-cli",
  "serde_json",
 ]
 
@@ -285,20 +285,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "oxidec"
-version = "1.0.0-alpha"
-dependencies = [
- "clap",
- "oxide-compiler",
- "serde_json",
-]
-
-[[package]]
 name = "oxideplc"
 version = "1.0.0-alpha"
 dependencies = [
  "oxide-compiler",
  "oxideplc-macros",
+]
+
+[[package]]
+name = "oxideplc-cli"
+version = "1.0.0-alpha"
+dependencies = [
+ "clap",
+ "oxide-compiler",
+ "serde_json",
 ]
 
 [[package]]

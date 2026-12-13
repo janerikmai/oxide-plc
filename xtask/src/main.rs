@@ -27,7 +27,7 @@ enum Task {
         #[arg(long)]
         rust_analyzer: PathBuf,
         #[arg(long)]
-        oxidec: PathBuf,
+        oxideplc: PathBuf,
         #[arg(long)]
         report: PathBuf,
     },
@@ -36,7 +36,7 @@ enum Task {
         #[arg(long)]
         code: PathBuf,
         #[arg(long)]
-        oxidec: PathBuf,
+        oxideplc: PathBuf,
         #[arg(long)]
         report: PathBuf,
     },
@@ -47,14 +47,14 @@ fn run() -> Result<()> {
         Task::Benchmark { command } => benchmark::run(command),
         Task::CheckNativeIde {
             rust_analyzer,
-            oxidec,
+            oxideplc,
             report,
-        } => lsp::run(&rust_analyzer, &oxidec, &report),
+        } => lsp::run(&rust_analyzer, &oxideplc, &report),
         Task::CheckVscode {
             code,
-            oxidec,
+            oxideplc,
             report,
-        } => vscode::run(&code, &oxidec, &report),
+        } => vscode::run(&code, &oxideplc, &report),
     }
 }
 

@@ -1,7 +1,7 @@
 # Documentation
 
 OxidePLC **1.0.0-alpha** is experimental. Start with the [root README](../README.md)
-for setup and Rust-to-SCL commands, then the [roadmap](roadmap.md) for future scope.
+for setup and Rust-to-SCL commands, then the [organization roadmap](roadmap.md) for version milestones and repository plans.
 
 ## Using the alpha
 
@@ -20,6 +20,7 @@ for setup and Rust-to-SCL commands, then the [roadmap](roadmap.md) for future sc
 ## Developing and validating
 
 - [Architecture](architecture.md), [testing](testing.md) and [API compatibility](api-stability.md).
+- [Organization roadmap](roadmap.md) and [distribution plan](distribution-plan.md): builds, crates.io, Marketplace and editor extraction.
 - [Performance reproduction](performance.md), [dependencies](dependencies.md) and [backend conformance](backend-conformance.md).
 - [Security](../SECURITY.md), [safety](safety.md), [target compatibility](target-platforms.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
 

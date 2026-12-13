@@ -35,7 +35,7 @@ The local editor consumer tests use Node:
 node --test editors/vscode/test/core.test.js editors/vscode/test/controller.test.js
 ```
 
-Some editor integration tests use `target/release/oxidec`; build it first.
+Some editor integration tests use `target/release/oxideplc`; build it first.
 `cargo test -p oxideplc --release --locked` runs optimized native-model tests.
 Native builds, macros, test harnesses and adapters execute trusted code; source
 submitted to compiler check/build is never executed.

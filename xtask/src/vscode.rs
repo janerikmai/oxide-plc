@@ -2,10 +2,10 @@ use crate::support::*;
 use serde_json::json;
 use std::{fs, path::Path, process::Command, time::Duration};
 
-pub fn run(code: &Path, oxidec: &Path, report: &Path) -> Result<()> {
+pub fn run(code: &Path, oxideplc: &Path, report: &Path) -> Result<()> {
     require(
-        code.is_absolute() && oxidec.is_absolute(),
-        "--code and --oxidec require absolute installed executable paths",
+        code.is_absolute() && oxideplc.is_absolute(),
+        "--code and --oxideplc require absolute installed executable paths",
     )?;
     let repo = root();
     let mut tested = files(&repo.join("editors/vscode"))?
@@ -15,7 +15,7 @@ pub fn run(code: &Path, oxidec: &Path, report: &Path) -> Result<()> {
     tested.push(repo.join("editors/vscode/package.json"));
     tested.extend(files(&repo.join("xtask/src"))?);
     let before = hashes(&tested)?;
-    let compiler_hash = sha(fs::read(oxidec)?);
+    let compiler_hash = sha(fs::read(oxideplc)?);
     let temporary = tempfile::Builder::new()
         .prefix("oxide-vscode-host-")
         .tempdir()?;
@@ -32,7 +32,7 @@ pub fn run(code: &Path, oxidec: &Path, report: &Path) -> Result<()> {
         fs::create_dir_all(&user)?;
         write_json(
             &user.join("settings.json"),
-            &json!({"oxideplc.compilerPath":oxidec, "telemetry.telemetryLevel":"off",
+            &json!({"oxideplc.compilerPath":oxideplc, "telemetry.telemetryLevel":"off",
             "update.mode":"none", "extensions.autoUpdate":false, "extensions.autoCheckUpdates":false,
             "extensions.ignoreRecommendations":true, "workbench.enableExperiments":false, "chat.disableAIFeatures":true,
             "security.workspace.trust.startupPrompt":"never"}),
@@ -81,7 +81,7 @@ pub fn run(code: &Path, oxidec: &Path, report: &Path) -> Result<()> {
         println!("{mode} PASS");
     }
     require(
-        before == hashes(&tested)? && compiler_hash == sha(fs::read(oxidec)?),
+        before == hashes(&tested)? && compiler_hash == sha(fs::read(oxideplc)?),
         "Test files/compiler changed during editor run",
     )?;
     write_json(

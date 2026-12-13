@@ -9,6 +9,7 @@ Initial alpha source baseline for a bounded Rust-to-PLC compiler.
 - Selected bounded records, arrays, enums, specialization and static repeats.
 - Documented function-block/instance-DB source forms and explicit native/IR models.
 - CLI, Cargo integration/templates, structured reports/maps and local editor support.
+- Direct CLI package named `oxideplc-cli` to avoid a registry collision; the command is `oxideplc`.
 - Focused compiler/native/CLI/consumer tests and development verification tooling.
 - Apache-2.0 licensing, ordinary open-source contributions and proprietary-output permissions.
 

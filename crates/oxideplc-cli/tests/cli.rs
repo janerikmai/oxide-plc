@@ -12,7 +12,7 @@ struct Directory(PathBuf);
 impl Directory {
     fn new() -> Self {
         let path = std::env::temp_dir().join(format!(
-            "oxidec-test-{}-{}",
+            "oxideplc-test-{}-{}",
             std::process::id(),
             NEXT.fetch_add(1, Ordering::Relaxed)
         ));
@@ -72,7 +72,7 @@ fn bounded_output(command: &mut Command, timeout: Duration) -> Output {
 }
 fn cli(args: &[&str]) -> Output {
     bounded_output(
-        Command::new(env!("CARGO_BIN_EXE_oxidec")).args(args),
+        Command::new(env!("CARGO_BIN_EXE_oxideplc")).args(args),
         Duration::from_secs(10),
     )
 }
@@ -82,10 +82,15 @@ fn help_version_and_argument_errors() {
     for arg in ["--help", "--version"] {
         assert!(cli(&[arg]).status.success());
     }
+    assert_eq!(
+        String::from_utf8(cli(&["--version"]).stdout).unwrap(),
+        "oxideplc 1.0.0-alpha\n",
+        "Package renaming must preserve the executable identity used by editor clients"
+    );
     assert!(
-        String::from_utf8(cli(&["--version"]).stdout)
+        String::from_utf8(cli(&["--help"]).stdout)
             .unwrap()
-            .contains("1.0.0-alpha")
+            .contains("Usage: oxideplc")
     );
     assert_eq!(cli(&[]).status.code(), Some(2));
     assert_eq!(
@@ -489,7 +494,7 @@ std::cfg_select! {
                 );
                 let output = dir.0.join("fifo.scl");
                 let result = bounded_output(
-                    Command::new(env!("CARGO_BIN_EXE_oxidec")).args([
+                    Command::new(env!("CARGO_BIN_EXE_oxideplc")).args([
                         "build",
                         input.to_str().unwrap(),
                         "--target",
@@ -557,8 +562,8 @@ std::cfg_select! {
                     Command::new("/bin/sh").args([
                         "-c",
                         "trap '' XFSZ; ulimit -f 1; exec \"$@\"",
-                        "oxidec-write-test",
-                        env!("CARGO_BIN_EXE_oxidec"),
+                        "oxideplc-write-test",
+                        env!("CARGO_BIN_EXE_oxideplc"),
                         "build",
                         input.to_str().unwrap(),
                         "--target",
@@ -1158,7 +1163,7 @@ fn a_closed_map_consumer_reports_failure_without_panicking_or_removing_completed
     let output = directory.0.join("result.st");
     let (reader, writer) = std::io::pipe().unwrap();
     drop(reader);
-    let result = Command::new(env!("CARGO_BIN_EXE_oxidec"))
+    let result = Command::new(env!("CARGO_BIN_EXE_oxideplc"))
         .args([
             "build",
             input.to_str().unwrap(),

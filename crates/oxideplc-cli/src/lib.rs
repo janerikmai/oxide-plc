@@ -1,4 +1,5 @@
-//! Shared bounded file handling for oxidec and Cargo integration.
+//! Shared bounded file handling for the oxideplc executable and Cargo integration.
+//! Cargo package: oxideplc-cli; Rust library: oxideplc_cli.
 use oxide_compiler::{MAX_SOURCE_BYTES, Target};
 use std::{
     fs::{self, File, OpenOptions},

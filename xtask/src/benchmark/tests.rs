@@ -77,13 +77,13 @@ fn corpus_has_exact_boundaries_and_crlf_twin() {
     );
 }
 #[test]
-#[ignore = "requires release oxidec; run after cargo build --workspace --release --locked"]
+#[ignore = "requires release oxideplc; run after cargo build --workspace --release --locked"]
 fn corpus_outcomes_through_real_cli() {
     let compiler = std::env::var_os("OXIDE_BENCH_TEST_COMPILER")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
             root().join(format!(
-                "target/release/oxidec{}",
+                "target/release/oxideplc{}",
                 std::env::consts::EXE_SUFFIX
             ))
         });

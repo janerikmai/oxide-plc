@@ -1,7 +1,8 @@
 # Dependencies and licensing
 
 The workspace uses stable Rust 1.95 or newer, edition 2024 and Cargo resolver 3.
-All six first-party packages are nonpublishable (`publish = false`). First-party
+Only the compiler and direct CLI are enabled for the owner-requested initial
+crates.io publication; the remaining first-party packages stay nonpublishable. First-party
 code is [Apache-2.0 licensed, with proprietary-output permissions](../LICENSING.md).
 [Third-party notices](../THIRD_PARTY_NOTICES.md) record separate dependency grants.
 
@@ -73,3 +74,8 @@ On 2026-12-13, `cargo audit --deny warnings` passed for this migration's lockfil
 zero advisories and warnings, RustSec database commit
 `9af89d8dc6de67777f9d58b78106c8add835ea2b` (updated 2026-12-11).
 This is dated dependency evidence, not release authorization.
+
+
+The first-party direct CLI package is `oxideplc-cli`, its library is
+`oxideplc_cli`, and its executable is `oxideplc`. This naming change introduces
+no registry dependencies and leaves the selected dependency graph unchanged.

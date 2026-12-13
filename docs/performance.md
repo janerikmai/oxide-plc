@@ -1,7 +1,7 @@
 # Performance and reproducibility
 
 The optional Rust [benchmark harness](../xtask/src/benchmark.rs) measures
-release `oxidec` subprocesses. The [machine-readable protocol](benchmark-protocol.json)
+release `oxideplc` subprocesses. The [machine-readable protocol](benchmark-protocol.json)
 defines the corpus, warmups, samples, timeout, capture limits and regression budgets.
 It is not a library microbenchmark, PLC cycle-time/WCET or memory/isolation promise.
 
@@ -12,13 +12,13 @@ locked dependencies. Choose new build/report paths with existing parent director
 
 ```sh
 cargo xtask benchmark build --toolchain 1.95.0 --directory /private/path/new-builds --report /private/path/builds.json
-cargo xtask benchmark measure --compiler /private/path/new-builds/first/release/oxidec --provenance /private/path/builds.json --report /private/path/measurements.json
+cargo xtask benchmark measure --compiler /private/path/new-builds/first/release/oxideplc --provenance /private/path/builds.json --report /private/path/measurements.json
 cargo test -p xtask --locked
 cargo build --workspace --release --locked
 cargo test -p xtask corpus_outcomes_through_real_cli --locked -- --ignored
 ```
 
-On Windows use native paths and `oxidec.exe`. The harness never downloads
+On Windows use native paths and `oxideplc.exe`. The harness never downloads
 software, starts containers, uploads source or executes the submitted PLC Rust.
 Builds use explicit `rustup run`, locked/offline Cargo and incremental disabled.
 Trusted Cargo/dependency/native build execution is a separate boundary.

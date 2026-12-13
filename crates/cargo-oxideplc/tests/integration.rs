@@ -58,7 +58,7 @@ fn failure(output: Output, expected: &str) {
     );
 }
 #[test]
-fn cargo_invocation_and_shared_oxidec_pipeline_produce_identical_output() {
+fn cargo_invocation_and_shared_oxideplc_pipeline_produce_identical_output() {
     let p = Project::new();
     p.package(
         "plant",
@@ -80,7 +80,7 @@ fn cargo_invocation_and_shared_oxidec_pipeline_produce_identical_output() {
     assert!(!p.0.join("build").exists());
     success(p.run(&["oxideplc", "build"]));
     let output = fs::read_to_string(p.0.join("build/plc/plant.scl")).unwrap();
-    oxidec::run_file(
+    oxideplc_cli::run_file(
         &p.0.join("src/main.rs"),
         oxide_compiler::Target::S7_1500,
         Some(&p.0.join("direct.scl")),
@@ -548,7 +548,7 @@ fn generated_scalar_and_block_projects_compile_natively_and_through_both_adapter
         let name = dest.file_name().unwrap().to_str().unwrap();
         let generated = dest.join(format!("build/plc/{name}.{}", target.output_extension()));
         let direct = dest.join(format!("direct.{}", target.output_extension()));
-        oxidec::run_file(&dest.join("src/logic.rs"), target, Some(&direct)).unwrap();
+        oxideplc_cli::run_file(&dest.join("src/logic.rs"), target, Some(&direct)).unwrap();
         assert_eq!(fs::read(&generated).unwrap(), fs::read(&direct).unwrap());
         failure(
             run_at(&dest, &["build", "--target", profile]),

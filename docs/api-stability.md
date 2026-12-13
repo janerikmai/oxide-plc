@@ -13,7 +13,7 @@ changes do not imply vendor validation or release approval.
 | Target/backend | Three exhaustive Target variants, names s7-1200/s7-1500/iec-st and scl/scl/st extensions. Capabilities are descriptive; callers cannot enable unsupported mappings by constructing flags |
 | Rust IR/models | All public ir, diagnostic, source_map, backend, execution, lifecycle, timers and counters modules/types/fields/traits count as public surface. Valid checked-IR preconditions apply to models; constructing/modifying an arbitrary Module does not type-check it or make invalid IR supported. Emitters accept source through validation, not arbitrary caller-built IR |
 | Diagnostic/report types | Diagnostic{code,location,message}, Location, SourceRange, SourceIdentity, Compilation/Mapping; public serde_json::Value-returning/accepting helpers and From<proc_macro2::Span> implementations expose dependency types too. Their compatibility must be assessed, not hidden by an alias |
-| Shared oxidec IO API | Bounded read, exclusive target output, run_file and typed reporting/FileError/CompilerFailure helpers. JSON operational errors are redacted; text mode is explicit context. A completed output can survive report/crash/cancellation failure |
+| Shared oxideplc_cli IO API | Bounded read, exclusive target output, run_file and typed reporting/FileError/CompilerFailure helpers. JSON operational errors are redacted; text mode is explicit context. A completed output can survive report/crash/cancellation failure |
 | Native support | Reexported function_block/cycle/data_block/task/timer/counter attributes, Lifecycle/Event, Task and cyclic adapters, Timer/Counter plus their public modes/inputs/outputs/errors. Owned instances, explicit startup, sampled logical time/edges and documented non-rollback faults; no physical ABI or durable-state guarantee |
 | Direct CLI | check/build, explicit --target, build output extension/exclusivity, text default, optional JSON/build map. Compiler/operational errors exit 1, parser usage exits 2, success exits 0; help/version remain human output |
 | Cargo CLI/config | check/build selects one package-relative source using offline no-deps metadata; new creates a separate project without tooling. [Metadata/override rules](cargo-integration.md), target selection, strict=true, path restrictions and no-overwrite behavior apply |
@@ -78,3 +78,14 @@ Before distributing an artifact, record its exact source, lockfile, toolchain an
 artifact hashes and review its license, advisories and secret/artifact contents.
 Historical results cannot attest a different candidate. No current source/editor/
 native test certifies industrial safety or production readiness.
+
+## Alpha package and command naming migration
+
+The direct CLI package/directory is now `oxideplc-cli` / `crates/oxideplc-cli`;
+the Rust library import is `oxideplc_cli` and the executable is `oxideplc`.
+Update Cargo selectors/dependencies/imports and replace the old `oxidec` command
+and executable paths in shell scripts and user editor settings. The renamed
+compiler reports `oxideplc 1.0.0-alpha`; the local extension requires that identity.
+The Cargo adapter remains `cargo oxideplc`. PLC semantics, CLI arguments and JSON
+schema are unchanged. No legacy `oxidec` alias is installed, avoiding a collision
+with an unrelated tool. The version remains unchanged and publication is disabled.

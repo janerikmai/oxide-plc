@@ -86,7 +86,7 @@ fn contained(root: &Path, path: &Path) -> Result<PathBuf, String> {
             Ok(m) if m.file_type().is_symlink() => {
                 return Err(format!(
                     "symlink components are unsupported: {}",
-                    oxidec::display_path(&full)
+                    oxideplc_cli::display_path(&full)
                 ));
             }
             Ok(_) => {}
@@ -94,7 +94,7 @@ fn contained(root: &Path, path: &Path) -> Result<PathBuf, String> {
             Err(e) => {
                 return Err(format!(
                     "cannot inspect {}: {e}",
-                    oxidec::display_path(&full)
+                    oxideplc_cli::display_path(&full)
                 ));
             }
         }
@@ -143,7 +143,7 @@ fn config(package: &Package) -> Result<Config, String> {
     }
     Ok(config)
 }
-fn run(cli: Cli) -> Result<String, oxidec::FileError> {
+fn run(cli: Cli) -> Result<String, oxideplc_cli::FileError> {
     let json = cli.message_format == "json";
     let (options, build, mapped) = match cli.command {
         Action::New(options) => return new::create(options, json),
@@ -250,24 +250,24 @@ fn run(cli: Cli) -> Result<String, oxidec::FileError> {
     )?;
     if build {
         // Validate once before creating any output directory or reporting a map.
-        let text = oxidec::read_source_report(&source, &identity)?;
-        let generated = oxidec::compile_report(&text, target, &identity, mapped)?;
+        let text = oxideplc_cli::read_source_report(&source, &identity)?;
+        let generated = oxideplc_cli::compile_report(&text, target, &identity, mapped)?;
         fs::create_dir_all(&output).map_err(|e| format!("cannot create output directory: {e}"))?;
         let output = output.join(format!("{}.{}", package.name, target.output_extension()));
-        oxidec::write_target_output(&output, &generated.code, target)?;
+        oxideplc_cli::write_target_output(&output, &generated.code, target)?;
         if mapped {
             Ok(generated.map_json(&identity, target))
         } else if json {
             Ok(oxide_compiler::source_map::success_json("build", &identity))
         } else {
-            Ok(format!("Generated {}", oxidec::display_path(&output)))
+            Ok(format!("Generated {}", oxideplc_cli::display_path(&output)))
         }
     } else {
-        oxidec::run_file_report(&source, target, None, &identity, false)?;
+        oxideplc_cli::run_file_report(&source, target, None, &identity, false)?;
         if json {
             Ok(oxide_compiler::source_map::success_json("check", &identity))
         } else {
-            Ok(format!("Checked {}", oxidec::display_path(&source)))
+            Ok(format!("Checked {}", oxideplc_cli::display_path(&source)))
         }
     }
 }
@@ -280,5 +280,5 @@ fn main() -> ExitCode {
     }
     let cli = Cli::parse_from(args);
     let json = cli.message_format == "json";
-    oxidec::finish(run(cli), json)
+    oxideplc_cli::finish(run(cli), json)
 }

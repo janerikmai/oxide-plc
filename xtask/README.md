@@ -18,6 +18,6 @@ when dependencies are already cached. The Node extension tests stay in Node.
 
 Ordinary workspace tests include benchmark methodology and LSP framing/UTF-16
 checks. The ignored `corpus_outcomes_through_real_cli` test needs a release
-`oxidec` and is run explicitly after the release build in CI. The ignored
+`oxideplc` and is run explicitly after the release build in CI. The ignored
 `child_fixture` test is a subprocess helper invoked by the methodology tests.
 Installed editor checks are opt-in and are not implied by unit-test success.

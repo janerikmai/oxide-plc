@@ -46,7 +46,7 @@ specify `oxideplc::function_block`, `oxideplc::cycle` and `oxideplc::data_block`
 (or the exact `use oxideplc as plc;` alias). They describe flat private bool/i16
 fields, a complete literal `new()` constructor, one `&mut self` scalar-returning
 cycle method, and const initializer recipes for distinct root instances. Native
-support macros compile this form unchanged; `oxidec check` validates it completely.
+support macros compile this form unchanged; `oxideplc check` validates it completely.
 Top-level declarations cannot shadow the annotation namespace (`oxideplc`, or
 `plc` with the alias). General structs, methods, references, imports and constant
 expressions remain outside the restricted forms.

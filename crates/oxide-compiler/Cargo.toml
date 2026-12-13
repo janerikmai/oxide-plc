@@ -3,8 +3,15 @@ name = "oxide-compiler"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-publish.workspace = true
+publish = ["crates-io"]
 license.workspace = true
+description = "Bounded Rust-to-PLC compiler emitting experimental Siemens SCL and IEC Structured Text"
+repository = "https://github.com/oxide-plc/oxide-plc"
+homepage = "https://github.com/oxide-plc/oxide-plc"
+readme = "README.md"
+keywords = ["plc", "compiler", "scl", "structured-text", "siemens"]
+categories = ["compilers", "development-tools"]
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
 
 [lints]
 workspace = true

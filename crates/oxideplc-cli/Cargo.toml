@@ -1,0 +1,29 @@
+[package]
+name = "oxideplc-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = ["crates-io"]
+license.workspace = true
+description = "OxidePLC command-line compiler for bounded Rust to experimental PLC source"
+repository = "https://github.com/oxide-plc/oxide-plc"
+homepage = "https://github.com/oxide-plc/oxide-plc"
+readme = "README.md"
+keywords = ["plc", "compiler", "scl", "structured-text", "siemens"]
+categories = ["compilers", "development-tools"]
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+
+[[bin]]
+name = "oxideplc"
+path = "src/main.rs"
+doc = false
+
+[lints]
+workspace = true
+
+[dependencies]
+oxide-compiler = { path = "../oxide-compiler", version = "=1.0.0-alpha" }
+clap = { version = "4.6", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1.0.157"
