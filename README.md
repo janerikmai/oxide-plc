@@ -25,8 +25,16 @@ oxideplc --version
 This builds from a checksum-pinned source commit and installs the Rust build
 dependency through Homebrew; no prebuilt bottle is provided. See the
 [tap and its installation checks](https://github.com/oxide-plc/homebrew-tap).
-Crates.io publication is being prepared; do not install the unrelated `oxidec`
-crate as a substitute.
+Alternatively, with Rust **1.95+** and Cargo installed, use the published
+[`oxideplc-cli`](https://crates.io/crates/oxideplc-cli) prerelease:
+
+```sh
+cargo install oxideplc-cli --version 1.0.0-alpha --locked
+oxideplc --version
+```
+
+The executable is `oxideplc`. The unrelated crates.io package named `oxidec` is
+not this project. See the [alpha distribution record](docs/releases/1.0.0-alpha.md).
 
 For source builds, install stable Rust **1.95 or newer**, Cargo, rustfmt and Clippy.
 Windows MSVC builds also need the matching C++ build tools and Windows SDK; Windows ARM64

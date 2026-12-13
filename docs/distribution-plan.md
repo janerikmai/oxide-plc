@@ -2,10 +2,11 @@
 
 **Distribution status and plan.** The project-owned
 [Homebrew tap](https://github.com/oxide-plc/homebrew-tap) is live for source-built
-`1.0.0-alpha`; its macOS installation/smoke CI passed. Crates.io publication is
-prepared but not yet published; other planned channels remain unpublished.
-Current compiler version is **1.0.0-alpha**. The compiler and direct CLI are being
-prepared for crates.io publication; other
+`1.0.0-alpha`; its macOS installation/smoke CI passed. The compiler and CLI
+**1.0.0-alpha** packages are published on crates.io; other planned channels remain
+unpublished. See the [distribution record](releases/1.0.0-alpha.md).
+Current compiler version is **1.0.0-alpha**. The compiler and direct CLI are
+published; other
 Rust workspace packages remain nonpublishable. The editor still uses local/private
 publisher metadata. The
 [organization roadmap](roadmap.md) defines the target release milestones.
@@ -42,10 +43,10 @@ Registry names checked through the crates.io API on **2026-12-13**:
 
 | Package role | Candidate registry name | Observation / required action |
 | --- | --- | --- |
-| Compiler library | `oxide-compiler` | No package found at the check; recheck before release |
+| Compiler library | `oxide-compiler` | Published 1.0.0-alpha; owner/checksum verified |
 | Annotation macros | `oxideplc-macros` | No package found at the check; recheck before release |
 | Native support | `oxideplc` | No package found at the check; recheck before release |
-| Direct CLI and shared IO library | `oxideplc-cli` | Implemented package name; executable `oxideplc`; no registry package found at the check |
+| Direct CLI and shared IO library | `oxideplc-cli` | Published 1.0.0-alpha; executable `oxideplc`; owner/checksum verified |
 | Cargo adapter | `cargo-oxideplc` | No package found at the check; recheck before release |
 | Development harness | `xtask` | Keep unpublished |
 
@@ -135,10 +136,10 @@ experimental alpha can precede vendor/hardware validation when those limits are
 explicit. The separate [stable release gates](roadmap.md#release-milestones) still
 require their advertised vendor, simulation and hardware evidence.
 
-## Initial direct-CLI publication preparation
+## Initial direct-CLI publication
 
-Owner-selected early distribution work targets the existing **1.0.0-alpha**
-compiler and `oxideplc-cli` packages, before the broader alpha.2 registry milestone.
+Owner-selected early distribution published the **1.0.0-alpha** compiler and
+`oxideplc-cli` packages, before the broader alpha.2 registry milestone.
 Only these two packages enable crates.io publication; the Cargo adapter, support
 crates and development harness remain unpublished. The CLI has an exact registry
 version requirement for the compiler. Package allowlists include source and
@@ -149,5 +150,5 @@ The organization-owned Homebrew tap is published under
 `oxide-plc/homebrew-tap`, using reviewed source commit `332a84d` and its SHA-256 checksum.
 It does not reserve a homebrew-core short name. The explicit install is
 `brew install oxide-plc/tap/oxideplc`; initial macOS installation/smoke checks passed.
-Registry login/name ownership and actual publication are separate
-from this preparation; do not infer a published crate from a local package build.
+The two crates are now published and owned by `janerikmai`; this does not
+reserve names for the remaining packages.

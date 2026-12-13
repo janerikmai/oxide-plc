@@ -21,6 +21,7 @@ for setup and Rust-to-SCL commands, then the [organization roadmap](roadmap.md) 
 
 - [Architecture](architecture.md), [testing](testing.md) and [API compatibility](api-stability.md).
 - [Organization roadmap](roadmap.md) and [distribution plan](distribution-plan.md): builds, crates.io, Marketplace and editor extraction.
+- [1.0.0-alpha distribution record](releases/1.0.0-alpha.md): published crates, Homebrew and verification scope.
 - [Performance reproduction](performance.md), [dependencies](dependencies.md) and [backend conformance](backend-conformance.md).
 - [Security](../SECURITY.md), [safety](safety.md), [target compatibility](target-platforms.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
 

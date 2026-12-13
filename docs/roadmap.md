@@ -7,17 +7,17 @@ Current compiler/workspace version: **1.0.0-alpha**. Organization:
 This is the public plan for Community development, distribution and repository
 ownership. Each milestone targets a real release version. Versions are targets,
 not dates or proof of readiness; a milestone closes only when its exit criteria
-are met. Roadmap changes alone do not publish artifacts. The owner has selected initial
-direct-CLI crates.io and Homebrew preparation early; that scope covers the compiler
-and CLI, not the broader support/Cargo package rollout planned for alpha.2.
+are met. Roadmap changes alone do not publish artifacts. Initial direct-CLI crates.io and Homebrew distribution shipped early in
+1.0.0-alpha; that scope covers the compiler and CLI, not the broader support/Cargo
+package rollout planned for alpha.2.
 
 ## Release milestones
 
 | Target version | Outcome | Exit criteria | State |
 | --- | --- | --- | --- |
-| **1.0.0-alpha** | Public source alpha | Organization-owned Apache-2.0 source, onboarding, explicit target limits, compiler/native/CLI tests and host CI | Current source baseline; initial direct-CLI distribution being prepared |
+| **1.0.0-alpha** | Public source alpha | Organization-owned Apache-2.0 source, onboarding, explicit target limits, compiler/native/CLI tests and host CI | Current; compiler/CLI published on crates.io and source-built Homebrew tap verified |
 | **1.0.0-alpha.1** | Downloadable compiler tools | Native Linux x64, Windows x64 and macOS ARM64 archives; checksums/notices; clean-machine smoke tests; owner-approved GitHub prerelease | Planned |
-| **1.0.0-alpha.2** | crates.io installation | Verify distributable packages and registry dependencies; publish the reviewed dependency graph; test installation and a registry-only starter project | Planned; naming and packaging work required |
+| **1.0.0-alpha.2** | Complete crates.io package family | Publish native support/macros and the Cargo adapter after packaging checks; test a registry-only starter project and family upgrades | Compiler/CLI shipped early at alpha; remaining packages planned |
 | **1.0.0-alpha.3** | Installable VS Code integration | Marketplace publisher/extension identity, reviewed VSIX, trusted/restricted host tests and documented compiler compatibility; first extension prerelease **0.1.0** | Planned; extension stays in the main repository |
 | **1.0.0-alpha.4** | Independent editor maintenance | Extraction criteria below met; extension moves to `oxide-plc/vscode-oxideplc`; standalone CI, issue routing and compatibility checks; extension prerelease **0.1.1** | Planned; extract only if ready |
 | **1.0.0-beta.1** | Evidence-backed vendor profiles | Documented alpha feedback disposition; exact STEP 7/TIA import/compile profiles and PLCSIM behavior for the advertised subset; remaining gaps explicitly excluded | Gated on access to licensed engineering tools and validation evidence |
@@ -71,6 +71,8 @@ Release the extension from the original repository first. At extraction, retain
 its Marketplace identity so users receive an ordinary update rather than being
 asked to install a duplicate extension. Keep compiler and extension version
 numbers independent, with a tested compatibility table.
+
+Initial distribution evidence is recorded in [the alpha distribution record](releases/1.0.0-alpha.md).
 
 ## Installation and publishing priorities
 
