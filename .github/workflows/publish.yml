@@ -1,0 +1,123 @@
+name: Publish Rust crates
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Immutable version tag already included in main (for example v1.0.0-alpha.2)
+        required: true
+        type: string
+      mode:
+        description: Verify authentication and existing packages, or publish missing versions
+        required: true
+        default: verify
+        type: choice
+        options: [verify, publish]
+permissions:
+  contents: read
+concurrency:
+  group: crates-io-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'oxide-plc/oxide-plc' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: crates-io
+    permissions:
+      contents: read
+      checks: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6, SHA-256 support
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
+        with:
+          toolchain: 1.95.0
+      - name: Validate immutable source and required candidate checks
+        id: source
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo run --locked -p xtask -- homebrew validate-tag --tag "$RELEASE_TAG"
+          commit=$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}")
+          git merge-base --is-ancestor "$commit" origin/main
+          gh api --paginate "repos/$GITHUB_REPOSITORY/commits/$commit/check-runs?per_page=100" --jq '.check_runs' | jq -s 'add' > "$RUNNER_TEMP/candidate-checks.json"
+          jq -e '
+            . as $checks |
+            ["msrv", "quality (ubuntu-latest)", "quality (windows-latest)", "quality (macos-latest)",
+             "build (ubuntu-22.04, x86_64-unknown-linux-gnu)", "build (windows-2025, x86_64-pc-windows-msvc)",
+             "build (macos-15, aarch64-apple-darwin)", "smoke (ubuntu-22.04, x86_64-unknown-linux-gnu, tar.gz)",
+             "smoke (windows-2025, x86_64-pc-windows-msvc, zip)", "smoke (macos-15, aarch64-apple-darwin, tar.gz)"] |
+            all(.[]; . as $name | [$checks[] | select(.name == $name and .app.id == 15368)] |
+                sort_by(.id) | last | .status == "completed" and .conclusion == "success")
+          ' "$RUNNER_TEMP/candidate-checks.json"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          ref: ${{ steps.source.outputs.commit }}
+          persist-credentials: false
+      - name: Validate the complete package family
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo metadata --offline --locked --no-deps --format-version 1 > "$RUNNER_TEMP/family.json"
+          jq -e --arg version "${RELEASE_TAG#v}" '
+            [.packages[] | select(.publish != [])] | sort_by(.name) |
+            (map(.name) == ["cargo-oxideplc", "oxide-compiler", "oxideplc", "oxideplc-cli", "oxideplc-macros"]) and
+            all(.[]; .version == $version and .publish == ["crates-io"] and
+              all(.dependencies[] | select(.name | IN("oxide-compiler", "oxideplc", "oxideplc-cli", "oxideplc-macros"));
+                .req == ("=" + $version)))
+          ' "$RUNNER_TEMP/family.json"
+          test -z "$(git status --porcelain)"
+      - name: Exchange GitHub identity for a temporary crates.io token
+        id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      - name: Verify or publish in dependency order
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          MODE: ${{ inputs.mode }}
+          SOURCE_COMMIT: ${{ steps.source.outputs.commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=${RELEASE_TAG#v}
+          : > "$RUNNER_TEMP/publication.ndjson"
+          for package in oxide-compiler oxideplc-macros oxideplc oxideplc-cli cargo-oxideplc; do
+            # Dependencies of each new package must be public before packaging it.
+            cargo package --registry crates-io --locked -p "$package"
+            archive="target/package/$package-$version.crate"
+            digest=$(sha256sum "$archive" | cut -d ' ' -f 1)
+            response="$RUNNER_TEMP/registry-version.json"
+            url="https://crates.io/api/v1/crates/$package/$version"
+            status=$(curl --user-agent "oxideplc-publishing (https://github.com/oxide-plc/oxide-plc)" --silent --show-error --retry 3 --max-time 60 --output "$response" --write-out '%{http_code}' "$url")
+            if [ "$status" = 404 ] && [ "$MODE" = publish ]; then
+              cargo publish --registry crates-io --locked -p "$package"
+              test "$(sha256sum "$archive" | cut -d ' ' -f 1)" = "$digest"
+              curl --user-agent "oxideplc-publishing (https://github.com/oxide-plc/oxide-plc)" --fail-with-body --silent --show-error --retry 3 --retry-all-errors --max-time 60 "$url" > "$response"
+              result=published
+            elif [ "$status" = 200 ]; then
+              result=already-published
+            else
+              echo "::error::$package: registry HTTP $status; verify mode never uploads missing versions."
+              exit 1
+            fi
+            jq -e --arg digest "$digest" '.version.checksum == $digest and .version.yanked == false' "$response"
+            jq -n --arg name "$package" --arg version "$version" --arg checksum "$digest" --arg source "$SOURCE_COMMIT" --arg result "$result" \
+              '{name:$name, version:$version, checksum:$checksum, source_commit:$source, result:$result}' >> "$RUNNER_TEMP/publication.ndjson"
+          done
+          jq -s --arg mode "$MODE" '{mode:$mode, packages:.}' "$RUNNER_TEMP/publication.ndjson" > "$RUNNER_TEMP/publication.json"
+          echo "### crates.io $MODE completed for $RELEASE_TAG" >> "$GITHUB_STEP_SUMMARY"
+          echo 'OIDC authentication succeeded; all five registry archive checksums match. Temporary token revoked by the authentication action after the job.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: crates-io-publication-${{ inputs.tag }}
+          path: ${{ runner.temp }}/publication.json
+          if-no-files-found: error
