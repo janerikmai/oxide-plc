@@ -202,3 +202,11 @@ its release event; the publishing workflow must explicitly dispatch this updater
 in that case. Existing owner/API-created release publications trigger the normal
 published event. Formula updates retain Apache notices and install the direct
 compiler only; Cargo adapter/editor distribution remains separate.
+
+## crates.io publishing credentials
+
+[Trusted Publishing](trusted-publishing.md) binds the five product crates to the
+main-only `publish.yml` workflow and `crates-io` environment. Run its default
+`verify` mode to test OIDC and existing package hashes without uploading. Future
+publication requires an explicit `publish` dispatch for an immutable, tested tag;
+no long-lived Cargo publishing token is stored in repository secrets.

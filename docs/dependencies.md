@@ -130,3 +130,13 @@ On 2026-12-14, `cargo audit --deny warnings` passed with no advisories or warnin
 for this lockfile, using RustSec database commit
 `9af89d8dc6de67777f9d58b78106c8add835ea2b`. This is dated advisory evidence,
 not a vendor, hardware or safety validation claim.
+
+## Trusted Publishing action (2026-12-14)
+
+Release automation adds the official `rust-lang/crates-io-auth-action` **v1.0.6**,
+pinned to `3268eb413133e2960fa4ae0e963ca76380c54cd9`. Its Apache-2.0/MIT licensing,
+Node 24 entry point, OIDC audience/registry exchange, secret masking and post-job
+token revocation were reviewed in the upstream source. It runs only in the
+main-only `crates-io` environment with job-scoped `id-token: write`; normal CI keeps
+read-only permissions. No Cargo dependency or compiler/runtime behavior changes.
+See [Trusted Publishing](trusted-publishing.md) for dispatch and recovery rules.

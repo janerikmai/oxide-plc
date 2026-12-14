@@ -21,6 +21,7 @@ for setup and Rust-to-SCL commands, then the [organization roadmap](roadmap.md) 
 ## Developing and validating
 
 - [Architecture](architecture.md), [testing](testing.md) and [API compatibility](api-stability.md).
+- [Trusted Publishing](trusted-publishing.md): token-free Cargo release credentials and verification.
 - [Organization roadmap](roadmap.md) and [distribution plan](distribution-plan.md): builds, crates.io, Marketplace and editor extraction.
 - [1.0.0-alpha.2 downloads](releases/1.0.0-alpha.2.md) and [initial crates/Homebrew publication](releases/1.0.0-alpha.md): artifacts and verification scope.
 - [Performance reproduction](performance.md), [dependencies](dependencies.md) and [backend conformance](backend-conformance.md).
