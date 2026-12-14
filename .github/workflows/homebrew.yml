@@ -103,7 +103,7 @@ jobs:
               '{message:$message,content:$content,sha:$sha,branch:$branch}' > "$UPDATE_WORK/update.json"
             gh api --method PUT "repos/$repo/contents/Formula/oxideplc.rb" --input "$UPDATE_WORK/update.json" > /dev/null
           fi
-          existing=$(gh pr list --repo "$repo" --head "$branch" --base main --state all --json number,state --jq '.[0] // empty')
+          existing=$(gh pr list --repo "$repo" --head "$branch" --base main --state all --json number,state,isCrossRepository --jq 'map(select(.isCrossRepository == false)) | .[0] // empty')
           if [ -n "$existing" ]; then
             test "$(jq -r .state <<< "$existing")" = OPEN || { echo '::error::A previous update PR was closed; review it manually.'; exit 1; }
             number=$(jq -r .number <<< "$existing")
