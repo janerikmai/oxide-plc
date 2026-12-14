@@ -116,8 +116,13 @@ generated source and maps were compared against a preserved syn 2 compiler:
 exactly, including structured diagnostic reports and source maps. Local stable
 and Rust 1.95 workspace suites each passed 162 tests (three intentional ignores);
 formatting, Clippy, release builds, documentation, the separately invoked CLI
-corpus and 14 editor consumer tests also passed. Native-host CI remains the merge
-gate for PR #2.
+corpus and 14 editor consumer tests also passed. Linux, Windows and macOS
+[compiler CI](https://github.com/oxide-plc/oxide-plc/actions/runs/49235112518),
+[native archive build/smoke checks](https://github.com/oxide-plc/oxide-plc/actions/runs/49235112357)
+and [CodeQL](https://github.com/oxide-plc/oxide-plc/actions/runs/49235108730) passed
+for implementation candidate
+`d372297e9c43b5d9b968d14b291583d7c3152421287dbee33b4fa8b52d3745ab`.
+The final PR head remains subject to the required checks before merge.
 
 On 2026-12-14, `cargo audit --deny warnings` passed with no advisories or warnings
 for this lockfile, using RustSec database commit
