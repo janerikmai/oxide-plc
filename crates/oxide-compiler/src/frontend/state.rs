@@ -54,7 +54,7 @@ fn simple_path(path: &syn::Path) -> Result<String> {
 }
 fn signature(sig: &syn::Signature, constructor: bool) -> Result<()> {
     if sig.asyncness.is_some()
-        || sig.unsafety.is_some()
+        || !matches!(sig.safety, syn::Safety::Default)
         || sig.abi.is_some()
         || !sig.generics.params.is_empty()
         || sig.generics.where_clause.is_some()
@@ -151,7 +151,7 @@ pub(super) fn lower(
             }
             Item::Impl(i) => {
                 attributes(&i.attrs)?;
-                if i.defaultness.is_some()
+                if i.modifiers.require_empty().is_err()
                     || i.unsafety.is_some()
                     || i.trait_.is_some()
                     || !i.generics.params.is_empty()
@@ -219,7 +219,7 @@ pub(super) fn lower(
             };
             visibility(&f.vis)?;
             ident(&f.sig.ident)?;
-            if f.defaultness.is_some() {
+            if f.modifiers.require_empty().is_err() {
                 return Err(unsupported(f));
             }
             if f.sig.ident == "new" {
@@ -342,12 +342,10 @@ pub(super) fn lower(
             return Err(unsupported(&cycle.sig));
         };
         attributes(&receiver.attrs)?;
-        if receiver
-            .reference
-            .as_ref()
-            .is_none_or(|(_, lifetime)| lifetime.is_some())
-            || receiver.mutability.is_none()
-            || receiver.colon_token.is_some()
+        if !matches!(
+            receiver.kind,
+            syn::ReceiverKind::Reference(_, None, Some(_))
+        ) || receiver.mutability.is_some()
         {
             return Err(unsupported(receiver));
         }
@@ -371,6 +369,7 @@ pub(super) fn lower(
         let fake = syn::ItemFn {
             attrs: vec![],
             vis: cycle.vis.clone(),
+            modifiers: syn::FnModifiers::default(),
             sig,
             block: Box::new(cycle.block.clone()),
         };

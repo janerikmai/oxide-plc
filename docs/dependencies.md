@@ -85,3 +85,41 @@ Native download packaging reuses the existing Rust dependencies and the host's
 added. The unprivileged download workflow builds with Rust 1.95.0 and pins official
 checkout/upload/download actions by full commit. Build and extraction/smoke jobs
 run separately; publishing remains a separate owner-authorized operation.
+
+## syn 3 parser migration (2026-12-14)
+
+[PR #2](https://github.com/oxide-plc/oxide-plc/pull/2) adopts syn **3.0.10** for
+compiler parsing and trusted native annotation macros. The
+[upstream migration notes](https://github.com/dtolnay/syn/releases/tag/3.0.0)
+were reviewed alongside the downloaded source and crates.io metadata. The
+release is maintained, not yanked, declares Rust **1.71**, and retains
+`MIT OR Apache-2.0`; MIT remains the selected dependency grant. Its MIT text
+matches the previous version byte for byte. Registry checksum:
+`4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79`.
+
+This consolidates the existing syn 2/syn 3 graph onto one syn 3 version: **55**
+registry packages, with no added registry dependencies. Root and IDE-example
+lockfiles are updated; root/compiler/CLI notices remove the unused syn 2 grant.
+Syn has no build script. Its existing proc-macro2/quote/unicode-ident dependencies
+and the trusted native-build boundary are unchanged. Compiler analysis still
+parses input as data and never expands input macros or runs input build scripts.
+
+Safety qualifiers require `Safety::Default`; cycles require only the ordinary
+lifetime-free `&mut self` receiver. Match guards remain rejected after their move
+to `Pat::Guard`. Modifier `require_empty` checks and a syntax-extension validation
+pass prevent newly represented data, including field defaults and type attributes,
+from being silently discarded. Unsupported syntax newly recognized by syn may now
+produce a located unsupported-construct diagnostic instead of a parse error;
+it does not become an accepted compiler feature. Existing tracked example reports,
+generated source and maps were compared against a preserved syn 2 compiler:
+27 tracked source files, 81 target-profile checks and 45 accepted builds matched
+exactly, including structured diagnostic reports and source maps. Local stable
+and Rust 1.95 workspace suites each passed 162 tests (three intentional ignores);
+formatting, Clippy, release builds, documentation, the separately invoked CLI
+corpus and 14 editor consumer tests also passed. Native-host CI remains the merge
+gate for PR #2.
+
+On 2026-12-14, `cargo audit --deny warnings` passed with no advisories or warnings
+for this lockfile, using RustSec database commit
+`9af89d8dc6de67777f9d58b78106c8add835ea2b`. This is dated advisory evidence,
+not a vendor, hardware or safety validation claim.

@@ -4,11 +4,11 @@ use quote::quote;
 use syn::{spanned::Spanned, *};
 
 fn scalar(ty: &Type) -> bool {
-    matches!(ty, Type::Path(p) if p.qself.is_none() && (p.path.is_ident("bool") || p.path.is_ident("i16")))
+    matches!(ty, Type::Path(p) if p.attrs.is_empty() && p.qself.is_none() && (p.path.is_ident("bool") || p.path.is_ident("i16")))
 }
 fn state_type(t: &Type) -> bool {
     scalar(t)
-        || matches!(t,Type::Path(p) if p.qself.is_none() && p.path.get_ident().is_some_and(|n| n.to_string().starts_with(|c:char| c.is_ascii_uppercase()) && !matches!(n.to_string().as_str(),"String"|"Vec"|"Box")))
+        || matches!(t,Type::Path(p) if p.attrs.is_empty() && p.qself.is_none() && p.path.get_ident().is_some_and(|n| n.to_string().starts_with(|c:char| c.is_ascii_uppercase()) && !matches!(n.to_string().as_str(),"String"|"Vec"|"Box")))
 }
 fn fail(node: &impl Spanned, message: &str) -> Error {
     Error::new(node.span(), message)
@@ -48,7 +48,11 @@ fn validate_block(s: &ItemStruct) -> Result<()> {
         || fields.named.is_empty()
         || !s.attrs.is_empty()
         || fields.named.iter().any(|f| {
-            !state_type(&f.ty) || retained(f).is_err() || !matches!(f.vis, Visibility::Inherited)
+            !state_type(&f.ty)
+                || f.default.is_some()
+                || f.modifiers.require_empty().is_err()
+                || retained(f).is_err()
+                || !matches!(f.vis, Visibility::Inherited)
         })
     {
         return Err(fail(
@@ -63,8 +67,9 @@ fn validate_cycle(f: &ImplItemFn) -> Result<()> {
     let Some(FnArg::Receiver(r)) = s.inputs.first() else {
         return Err(fail(s, "cycle requires &mut self"));
     };
-    if r.reference.as_ref().is_none_or(|(_, l)| l.is_some()) || r.mutability.is_none() || r.colon_token.is_some() || !r.attrs.is_empty()
-        || !f.attrs.is_empty() || !plain(&s.generics) || s.constness.is_some() || s.asyncness.is_some() || s.unsafety.is_some() || s.abi.is_some() || s.variadic.is_some()
+    if !matches!(r.kind, ReceiverKind::Reference(_, None, Some(_))) || r.mutability.is_some() || !r.attrs.is_empty()
+        || f.modifiers.require_empty().is_err()
+        || !f.attrs.is_empty() || !plain(&s.generics) || s.constness.is_some() || s.asyncness.is_some() || !matches!(s.safety, Safety::Default) || s.abi.is_some() || s.variadic.is_some()
         || !matches!(&s.output, ReturnType::Type(_, t) if scalar(t))
         || s.inputs.iter().skip(1).any(|p| !matches!(p, FnArg::Typed(p) if scalar(&p.ty) && p.attrs.is_empty() && matches!(p.pat.as_ref(), Pat::Ident(p) if p.by_ref.is_none() && p.mutability.is_none() && p.subpat.is_none() && p.attrs.is_empty()))) {
         return Err(fail(s, "cycle requires &mut self, immutable scalar inputs and a bool/i16 result"));
@@ -75,7 +80,11 @@ fn validate_data(c: &ItemConst) -> Result<()> {
     let Type::Path(t) = c.ty.as_ref() else {
         return Err(fail(c, "data_block requires a named block type"));
     };
-    let Some(name) = t.path.get_ident().filter(|_| t.qself.is_none()) else {
+    let Some(name) = t
+        .path
+        .get_ident()
+        .filter(|_| t.attrs.is_empty() && t.qself.is_none())
+    else {
         return Err(fail(t, "data_block requires a simple block type"));
     };
     let Expr::Call(call) = c.expr.as_ref() else {
@@ -85,7 +94,8 @@ fn validate_data(c: &ItemConst) -> Result<()> {
         return Err(fail(call, "data_block requires Block::new()"));
     };
     let seg: Vec<_> = p.path.segments.iter().collect();
-    if !c.attrs.is_empty()
+    if c.modifiers.require_empty().is_err()
+        || !c.attrs.is_empty()
         || !plain(&c.generics)
         || !call.attrs.is_empty()
         || !call.args.is_empty()
@@ -174,7 +184,7 @@ pub fn data_block(args: TokenStream, item: TokenStream) -> TokenStream {
 #[proc_macro_attribute]
 pub fn task(args: TokenStream, item: TokenStream) -> TokenStream {
     expand(args, item, |c: &ItemConst| {
-        if !c.attrs.is_empty() || !plain(&c.generics) {
+        if c.modifiers.require_empty().is_err() || !c.attrs.is_empty() || !plain(&c.generics) {
             return Err(fail(c, "task requires a plain Task constant"));
         }
         Ok(())
@@ -185,7 +195,7 @@ pub fn task(args: TokenStream, item: TokenStream) -> TokenStream {
 #[proc_macro_attribute]
 pub fn timer(args: TokenStream, item: TokenStream) -> TokenStream {
     expand(args, item, |c: &ItemConst| {
-        if !c.attrs.is_empty() || !plain(&c.generics) {
+        if c.modifiers.require_empty().is_err() || !c.attrs.is_empty() || !plain(&c.generics) {
             return Err(fail(c, "timer requires a plain Timer constant"));
         }
         Ok(())
@@ -196,9 +206,54 @@ pub fn timer(args: TokenStream, item: TokenStream) -> TokenStream {
 #[proc_macro_attribute]
 pub fn counter(args: TokenStream, item: TokenStream) -> TokenStream {
     expand(args, item, |c: &ItemConst| {
-        if !c.attrs.is_empty() || !plain(&c.generics) {
+        if c.modifiers.require_empty().is_err() || !c.attrs.is_empty() || !plain(&c.generics) {
             return Err(fail(c, "counter requires a plain Counter constant"));
         }
         Ok(())
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cycle_requires_default_safety_and_exact_exclusive_receiver() {
+        let source = "fn update(&mut self, input: bool) -> bool { input }";
+        validate_cycle(&syn::parse_str(source).unwrap()).unwrap();
+        let mut explicit_safe: ImplItemFn = syn::parse_str(source).unwrap();
+        explicit_safe.sig.safety = Safety::Safe(Default::default());
+        assert!(validate_cycle(&explicit_safe).is_err());
+        for receiver in [
+            "self",
+            "mut self",
+            "&self",
+            "&'static mut self",
+            "self: &mut Self",
+            "mut self: &mut Self",
+        ] {
+            let node = syn::parse_str(&source.replace("&mut self", receiver)).unwrap();
+            assert!(validate_cycle(&node).is_err(), "{receiver}");
+        }
+        for qualifier in ["unsafe ", "default ", "const ", "async "] {
+            let node = syn::parse_str(&format!("{qualifier}{source}")).unwrap();
+            assert!(validate_cycle(&node).is_err(), "{qualifier}");
+        }
+    }
+
+    #[test]
+    fn field_defaults_and_type_attributes_are_not_native_annotation_support() {
+        let mut state: ItemStruct = syn::parse_str("struct State { flag: bool }").unwrap();
+        let field = state.fields.iter_mut().next().unwrap();
+        let Type::Path(ty) = &mut field.ty else {
+            unreachable!()
+        };
+        ty.attrs.push(syn::parse_quote!(#[cfg(any())]));
+        assert!(validate_block(&state).is_err());
+        let default_field = syn::parse_str("struct State { flag: bool = false }").unwrap();
+        assert!(validate_block(&default_field).is_err());
+        let default_method =
+            syn::parse_str("default fn update(&mut self) -> bool { true }").unwrap();
+        assert!(validate_cycle(&default_method).is_err());
+    }
 }
