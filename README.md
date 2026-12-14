@@ -21,7 +21,8 @@ Verify `SHA256SUMS`, extract the archive and add its directory to PATH. Each arc
 includes `oxideplc` and `cargo-oxideplc`; the direct compiler needs no Rust installation.
 See [platform requirements and extraction instructions](docs/installation.md#downloadable-tools).
 
-Cargo and Homebrew currently provide the earlier **1.0.0-alpha** direct compiler.
+Cargo currently provides the earlier **1.0.0-alpha** direct compiler. Homebrew
+release updates arrive through tested PRs in the project-owned tap.
 
 On macOS, install the experimental alpha from the project-owned Homebrew tap:
 

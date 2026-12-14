@@ -50,6 +50,7 @@ trusted local development tooling; compiler/product packages do not depend on th
 
 | Package (locked) | Decision |
 | --- | --- |
+| semver 1.0.28 | Already locked through cargo_metadata; reused directly by the offline Homebrew release preparer to validate tags and prevent downgrades. MIT selected; MSRV 1.68. No new registry package or product dependency. |
 | sha2 0.11.3 | RustCrypto SHA-256 for provenance and output identity; default features disabled to omit unused OID support. MIT selected; MSRV 1.88. |
 | tempfile 3.27.0 | RAII temporary capture files and disposable projects/profiles; avoids output-pipe deadlocks and hand-written temporary name handling. MIT selected; MSRV 1.63. |
 | wait4 0.2.0 | Safe API over per-child Unix wait4 and Windows retained-handle PeakWorkingSetSize. MIT; MSRV 1.95. Exact pin because process lifecycle/accounting is methodology-critical. Source reviewed for specific-child reaping, EINTR handling, Darwin/Linux unit conversion and Windows handle lifetime. Zero/unavailable counters remain unavailable; unsupported platforms do not use cumulative fallback accounting. |

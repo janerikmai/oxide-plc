@@ -1,0 +1,115 @@
+name: Update Homebrew tap
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing published release tag, including prereleases (v1.0.0-alpha.1)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: homebrew-tap-updates
+  cancel-in-progress: false
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check scoped tap credential
+        env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          if [ -z "$TAP_TOKEN" ]; then
+            echo '::error::Configure HOMEBREW_TAP_TOKEN scoped to homebrew-tap: Contents and Pull requests read/write.'
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable wrapper
+        with:
+          toolchain: 1.95.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          repository: oxide-plc/homebrew-tap
+          ref: main
+          path: tap
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          persist-credentials: false
+      - name: Validate published release and prepare formula offline
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo run --locked -p xtask -- homebrew validate-tag --tag "$RELEASE_TAG"
+          work="$RUNNER_TEMP/oxide-homebrew-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$work/release"
+          gh api "repos/oxide-plc/oxide-plc/releases/tags/$RELEASE_TAG" > "$work/release.json"
+          commit=$(gh api "repos/oxide-plc/oxide-plc/commits/$RELEASE_TAG" --jq .sha)
+          [[ "$commit" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+          curl --fail --location --retry 3 --proto '=https' --tlsv1.2 \
+            "https://github.com/oxide-plc/oxide-plc/archive/$commit.tar.gz" --output "$work/source.tar.gz"
+          tar -xzf "$work/source.tar.gz" -C "$work/release" --strip-components=1
+          cargo metadata --offline --no-deps --format-version 1 \
+            --manifest-path "$work/release/Cargo.toml" > "$work/metadata.json"
+          cargo run --locked -p xtask -- homebrew prepare \
+            --tag "$RELEASE_TAG" --release "$work/release.json" --commit "$commit" \
+            --metadata "$work/metadata.json" --archive "$work/source.tar.gz" \
+            --formula tap/Formula/oxideplc.rb --output "$work/oxideplc.rb" > "$work/plan.json"
+          echo "work=$work" >> "$GITHUB_OUTPUT"
+          echo "changed=$(jq -r .changed "$work/plan.json")" >> "$GITHUB_OUTPUT"
+          cat "$work/plan.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or reuse the tap update PR
+        if: steps.prepare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          UPDATE_WORK: ${{ steps.prepare.outputs.work }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=oxide-plc/homebrew-tap
+          branch=$(jq -r .branch "$UPDATE_WORK/plan.json")
+          version=$(jq -r .version "$UPDATE_WORK/plan.json")
+          base=$(git -C tap rev-parse HEAD)
+          current=$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)
+          test "$base" = "$current" || { echo '::error::Tap advanced during preparation; rerun the update.'; exit 1; }
+          update=false
+          if gh api "repos/$repo/git/ref/heads/$branch" > "$UPDATE_WORK/branch.json" 2>/dev/null; then
+            gh api "repos/$repo/contents/Formula/oxideplc.rb?ref=$branch" --jq .content | base64 --decode > "$UPDATE_WORK/existing.rb"
+            if cmp -s "$UPDATE_WORK/oxideplc.rb" "$UPDATE_WORK/existing.rb"; then
+              :
+            elif [ "$(jq -r .object.sha "$UPDATE_WORK/branch.json")" = "$base" ] && cmp -s tap/Formula/oxideplc.rb "$UPDATE_WORK/existing.rb"; then
+              update=true
+            else
+              echo '::error::Existing update branch differs; review it manually.'
+              exit 1
+            fi
+          else
+            gh api --method POST "repos/$repo/git/refs" -f "ref=refs/heads/$branch" -f "sha=$base" > /dev/null
+            update=true
+          fi
+          if [ "$update" = true ]; then
+            blob=$(git -C tap rev-parse HEAD:Formula/oxideplc.rb)
+            encoded=$(base64 -w 0 "$UPDATE_WORK/oxideplc.rb")
+            jq -n --arg message "Update oxideplc to $version" --arg content "$encoded" \
+              --arg sha "$blob" --arg branch "$branch" \
+              '{message:$message,content:$content,sha:$sha,branch:$branch}' > "$UPDATE_WORK/update.json"
+            gh api --method PUT "repos/$repo/contents/Formula/oxideplc.rb" --input "$UPDATE_WORK/update.json" > /dev/null
+          fi
+          existing=$(gh pr list --repo "$repo" --head "$branch" --base main --state all --json number,state,isCrossRepository --jq 'map(select(.isCrossRepository == false)) | .[0] // empty')
+          if [ -n "$existing" ]; then
+            test "$(jq -r .state <<< "$existing")" = OPEN || { echo '::error::A previous update PR was closed; review it manually.'; exit 1; }
+            number=$(jq -r .number <<< "$existing")
+            echo "Reused https://github.com/$repo/pull/$number" >> "$GITHUB_STEP_SUMMARY"
+          else
+            jq -r --arg run "https://github.com/oxide-plc/oxide-plc/actions/runs/$GITHUB_RUN_ID" '"Update the source-built compiler to published release [" + .tag + "](" + .release_url + ").\n\nSource commit: `" + .source_commit + "`\n\nArchive SHA-256: `" + .archive_sha256 + "`\n\nThe release and CLI package versions were checked. Homebrew style, source installation and positive/negative smoke tests must pass before merging.\n\nGenerated by " + $run' "$UPDATE_WORK/plan.json" > "$UPDATE_WORK/body.md"
+            gh pr create --repo "$repo" --base main --head "$branch" --draft \
+              --title "Update oxideplc to $version" --body-file "$UPDATE_WORK/body.md" >> "$GITHUB_STEP_SUMMARY"
+          fi

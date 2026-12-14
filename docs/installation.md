@@ -1,6 +1,7 @@
 # Installation and command names
 
-Downloadable prerelease: **1.0.0-alpha.1**; Cargo/Homebrew: **1.0.0-alpha**. The executable is **oxideplc**;
+Downloadable prerelease: **1.0.0-alpha.1**; Cargo: **1.0.0-alpha**.
+Homebrew follows reviewed release updates in the [tap](https://github.com/oxide-plc/homebrew-tap). The executable is **oxideplc**;
 the crates.io package is **oxideplc-cli**. The old `oxidec` name refers to an
 unrelated registry project. See the [distribution record](releases/1.0.0-alpha.md)
 for published package checksums, source identity and validation limits.
@@ -27,7 +28,21 @@ oxideplc --help
 ```
 
 Expected identity: `oxideplc 1.0.0-alpha.1` for downloads/source;
-`oxideplc 1.0.0-alpha` for the current Cargo/Homebrew packages.
+`oxideplc 1.0.0-alpha` for the current Cargo package. Homebrew reports the version
+pinned in its reviewed formula; check it with `oxideplc --version`.
+
+To update an existing Homebrew installation after a tap update merges:
+
+```sh
+brew update
+brew upgrade oxide-plc/tap/oxideplc
+oxideplc --version
+```
+
+Published stable releases and prereleases propose an immutable source/checksum
+update in the tap. Its macOS style, source-install and smoke checks must pass before
+merge; publication does not immediately change the installed formula. See
+[Homebrew release automation](distribution-plan.md#homebrew-release-updates).
 
 ## Downloadable tools
 
