@@ -1,7 +1,7 @@
 # Installation and command names
 
-Candidate version: **1.0.0-alpha.2**. The commands below target that release;
-see [publication status](releases/1.0.0-alpha.2.md) before installing.
+Current release: **1.0.0-alpha.2**, available as native downloads and all five
+Rust packages. See [publication evidence](releases/1.0.0-alpha.2.md).
 Homebrew follows reviewed release updates in the [tap](https://github.com/oxide-plc/homebrew-tap). The executable is **oxideplc**;
 the crates.io package is **oxideplc-cli**. The old `oxidec` name refers to an
 unrelated registry project. See the [distribution record](releases/1.0.0-alpha.md)

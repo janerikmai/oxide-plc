@@ -1,16 +1,14 @@
 # Distribution plan
 
-**Distribution status and plan.** The project-owned
-[Homebrew tap](https://github.com/oxide-plc/homebrew-tap) is live for source-built
-compiler installations; its formula pins the reviewed release version, source
-commit and checksum. The compiler and CLI
-**1.0.0-alpha** packages are published on crates.io. Native **1.0.0-alpha.1**
-archives are published on GitHub Releases. See the [initial package record](releases/1.0.0-alpha.md)
-and [binary release evidence](releases/1.0.0-alpha.1.md); later planned channels remain unpublished.
-Current compiler candidate is **1.0.0-alpha.2**. All five product crates are
-enabled for its coordinated publication; see the [candidate checklist](releases/1.0.0-alpha.2.md).
-Until publication, the public versions above remain the available releases. The editor still uses local publisher metadata. The
-[organization roadmap](roadmap.md) defines the next release milestones.
+**Distribution status and plan.** All five product crates and native downloads
+are published at **1.0.0-alpha.2**. The project-owned
+[Homebrew tap](https://github.com/oxide-plc/homebrew-tap) installs the direct compiler
+from a reviewed source commit and checksum; release updates arrive through tested
+PRs. See [alpha.2 publication evidence](releases/1.0.0-alpha.2.md),
+[the initial package record](releases/1.0.0-alpha.md) and
+[the first native release](releases/1.0.0-alpha.1.md).
+The editor still uses local publisher metadata. Later distribution work follows
+the [organization roadmap](roadmap.md).
 
 ## Alpha.1: binary prereleases
 

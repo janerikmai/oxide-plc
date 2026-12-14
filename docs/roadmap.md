@@ -1,6 +1,6 @@
 # OxidePLC organization roadmap
 
-Current compiler/workspace candidate: **1.0.0-alpha.2**. Organization:
+Current compiler/workspace version: **1.0.0-alpha.2**. Organization:
 [oxide-plc](https://github.com/oxide-plc). Main repository:
 [oxide-plc/oxide-plc](https://github.com/oxide-plc/oxide-plc).
 
@@ -9,7 +9,7 @@ ownership. Each milestone targets a real release version. Versions are targets,
 not dates or proof of readiness; a milestone closes only when its exit criteria
 are met. Roadmap changes alone do not publish artifacts. Initial direct-CLI crates.io and Homebrew distribution shipped early in
 1.0.0-alpha; that scope covers the compiler and CLI, not the broader support/Cargo
-package rollout planned for alpha.2.
+package rollout completed in alpha.2.
 
 ## Release milestones
 
@@ -17,7 +17,7 @@ package rollout planned for alpha.2.
 | --- | --- | --- | --- |
 | **1.0.0-alpha** | Public source alpha | Organization-owned Apache-2.0 source, onboarding, explicit target limits, compiler/native/CLI tests and host CI | Completed; compiler/CLI published on crates.io and source-built Homebrew tap verified |
 | **1.0.0-alpha.1** | Downloadable compiler tools | Native Linux x64, Windows x64 and macOS ARM64 archives; checksums/notices; clean-machine smoke tests; owner-approved GitHub prerelease | Completed; [published archives and native verification](releases/1.0.0-alpha.1.md) |
-| **1.0.0-alpha.2** | Complete crates.io package family | Publish native support/macros and the Cargo adapter after packaging checks; test a registry-only starter project and family upgrades | In progress; [candidate packaging and publication checklist](releases/1.0.0-alpha.2.md) |
+| **1.0.0-alpha.2** | Complete crates.io package family | Publish native support/macros and the Cargo adapter after packaging checks; test a registry-only starter project and family upgrades | Completed; [five published crates, registry starter/upgrade checks and native downloads](releases/1.0.0-alpha.2.md) |
 | **1.0.0-alpha.3** | Installable VS Code integration | Marketplace publisher/extension identity, reviewed VSIX, trusted/restricted host tests and documented compiler compatibility; first extension prerelease **0.1.0** | Planned; extension stays in the main repository |
 | **1.0.0-alpha.4** | Independent editor maintenance | Extraction criteria below met; extension moves to `oxide-plc/vscode-oxideplc`; standalone CI, issue routing and compatibility checks; extension prerelease **0.1.1** | Planned; extract only if ready |
 | **1.0.0-beta.1** | Evidence-backed vendor profiles | Documented alpha feedback disposition; exact STEP 7/TIA import/compile profiles and PLCSIM behavior for the advertised subset; remaining gaps explicitly excluded | Gated on access to licensed engineering tools and validation evidence |

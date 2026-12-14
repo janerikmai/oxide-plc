@@ -1,9 +1,9 @@
 # Changelog
 
-## 1.0.0-alpha.2 (unreleased)
+## 1.0.0-alpha.2
 
 - Align all five product crates with exact first-party dependency versions and complete package notices.
-- Prepare registry publication for native support, annotation macros and the Cargo adapter.
+- Publish native support, annotation macros and the Cargo adapter on crates.io.
 - Add a registry-only Rust/SCL starter with native state-isolation tests.
 - Extend the local editor handshake to alpha.2 while retaining alpha and alpha.1 support.
 

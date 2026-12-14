@@ -13,10 +13,6 @@ Rust application or generated SCL/ST. See [licensing and output permissions](LIC
 This is experimental alpha software. Generated source requires engineering review: TIA Portal, PLCSIM and physical hardware compatibility
 remain unverified. There is no production-readiness or safety-certification claim.
 
-The alpha.2 release is being prepared; publication evidence is tracked in
-[the release checklist](docs/releases/1.0.0-alpha.2.md). Until publication, use the
-[alpha.1 downloads](https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.1).
-
 ## Quick start
 
 Download **1.0.0-alpha.2** tools for Linux x64, Windows x64 or macOS ARM64 from
@@ -25,7 +21,7 @@ Verify `SHA256SUMS`, extract the archive and add its directory to PATH. Each arc
 includes `oxideplc` and `cargo-oxideplc`; the direct compiler needs no Rust installation.
 See [platform requirements and extraction instructions](docs/installation.md#downloadable-tools).
 
-The alpha.2 candidate aligns all five Rust packages. Homebrew
+All five Rust packages are published at alpha.2. Homebrew
 release updates arrive through tested PRs in the project-owned tap.
 
 On macOS, install the experimental alpha from the project-owned Homebrew tap:
@@ -54,7 +50,7 @@ native test and PLC source-generation commands.
 The executable is `oxideplc`. The unrelated crates.io package named `oxidec` is
 not this project. See [installation and migration](docs/installation.md) for all
 methods, Cargo adapter setup and editor paths, or the
-[alpha distribution record](docs/releases/1.0.0-alpha.md) for checksums/evidence.
+[alpha.2 distribution record](docs/releases/1.0.0-alpha.2.md) for checksums/evidence.
 
 For source builds, install stable Rust **1.95 or newer**, Cargo, rustfmt and Clippy.
 Windows MSVC builds also need the matching C++ build tools and Windows SDK; Windows ARM64

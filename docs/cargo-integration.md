@@ -2,7 +2,7 @@
 
 The published `oxideplc-cli` package and Homebrew formula install the direct
 `oxideplc` compiler only. Install the `cargo oxideplc` adapter separately using the command below.
-These commands target the [alpha.2 candidate](releases/1.0.0-alpha.2.md).
+These commands use the [published alpha.2 release](releases/1.0.0-alpha.2.md).
 See [installation and command names](installation.md).
 
 
