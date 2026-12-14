@@ -3,6 +3,7 @@ mod benchmark;
 mod dist;
 mod homebrew;
 mod lsp;
+mod registry;
 mod support;
 mod vscode;
 
@@ -19,6 +20,16 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Task {
+    /// Check installed registry tools and the trusted registry-only starter.
+    RegistrySmoke {
+        #[arg(long)]
+        tools_root: PathBuf,
+        #[arg(long)]
+        report: PathBuf,
+        /// Label an explicit source replacement as staging, never public registry evidence.
+        #[arg(long)]
+        staged: bool,
+    },
     /// Validate release inputs and prepare a reviewed Homebrew formula update offline.
     Homebrew {
         #[command(subcommand)]
@@ -56,6 +67,11 @@ enum Task {
 
 fn run() -> Result<()> {
     match Cli::parse().command {
+        Task::RegistrySmoke {
+            tools_root,
+            report,
+            staged,
+        } => registry::run(&tools_root, &report, staged),
         Task::Homebrew { command } => homebrew::run(command),
         Task::Dist { command } => dist::run(command),
         Task::Benchmark { command } => benchmark::run(command),

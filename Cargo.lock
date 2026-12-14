@@ -78,7 +78,7 @@ dependencies = [
 
 [[package]]
 name = "cargo-oxideplc"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 dependencies = [
  "cargo_metadata",
  "clap",
@@ -277,7 +277,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "oxide-compiler"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 dependencies = [
  "proc-macro2",
  "serde_json",
@@ -286,7 +286,7 @@ dependencies = [
 
 [[package]]
 name = "oxideplc"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 dependencies = [
  "oxide-compiler",
  "oxideplc-macros",
@@ -294,7 +294,7 @@ dependencies = [
 
 [[package]]
 name = "oxideplc-cli"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 dependencies = [
  "clap",
  "oxide-compiler",
@@ -303,7 +303,7 @@ dependencies = [
 
 [[package]]
 name = "oxideplc-macros"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 dependencies = [
  "quote",
  "syn",
@@ -520,7 +520,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 dependencies = [
  "clap",
  "semver",

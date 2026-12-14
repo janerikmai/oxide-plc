@@ -2,6 +2,11 @@
 
 ## 1.0.0-alpha.2 (unreleased)
 
+- Align all five product crates with exact first-party dependency versions and complete package notices.
+- Prepare registry publication for native support, annotation macros and the Cargo adapter.
+- Add a registry-only Rust/SCL starter with native state-isolation tests.
+- Extend the local editor handshake to alpha.2 while retaining alpha and alpha.1 support.
+
 - Migrate compiler and native annotation parsing to syn 3 while retaining the
   documented language subset, receiver/safety restrictions and match-guard rejection.
 - Reject parser extension data such as field defaults instead of silently omitting it;
