@@ -1,0 +1,21 @@
+[package]
+name = "oxide-registry-starter"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+license = "Apache-2.0"
+
+[workspace]
+
+[dependencies]
+oxideplc = "=1.0.0-alpha.2"
+
+[package.metadata.oxideplc]
+target = "s7-1500"
+source = "src/logic.rs"
+output-dir = "build/plc"
+strict = true
+
+[lints.rust]
+unsafe_code = "forbid"

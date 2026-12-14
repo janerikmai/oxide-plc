@@ -106,7 +106,7 @@ pub(super) fn create(options: NewOptions, json: bool) -> Result<String, oxideplc
         // JSON string escaping is valid TOML basic-string escaping for this path subset.
         let literal = oxide_compiler::source_map::json_text(path.to_owned().into());
         format!(
-            "\n[dependencies]\noxideplc = {{ path = {literal}, version = \"=1.0.0-alpha.1\" }}\n"
+            "\n[dependencies]\noxideplc = {{ path = {literal}, version = \"=1.0.0-alpha.2\" }}\n"
         )
     } else {
         String::new()

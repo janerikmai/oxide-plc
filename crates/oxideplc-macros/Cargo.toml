@@ -3,8 +3,14 @@ name = "oxideplc-macros"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-publish.workspace = true
+publish = ["crates-io"]
 license.workspace = true
+description = "Trusted native annotations for OxidePLC function blocks and logical models"
+repository = "https://github.com/oxide-plc/oxide-plc"
+readme = "README.md"
+keywords = ["plc", "macros", "siemens"]
+categories = ["development-tools::procedural-macro-helpers"]
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
 
 [lints]
 workspace = true

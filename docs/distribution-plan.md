@@ -7,9 +7,9 @@ commit and checksum. The compiler and CLI
 **1.0.0-alpha** packages are published on crates.io. Native **1.0.0-alpha.1**
 archives are published on GitHub Releases. See the [initial package record](releases/1.0.0-alpha.md)
 and [binary release evidence](releases/1.0.0-alpha.1.md); later planned channels remain unpublished.
-Current compiler version is **1.0.0-alpha.1**. Compiler/direct CLI crates are
-published at the original alpha version; other Rust workspace packages remain
-nonpublishable. The editor still uses local publisher metadata. The
+Current compiler candidate is **1.0.0-alpha.2**. All five product crates are
+enabled for its coordinated publication; see the [candidate checklist](releases/1.0.0-alpha.2.md).
+Until publication, the public versions above remain the available releases. The editor still uses local publisher metadata. The
 [organization roadmap](roadmap.md) defines the next release milestones.
 
 ## Alpha.1: binary prereleases

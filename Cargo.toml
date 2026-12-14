@@ -3,7 +3,7 @@ members = ["crates/oxide-compiler", "crates/oxideplc-cli", "crates/oxideplc", "c
 resolver = "3"
 
 [workspace.package]
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 edition = "2024"
 rust-version = "1.95"
 publish = false

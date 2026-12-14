@@ -1,4 +1,4 @@
-# Semantic contract: 1.0.0-alpha.1
+# Semantic contract: 1.0.0-alpha.2
 
 Only the subset in `language-subset.md` is accepted. Validation is independent of
 rustc; syn alone supplies no semantic checking. Accepted programs have scalar,

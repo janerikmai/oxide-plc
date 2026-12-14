@@ -39,7 +39,7 @@ scoped; the implementation reads only its plain user/global value and ignores
 workspace/folder/language overrides. There is no PATH search, automatic installation
 or Cargo fallback. The selected executable and its inherited environment must be
 trusted; a version handshake is compatibility checking, not authentication or a
-sandbox. The extension accepts exactly `oxideplc 1.0.0-alpha` or `oxideplc 1.0.0-alpha.1`
+sandbox. The extension accepts exactly `oxideplc 1.0.0-alpha`, `oxideplc 1.0.0-alpha.1` or `oxideplc 1.0.0-alpha.2`
 and schema version 1.
 A mismatched or missing tool fails explicitly before compilation. The local extension manifest remains 1.0.0-alpha; compiler/workspace version is
 1.0.0-alpha.1. The declared stable API baseline is VS Code 1.100; actual editor

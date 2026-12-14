@@ -3,15 +3,21 @@ name = "cargo-oxideplc"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-publish.workspace = true
+publish = ["crates-io"]
 license.workspace = true
+description = "Cargo project scaffolding and offline Rust-to-PLC compiler integration"
+repository = "https://github.com/oxide-plc/oxide-plc"
+readme = "README.md"
+keywords = ["plc", "cargo", "scl", "structured-text", "siemens"]
+categories = ["development-tools::cargo-plugins", "compilers"]
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "templates/**"]
 
 [lints]
 workspace = true
 
 [dependencies]
-oxide-compiler = { path = "../oxide-compiler" }
-oxideplc-cli = { path = "../oxideplc-cli" }
+oxide-compiler = { path = "../oxide-compiler", version = "=1.0.0-alpha.2" }
+oxideplc-cli = { path = "../oxideplc-cli", version = "=1.0.0-alpha.2" }
 clap = { version = "4.6", features = ["derive"] }
 cargo_metadata = "0.23"
 

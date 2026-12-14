@@ -11,14 +11,14 @@ dependencies = [
 
 [[package]]
 name = "oxideplc"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 dependencies = [
  "oxideplc-macros",
 ]
 
 [[package]]
 name = "oxideplc-macros"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 dependencies = [
  "quote",
  "syn",

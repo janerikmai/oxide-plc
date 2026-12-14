@@ -84,7 +84,7 @@ fn help_version_and_argument_errors() {
     }
     assert_eq!(
         String::from_utf8(cli(&["--version"]).stdout).unwrap(),
-        "oxideplc 1.0.0-alpha.1\n",
+        "oxideplc 1.0.0-alpha.2\n",
         "Package renaming must preserve the executable identity used by editor clients"
     );
     assert!(

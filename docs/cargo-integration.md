@@ -1,19 +1,19 @@
 # Cargo check and build integration
 
 The published `oxideplc-cli` package and Homebrew formula install the direct
-`oxideplc` compiler only. The `cargo oxideplc` adapter is currently installed from
-a trusted source checkout using the command below; it is not yet on crates.io.
+`oxideplc` compiler only. Install the `cargo oxideplc` adapter separately using the command below.
+These commands target the [alpha.2 candidate](releases/1.0.0-alpha.2.md).
 See [installation and command names](installation.md).
 
 
-The compiler supports private `cargo-oxideplc`, delegating to the existing compiler
+The compiler supports `cargo-oxideplc`, delegating to the existing compiler
 library and oxideplc's shared bounded file handling. It generates source through the selected SCL/ST emitter;
 it does not build the native project or deploy PLC code.
 
 ## Install and invoke locally
 
 ```sh
-cargo install --path crates/cargo-oxideplc --locked
+cargo install cargo-oxideplc --version 1.0.0-alpha.2 --locked
 cargo oxideplc check --manifest-path path/to/Cargo.toml --target s7-1500
 cargo oxideplc build --manifest-path path/to/Cargo.toml --target s7-1500
 ```
@@ -21,7 +21,7 @@ cargo oxideplc build --manifest-path path/to/Cargo.toml --target s7-1500
 Without installation, use `cargo run -p cargo-oxideplc -- check ...`. Both direct
 `cargo-oxideplc check` and Cargo's extra `oxideplc` dispatch argument are supported.
 Installation builds trusted tool code; it is separate from project analysis.
-No package publishing or project-template command is provided.
+The `new` command creates [project templates](project-templates.md); it does not publish packages.
 
 ## Package metadata
 

@@ -3,14 +3,20 @@ name = "oxideplc"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-publish.workspace = true
+publish = ["crates-io"]
 license.workspace = true
+description = "Native annotations and explicit in-memory PLC lifecycle, task, timer and counter models"
+repository = "https://github.com/oxide-plc/oxide-plc"
+readme = "README.md"
+keywords = ["plc", "structured-text", "siemens", "simulation"]
+categories = ["development-tools", "simulation"]
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
 
 [lints]
 workspace = true
 
 [dependencies]
-oxideplc-macros = { path = "../oxideplc-macros" }
+oxideplc-macros = { path = "../oxideplc-macros", version = "=1.0.0-alpha.2" }
 
 [dev-dependencies]
-oxide-compiler = { path = "../oxide-compiler" }
+oxide-compiler = { path = "../oxide-compiler", version = "=1.0.0-alpha.2" }

@@ -1,8 +1,9 @@
 # Dependencies and licensing
 
 The workspace uses stable Rust 1.95 or newer, edition 2024 and Cargo resolver 3.
-Only the compiler and direct CLI are enabled for the owner-requested initial
-crates.io publication; the remaining first-party packages stay nonpublishable. First-party
+All five product crates are enabled for the owner-requested alpha.2 publication;
+`xtask` remains nonpublishable. No registry dependencies are added by this rollout.
+Each product package includes the Apache license, NOTICE and third-party notices. First-party
 code is [Apache-2.0 licensed, with proprietary-output permissions](../LICENSING.md).
 [Third-party notices](../THIRD_PARTY_NOTICES.md) record separate dependency grants.
 

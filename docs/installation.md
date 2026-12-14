@@ -1,6 +1,7 @@
 # Installation and command names
 
-Downloadable prerelease: **1.0.0-alpha.1**; Cargo: **1.0.0-alpha**.
+Candidate version: **1.0.0-alpha.2**. The commands below target that release;
+see [publication status](releases/1.0.0-alpha.2.md) before installing.
 Homebrew follows reviewed release updates in the [tap](https://github.com/oxide-plc/homebrew-tap). The executable is **oxideplc**;
 the crates.io package is **oxideplc-cli**. The old `oxidec` name refers to an
 unrelated registry project. See the [distribution record](releases/1.0.0-alpha.md)
@@ -10,9 +11,9 @@ for published package checksums, source identity and validation limits.
 
 | Method | Command | What it provides |
 | --- | --- | --- |
-| GitHub Releases | Download and verify the matching native archive | Both executables, version 1.0.0-alpha.1; direct compiler needs no Rust |
+| GitHub Releases | Download and verify the matching native archive | Both executables, version 1.0.0-alpha.2; direct compiler needs no Rust |
 | Homebrew on macOS | `brew install oxide-plc/tap/oxideplc` | Source-built direct compiler from the project-owned tap; Rust build dependency managed by Homebrew |
-| Cargo with Rust 1.95+ | `cargo install oxideplc-cli --version 1.0.0-alpha --locked` | Registry-built direct compiler, including Windows/Linux/macOS hosts with the required native build tools |
+| Cargo with Rust 1.95+ | `cargo install oxideplc-cli --version 1.0.0-alpha.2 --locked` | Registry-built direct compiler, including Windows/Linux/macOS hosts with the required native build tools |
 | Trusted source checkout | `cargo install --path crates/oxideplc-cli --locked` | Direct compiler built from that checkout |
 
 Windows MSVC needs the matching C++ build tools and Windows SDK; Windows ARM64
@@ -27,8 +28,7 @@ oxideplc --version
 oxideplc --help
 ```
 
-Expected identity: `oxideplc 1.0.0-alpha.1` for downloads/source;
-`oxideplc 1.0.0-alpha` for the current Cargo package. Homebrew reports the version
+Expected identity: `oxideplc 1.0.0-alpha.2`. Homebrew reports the version
 pinned in its reviewed formula; check it with `oxideplc --version`.
 
 To update an existing Homebrew installation after a tap update merges:
@@ -46,7 +46,7 @@ merge; publication does not immediately change the installed formula. See
 
 ## Downloadable tools
 
-Open [release v1.0.0-alpha.1](https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.1)
+Open [release v1.0.0-alpha.2](https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.2)
 and download your archive and `SHA256SUMS` into a new directory:
 
 | Archive suffix | Native test platform / requirements |
@@ -78,7 +78,7 @@ not reproduce browser quarantine or establish a successful Gatekeeper approval.
 
 The direct compiler and `cargo-oxideplc new` work without Rust/Cargo on PATH.
 Adapter `check` and `build` require installed Rust/Cargo 1.95+ for offline metadata;
-they do not execute the PLC input. Native support/macros remain source-only.
+they do not execute the PLC input. Native support/macros are separate Rust dependencies.
 
 ## Check Rust and generate PLC source
 
@@ -109,21 +109,31 @@ and [target limits](target-platforms.md) before considering engineering integrat
 
 ## Source checkout and Cargo integration
 
-The direct compiler does **not** install the `cargo oxideplc` adapter. That adapter
-is included in the downloadable archives; it is not yet published on crates.io.
-The native support/macro packages remain source-only. From a trusted
-checkout:
+The direct compiler does **not** install the `cargo oxideplc` adapter. Install it
+separately, or use both tools from a downloadable archive:
+
+```sh
+cargo install cargo-oxideplc --version 1.0.0-alpha.2 --locked
+cargo oxideplc --help
+```
+
+The [registry-only starter](../examples/registry-starter) uses
+`oxideplc = "=1.0.0-alpha.2"`; its matching annotation macros resolve transitively.
+Run its native tests and generate SCL using the commands in its README. Keep your
+application's generated Cargo.lock and use `--locked` for subsequent builds.
+
+For tool development from a trusted checkout:
 
 ```sh
 git clone https://github.com/oxide-plc/oxide-plc.git
 cd oxide-plc
 cargo install --path crates/cargo-oxideplc --locked
-cargo oxideplc --help
 ```
 
 Use [Cargo integration](cargo-integration.md) and [project templates](project-templates.md)
-for package-relative source selection and `cargo oxideplc new` examples. Do not
-assume that installing the direct CLI publishes or installs the other packages.
+for package-relative source selection. The function-block scaffolder still requires
+an explicit `--support-path`; use the registry starter for a project without local
+first-party path dependencies.
 
 For development without installing executables:
 
@@ -135,8 +145,7 @@ cargo xtask --help
 
 The Rust library names are `oxide_compiler` (published compiler package) and
 `oxideplc_cli` (shared CLI IO package). The native annotation support package
-`oxideplc` is a different component; continue using the documented explicit local
-support path until its own registry release is available.
+`oxideplc` is a different component, used by native applications rather than installed as a tool.
 
 ## VS Code and existing installations
 
