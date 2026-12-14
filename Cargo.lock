@@ -523,6 +523,7 @@ name = "xtask"
 version = "1.0.0-alpha.1"
 dependencies = [
  "clap",
+ "semver",
  "serde_json",
  "sha2",
  "tempfile",

@@ -45,6 +45,7 @@ pub fn inputs() -> Result<Value> {
         "rust-toolchain.toml",
         "docs/benchmark-protocol.json",
         "xtask/Cargo.toml",
+        "xtask/templates/oxideplc.rb",
         "crates/cargo-oxideplc/templates/LICENSE",
         "crates/cargo-oxideplc/templates/NOTICE",
         ".cargo/config.toml",

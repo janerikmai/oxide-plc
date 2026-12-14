@@ -2,7 +2,8 @@
 
 **Distribution status and plan.** The project-owned
 [Homebrew tap](https://github.com/oxide-plc/homebrew-tap) is live for source-built
-`1.0.0-alpha`; its macOS installation/smoke CI passed. The compiler and CLI
+compiler installations; its formula pins the reviewed release version, source
+commit and checksum. The compiler and CLI
 **1.0.0-alpha** packages are published on crates.io. Native **1.0.0-alpha.1**
 archives are published on GitHub Releases. See the [initial package record](releases/1.0.0-alpha.md)
 and [binary release evidence](releases/1.0.0-alpha.1.md); later planned channels remain unpublished.
@@ -65,7 +66,7 @@ shell commands and the user-only editor compiler path; see
 [the migration note](api-stability.md#alpha-package-and-command-naming-migration).
 
 The first-party name is not reserved by a missing API record. Recheck registry
-ownership and any future Homebrew formula name before publication. The project-owned Homebrew tap now supplies the original alpha direct compiler;
+ownership and any future Homebrew formula name before publication. The project-owned Homebrew tap supplies the reviewed direct-compiler release;
 it does not reserve a homebrew-core short name. Registry
 availability is not trademark clearance, and GitHub organization names are separate
 from package/publisher names.
@@ -155,3 +156,51 @@ It does not reserve a homebrew-core short name. The explicit install is
 `brew install oxide-plc/tap/oxideplc`; initial macOS installation/smoke checks passed.
 The two crates are now published and owned by `janerikmai`; this does not
 reserve names for the remaining packages.
+
+## Homebrew release updates
+
+`.github/workflows/homebrew.yml` runs for published stable releases and prereleases.
+It can also be dispatched manually with an existing published `v<version>` tag to
+retry or backfill an older release. It uses trusted tooling from the default branch,
+resolves the tag to its immutable commit, downloads that exact source archive,
+and reads its Cargo metadata offline without building the released project.
+
+The offline Rust `xtask homebrew prepare` helper validates the published upstream
+release, tag, CLI package version/binary and current formula layout. It computes
+SHA-256 over the downloaded archive, generates the version/commit/checksum update,
+rejects changed source for an existing version and skips downgrades or already
+current versions. Unexpected manual formula changes require template review.
+The formula template is included in development-tool source fingerprints.
+
+The workflow creates or reuses one draft PR per version in
+`oxide-plc/homebrew-tap`. It never pushes to tap main or merges a PR. The tap's
+`Homebrew formula` workflow checks style, installs from source and verifies the
+exact executable version, successful SCL generation and recursion rejection on
+macOS. These checks are a merge gate; a maintainer marks the draft ready and merges
+only after review and passing CI. No Linux Homebrew coverage or prebuilt bottle
+is implied.
+
+### Credential setup and retry
+
+The main repository's read-only `GITHUB_TOKEN` cannot write to the separate tap.
+Configure an Actions secret named **HOMEBREW_TAP_TOKEN** in `oxide-plc/oxide-plc`:
+a fine-grained GitHub token with resource owner `oxide-plc`, repository access only
+to `homebrew-tap`, and **Contents: read/write** plus **Pull requests: read/write**.
+Use an expiration and rotate it before expiry. A dedicated GitHub App installation
+token with equivalent scope is another option when its generation is configured.
+Do not store a broad owner token or paste credentials into issues or logs.
+
+The scoped token permits normal PR-triggered tap tests. The main repository token
+and PR workflows retain their read-only defaults; the updater runs only on release
+publication or an explicit workflow dispatch. Credentials are not persisted by
+checkout. Missing or expired tap credentials fail the update visibly; repair the
+secret and dispatch the same published tag again. A repeated run reuses a matching
+open PR, can recover an empty newly created branch, and refuses to overwrite a
+changed update branch or automatically reopen a closed PR.
+
+For old tags created before this workflow existed, use workflow dispatch from
+main. Creating a release through another workflow's `GITHUB_TOKEN` may suppress
+its release event; the publishing workflow must explicitly dispatch this updater
+in that case. Existing owner/API-created release publications trigger the normal
+published event. Formula updates retain Apache notices and install the direct
+compiler only; Cargo adapter/editor distribution remains separate.

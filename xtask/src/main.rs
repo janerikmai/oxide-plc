@@ -1,6 +1,7 @@
 //! Explicit local development checks. No tool installation or downloads.
 mod benchmark;
 mod dist;
+mod homebrew;
 mod lsp;
 mod support;
 mod vscode;
@@ -18,6 +19,11 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Task {
+    /// Validate release inputs and prepare a reviewed Homebrew formula update offline.
+    Homebrew {
+        #[command(subcommand)]
+        command: homebrew::Action,
+    },
     /// Package or independently smoke-test native downloadable tools.
     Dist {
         #[command(subcommand)]
@@ -50,6 +56,7 @@ enum Task {
 
 fn run() -> Result<()> {
     match Cli::parse().command {
+        Task::Homebrew { command } => homebrew::run(command),
         Task::Dist { command } => dist::run(command),
         Task::Benchmark { command } => benchmark::run(command),
         Task::CheckNativeIde {
