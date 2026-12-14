@@ -58,6 +58,9 @@ enum Task {
     CheckVscode {
         #[arg(long)]
         code: PathBuf,
+        /// Editor application binary for the host (CLI remains responsible for installation).
+        #[arg(long)]
+        code_executable: Option<PathBuf>,
         #[arg(long)]
         oxideplc: PathBuf,
         /// Install and exercise a reviewed VSIX in disposable editor profiles.
@@ -85,10 +88,17 @@ fn run() -> Result<()> {
         } => lsp::run(&rust_analyzer, &oxideplc, &report),
         Task::CheckVscode {
             code,
+            code_executable,
             oxideplc,
             vsix,
             report,
-        } => vscode::run(&code, &oxideplc, vsix.as_deref(), &report),
+        } => vscode::run(
+            &code,
+            code_executable.as_deref(),
+            &oxideplc,
+            vsix.as_deref(),
+            &report,
+        ),
     }
 }
 

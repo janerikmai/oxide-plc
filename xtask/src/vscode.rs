@@ -2,11 +2,23 @@ use crate::support::*;
 use serde_json::json;
 use std::{fs, path::Path, process::Command, time::Duration};
 
-pub fn run(code: &Path, oxideplc: &Path, vsix: Option<&Path>, report: &Path) -> Result<()> {
+pub fn run(
+    code: &Path,
+    code_executable: Option<&Path>,
+    oxideplc: &Path,
+    vsix: Option<&Path>,
+    report: &Path,
+) -> Result<()> {
     require(
         code.is_absolute() && oxideplc.is_absolute(),
         "--code and --oxideplc require absolute installed executable paths",
     )?;
+    if let Some(executable) = code_executable {
+        require(
+            executable.is_absolute(),
+            "--code-executable requires an absolute editor binary",
+        )?;
+    }
     let repo = root();
     if let Some(vsix) = vsix {
         require(
@@ -60,6 +72,7 @@ pub fn run(code: &Path, oxideplc: &Path, vsix: Option<&Path>, report: &Path) -> 
             "security.workspace.trust.startupPrompt":"never"}),
         )?;
         let runtime = if let Some(vsix) = vsix {
+            println!("Installing VSIX into {mode} disposable profile");
             command(
                 Command::new(code)
                     .arg("--user-data-dir")
@@ -69,7 +82,9 @@ pub fn run(code: &Path, oxideplc: &Path, vsix: Option<&Path>, report: &Path) -> 
                     .arg("--install-extension")
                     .arg(vsix),
                 120,
-            )?;
+            )
+            .map_err(|error| format!("{mode} VSIX installation failed: {error}"))?;
+            println!("Installed VSIX into {mode} profile");
             let expected = read_json(&repo.join("editors/vscode/package.json"))?;
             let mut candidates = Vec::new();
             for entry in fs::read_dir(profile.join("extensions"))? {
@@ -104,10 +119,14 @@ pub fn run(code: &Path, oxideplc: &Path, vsix: Option<&Path>, report: &Path) -> 
             repo.join("editors/vscode")
         };
         let result_path = profile.join("result.json");
-        let mut cmd = Command::new(code);
+        let launcher = code_executable.unwrap_or(code);
+        println!("Launching {mode} editor host: {}", launcher.display());
+        let mut cmd = Command::new(launcher);
+        if code_executable.is_none() {
+            cmd.arg("--wait");
+        }
         cmd.args([
             "--new-window",
-            "--wait",
             "--skip-welcome",
             "--skip-release-notes",
             "--disable-extensions",
@@ -128,7 +147,14 @@ pub fn run(code: &Path, oxideplc: &Path, vsix: Option<&Path>, report: &Path) -> 
         if mode == "trusted" {
             cmd.arg("--disable-workspace-trust");
         }
-        let output = capture(&mut cmd, Duration::from_secs(120), 8 * 1024 * 1024, false)?;
+        let output = capture(&mut cmd, Duration::from_secs(120), 8 * 1024 * 1024, false).map_err(
+            |error| {
+                format!(
+                    "{mode} editor host failed: {error}; test report exists: {}",
+                    result_path.exists()
+                )
+            },
+        )?;
         let log = std::env::temp_dir().join(format!("oxide-vscode-host-{mode}.log"));
         fs::write(&log, [output.stdout, output.stderr].concat())?;
         require(

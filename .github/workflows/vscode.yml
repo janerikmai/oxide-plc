@@ -93,15 +93,16 @@ jobs:
         shell: bash
         env:
           CODE_CLI: ${{ steps.code.outputs.cli }}
+          CODE_EXE: ${{ steps.code.outputs.executable }}
         run: |
           set -euo pipefail
           compiler="$GITHUB_WORKSPACE/target/release/oxideplc"
           checker="$GITHUB_WORKSPACE/target/release/xtask"
           if [ "$RUNNER_OS" = Windows ]; then compiler="$compiler.exe"; checker="$checker.exe"; fi
           if [ "$RUNNER_OS" = Linux ]; then
-            xvfb-run -a "$checker" check-vscode --code "$CODE_CLI" --oxideplc "$compiler" --vsix "$GITHUB_WORKSPACE/dist/oxideplc.vsix" --report "$RUNNER_TEMP/vscode-host.json"
+            xvfb-run -a "$checker" check-vscode --code "$CODE_CLI" --code-executable "$CODE_EXE" --oxideplc "$compiler" --vsix "$GITHUB_WORKSPACE/dist/oxideplc.vsix" --report "$RUNNER_TEMP/vscode-host.json"
           else
-            "$checker" check-vscode --code "$CODE_CLI" --oxideplc "$compiler" --vsix "$GITHUB_WORKSPACE/dist/oxideplc.vsix" --report "$RUNNER_TEMP/vscode-host.json"
+            "$checker" check-vscode --code "$CODE_CLI" --code-executable "$CODE_EXE" --oxideplc "$compiler" --vsix "$GITHUB_WORKSPACE/dist/oxideplc.vsix" --report "$RUNNER_TEMP/vscode-host.json"
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
