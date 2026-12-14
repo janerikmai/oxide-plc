@@ -75,6 +75,18 @@ fn native_macros_reject_invalid_annotations() {
             "cycle requires",
         ),
         (
+            "struct Bad; impl Bad { #[oxideplc::cycle] unsafe fn update(&mut self) -> bool { true } }",
+            "cycle requires",
+        ),
+        (
+            "struct Bad; impl Bad { #[oxideplc::cycle] fn update(self: &mut Self) -> bool { true } }",
+            "cycle requires",
+        ),
+        (
+            "struct Bad; impl Bad { #[oxideplc::cycle] fn update(&'static mut self) -> bool { true } }",
+            "cycle requires",
+        ),
+        (
             "#[oxideplc::data_block] const BAD: bool = true;",
             "Block::new()",
         ),

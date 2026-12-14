@@ -157,7 +157,7 @@ impl Context<'_> {
         let mut result_ty = None;
         for arm in &node.arms {
             attributes(&arm.attrs)?;
-            if arm.guard.is_some() {
+            if matches!(arm.pat, Pat::Guard(_)) {
                 return Err(unsupported(arm));
             }
             let Pat::Path(p) = &arm.pat else {

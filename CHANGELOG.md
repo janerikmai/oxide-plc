@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-alpha.2 (unreleased)
+
+- Migrate compiler and native annotation parsing to syn 3 while retaining the
+  documented language subset, receiver/safety restrictions and match-guard rejection.
+- Reject parser extension data such as field defaults instead of silently omitting it;
+  add compiler and native annotation regression coverage.
+
 ## 1.0.0-alpha.1
 
 - Native downloadable compiler and Cargo adapter for Linux x64, Windows x64 and macOS ARM64.

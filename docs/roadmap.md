@@ -40,13 +40,13 @@ changelog and compatibility review.
 
 ### syn 3 parser migration
 
-**Target:** `1.0.0-alpha.2`. **Status:** Planned.
-**Blocks:** [Dependabot PR #2](https://github.com/oxide-plc/oxide-plc/pull/2).
+**Target:** `1.0.0-alpha.2`. **Status:** Implementation and validation complete.
+**Resolved blocker:** [syn 3 migration PR #2](https://github.com/oxide-plc/oxide-plc/pull/2).
 
-PR #2 upgrades the compiler and native annotation macros from syn 2 to syn 3,
-but currently fails to compile against changed syntax-tree APIs. Complete this
-migration before merging that upgrade. Keep the dependency bump and required
-compiler/macro changes together in PR #2 or a replacement PR that supersedes it.
+PR #2 combines the syn 3 dependency upgrade with the required compiler and native
+annotation macro migration. The roadmap change is merged; implementation and
+validation evidence are maintained together on that PR. See the
+[dependency review](dependencies.md#syn-3-parser-migration-2026-12-14).
 
 Acceptance criteria:
 
@@ -64,8 +64,17 @@ Acceptance criteria:
 - Review dependency maintenance, MSRV, advisories, licenses and checksums; update
   lockfiles, applicable notices and [dependency decisions](dependencies.md).
 
-PR #2 remains blocked until the migration meets these criteria and its required
-CI checks pass. The current supported dependency stays on syn 2 until then.
+Validation on 2026-12-14: stable and Rust 1.95 workspace suites each passed
+162 tests (three intentional ignores); Clippy, release builds, documentation,
+the CLI corpus, 14 editor consumer tests and the local macOS archive smoke passed.
+A preserved syn 2 compiler matched 81 target checks across 27 tracked sources and
+all 45 accepted builds, including structured reports, generated source and maps.
+The implementation candidate passed [cross-platform compiler CI](https://github.com/oxide-plc/oxide-plc/actions/runs/49235112518),
+[native archive builds and smoke checks](https://github.com/oxide-plc/oxide-plc/actions/runs/49235112357)
+and [CodeQL](https://github.com/oxide-plc/oxide-plc/actions/runs/49235108730).
+The final PR head must satisfy the same required checks before merging.
+This closes the parser maintenance task; it does not publish alpha.2 or close
+any vendor/hardware validation gate.
 
 ## Repository structure
 

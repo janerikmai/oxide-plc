@@ -6,6 +6,7 @@ mod loops;
 mod recipes;
 mod records;
 mod state;
+mod syntax;
 mod tasks;
 mod timers;
 use crate::{diagnostic::Diagnostic, ir::*};
@@ -139,6 +140,7 @@ pub(crate) fn lower(source: &str) -> Result<Module> {
     let file: syn::File =
         syn::parse2(tokens).map_err(|e| Diagnostic::new("OXIDE-E0001", e.span(), e.to_string()))?;
     attributes(&file.attrs)?;
+    syntax::validate(&file)?;
     let enums = enums::collect(&file)?;
     let (record_file, specializations) = generics::expand(&file)?;
     let mut records = records::collect(&record_file)?;
@@ -151,9 +153,10 @@ pub(crate) fn lower(source: &str) -> Result<Module> {
         let Item::Fn(f) = item else { continue };
         attributes(&f.attrs)?;
         let s = &f.sig;
-        if s.constness.is_some()
+        if f.modifiers.require_empty().is_err()
+            || s.constness.is_some()
             || s.asyncness.is_some()
-            || s.unsafety.is_some()
+            || !matches!(s.safety, syn::Safety::Default)
             || s.abi.is_some()
             || !s.generics.params.is_empty()
             || s.generics.where_clause.is_some()
