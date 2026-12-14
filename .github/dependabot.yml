@@ -25,3 +25,16 @@ updates:
       github-actions:
         patterns:
           - "*"
+  - package-ecosystem: npm
+    directory: /editors/vscode/tools
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 5
+    groups:
+      extension-tools-compatible:
+        update-types:
+          - minor
+          - patch

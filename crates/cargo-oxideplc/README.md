@@ -4,7 +4,7 @@ Create local PLC projects and check/build a bounded Rust subset using trusted,
 offline Cargo metadata. Apache-2.0, Rust/Cargo 1.95+, edition 2024.
 
 ```sh
-cargo install cargo-oxideplc --version 1.0.0-alpha.2 --locked
+cargo install cargo-oxideplc --version 1.0.0-alpha.3 --locked
 cargo oxideplc new motor --target s7-1500
 cd motor
 cargo test --offline
@@ -14,14 +14,14 @@ cargo oxideplc build
 
 The adapter installs `cargo-oxideplc` for `cargo oxideplc`; the direct `oxideplc`
 command is installed separately with `cargo install oxideplc-cli --version
-1.0.0-alpha.2 --locked`.
+1.0.0-alpha.3 --locked`.
 
 Project creation only writes files: it does not invoke Cargo/Git, resolve/download
 dependencies, run build scripts or execute PLC input. Scalar templates have no
 support dependency. The function-block template keeps its explicit local
 `--support-path` requirement; for applications without a source checkout, use the
 [registry-only starter](https://github.com/oxide-plc/oxide-plc/tree/main/examples/registry-starter)
-with `oxideplc = "=1.0.0-alpha.2"`.
+with `oxideplc = "=1.0.0-alpha.3"`.
 
 Check/build use `cargo metadata --offline --no-deps` to select the source, then the
 shared compiler pipeline; analysis never expands input macros or runs input builds.

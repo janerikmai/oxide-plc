@@ -7,6 +7,10 @@ the crates.io package is **oxideplc-cli**. The old `oxidec` name refers to an
 unrelated registry project. See the [distribution record](releases/1.0.0-alpha.md)
 for published package checksums, source identity and validation limits.
 
+The source checkout currently prepares alpha.3 and reports `oxideplc 1.0.0-alpha.3`;
+its [release checklist](releases/1.0.0-alpha.3.md) remains open. Published installation
+commands below continue to use alpha.2 until that release completes.
+
 ## Choose an installation method
 
 | Method | Command | What it provides |

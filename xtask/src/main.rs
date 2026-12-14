@@ -60,6 +60,9 @@ enum Task {
         code: PathBuf,
         #[arg(long)]
         oxideplc: PathBuf,
+        /// Install and exercise a reviewed VSIX in disposable editor profiles.
+        #[arg(long)]
+        vsix: Option<PathBuf>,
         #[arg(long)]
         report: PathBuf,
     },
@@ -83,8 +86,9 @@ fn run() -> Result<()> {
         Task::CheckVscode {
             code,
             oxideplc,
+            vsix,
             report,
-        } => vscode::run(&code, &oxideplc, &report),
+        } => vscode::run(&code, &oxideplc, vsix.as_deref(), &report),
     }
 }
 

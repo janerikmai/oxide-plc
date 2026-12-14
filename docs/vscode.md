@@ -1,28 +1,32 @@
 # Minimal local VS Code integration
 
-The compiler provides the local/source-only [OxidePLC Local extension](../editors/vscode/README.md)
+The compiler provides the local desktop [OxidePLC extension](../editors/vscode/README.md)
 for explicit check/build actions on the saved active `.rs` file. It uses the
 installed direct oxideplc CLI, not Cargo project discovery. Standard Rust editing,
 macros, hover, navigation and native diagnostics remain with rust-analyzer; this
 extension registers no Rust parser, language server, completion or hover provider.
 
-## Local setup
+## Candidate installation
 
-Install/review `oxideplc` through [Cargo, Homebrew or a source build](installation.md),
-then load the extension from a trusted source checkout using the installed desktop
-editor. If the compiler is already installed, its workspace build is unnecessary:
+Extension prerelease **0.1.0** is being prepared for Marketplace under the proposed
+identity `oxide-plc.oxideplc`. Publisher registration and release are pending; see
+[the alpha.3 checklist](releases/1.0.0-alpha.3.md). Until publication, use the reviewed
+CI VSIX or the development checkout below.
+
+Install a reviewed VSIX in desktop VS Code with **Extensions → Install from VSIX**,
+or use `code --install-extension /absolute/path/to/oxideplc.vsix`. Install/review
+`oxideplc` separately through [Cargo, Homebrew or source](installation.md).
+The extension does not install a compiler or rust-analyzer.
+
+For source development:
 
 ```sh
 code --extensionDevelopmentPath=/physical/path/to/oxide-plc/editors/vscode /physical/path/to/project
 ```
 
-This opens a local Extension Development Host; there is no download, npm install,
-bundler, marketplace account, VSIX, global installation or publication step. For a
-persistent private local installation, copy the editors/vscode directory to an
-owner-controlled extension directory and launch `code --extensions-dir` with that
-directory. VS Code expects an extension subdirectory containing package.json,
-extension.js and core.js (README/tests can remain). Do not use a shared/synchronized
-extension directory without reviewing its disclosure implications.
+This opens a local Extension Development Host. The extension runtime is plain
+CommonJS and has no npm dependencies or compilation step. Packaging/test tools
+are isolated in `editors/vscode/tools` and excluded from the VSIX.
 
 Find the installed executable with `command -v oxideplc` (PowerShell:
 `(Get-Command oxideplc).Source`). In **user settings**, configure that reviewed
@@ -39,17 +43,25 @@ scoped; the implementation reads only its plain user/global value and ignores
 workspace/folder/language overrides. There is no PATH search, automatic installation
 or Cargo fallback. The selected executable and its inherited environment must be
 trusted; a version handshake is compatibility checking, not authentication or a
-sandbox. The extension accepts exactly `oxideplc 1.0.0-alpha`, `oxideplc 1.0.0-alpha.1` or `oxideplc 1.0.0-alpha.2`
+sandbox. The extension accepts exactly `oxideplc 1.0.0-alpha`, `oxideplc 1.0.0-alpha.1` `oxideplc 1.0.0-alpha.2` or `oxideplc 1.0.0-alpha.3`
 and schema version 1.
-A mismatched or missing tool fails explicitly before compilation. The local extension manifest remains 1.0.0-alpha; compiler/workspace version is
-1.0.0-alpha.1. The declared stable API baseline is VS Code 1.100; actual editor
-execution was tested on macOS ARM64 VS Code 1.149.0, not every allowed version/host.
+A mismatched or missing tool fails explicitly before compilation. Extension version is 0.1.0 on the prerelease channel, independently of compiler
+version 1.0.0-alpha.3. The declared API baseline is VS Code 1.100. Candidate
+packaged-host evidence is tracked in the release checklist; it does not attest
+every possible editor/OS combination.
 
 Open a local workspace, decide whether to trust its contents using VS Code's normal
 Workspace Trust UI, and open a saved UTF-8 `.rs` source file. Native rust-analyzer
 execution has its own [trusted-code boundary](ide-setup.md); this extension does
 not change those settings or install rust-analyzer. A [generated scalar project](project-templates.md)
 or the annotated IDE example's src/logic.rs provides a suitable entry file.
+
+## Existing private development installs
+
+Disable/remove the old `oxideplc-local.oxideplc-local` development installation,
+or stop its development host, before enabling the new `oxide-plc.oxideplc` identity.
+Both use the same command IDs; running both can conflict. The user setting
+`oxideplc.compilerPath` remains the same.
 
 ## Explicit commands
 

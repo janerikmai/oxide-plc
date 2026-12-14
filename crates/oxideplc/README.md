@@ -5,7 +5,7 @@ edition 2024. Add the prerelease dependency explicitly:
 
 ```toml
 [dependencies]
-oxideplc = "=1.0.0-alpha.2"
+oxideplc = "=1.0.0-alpha.3"
 ```
 
 ```rust

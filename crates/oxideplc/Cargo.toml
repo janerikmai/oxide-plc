@@ -16,7 +16,7 @@ include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE
 workspace = true
 
 [dependencies]
-oxideplc-macros = { path = "../oxideplc-macros", version = "=1.0.0-alpha.2" }
+oxideplc-macros = { path = "../oxideplc-macros", version = "=1.0.0-alpha.3" }
 
 [dev-dependencies]
-oxide-compiler = { path = "../oxide-compiler", version = "=1.0.0-alpha.2" }
+oxide-compiler = { path = "../oxide-compiler", version = "=1.0.0-alpha.3" }

@@ -6,7 +6,7 @@ Cargo package: `oxideplc-cli`. Executable: `oxideplc`. Shared Rust library:
 Install the published alpha explicitly:
 
 ```sh
-cargo install oxideplc-cli --version 1.0.0-alpha.2 --locked
+cargo install oxideplc-cli --version 1.0.0-alpha.3 --locked
 oxideplc --version
 oxideplc check motor.rs --target s7-1500
 oxideplc build motor.rs --target s7-1500 --output motor.scl

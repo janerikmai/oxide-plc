@@ -2,7 +2,7 @@
 
 The compiler implements definition-only experimental FB emission and test-only
 native/IR state execution under [Native annotations](annotations.md).
-Package version remains 1.0.0-alpha.2; no vendor compatibility is established.
+Package version remains 1.0.0-alpha.3; no vendor compatibility is established.
 
 ## Build a reusable definition
 
