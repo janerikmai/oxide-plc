@@ -9,7 +9,7 @@ license = "Apache-2.0"
 [workspace]
 
 [dependencies]
-oxideplc = "=1.0.0-alpha.2"
+oxideplc = "=1.0.0-alpha.3"
 
 [package.metadata.oxideplc]
 target = "s7-1500"

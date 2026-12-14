@@ -140,3 +140,23 @@ token revocation were reviewed in the upstream source. It runs only in the
 main-only `crates-io` environment with job-scoped `id-token: write`; normal CI keeps
 read-only permissions. No Cargo dependency or compiler/runtime behavior changes.
 See [Trusted Publishing](trusted-publishing.md) for dispatch and recovery rules.
+
+## VS Code packaging/test tools (alpha.3)
+
+The extension runtime remains dependency-free CommonJS. Its separate private
+`editors/vscode/tools` package pins official MIT-licensed `@vscode/vsce` **4.1.1**
+and `@vscode/test-electron` **3.1.0**, with an npm lockfile and Node **22+** baseline
+(CI uses Node 24). They package the extension and download exact official editor
+builds for disposable host tests. No npm lifecycle scripts are run during install.
+`yauzl` **3.4.0** and `yazl` **2.5.1** (MIT, already in the packaging tool's graph)
+are explicit development dependencies for bounded payload inspection and real ZIP
+tampering tests. None of these tools is included in the VSIX or compiler crates.
+
+The current vsce dependency range selects a minimatch release with moderate
+advisories GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4. A scoped override selects
+minimatch **11.0.13** (BlueOak-1.0.0, Node 20 or 22+, actively published), outside
+both advisory ranges. Its use is limited to development-time package globbing;
+actual package allowlists, packaging and negative artifact tests verify this
+major-version override. The complete development lockfile passed `npm audit` with
+zero findings on 2026-12-14. Keep this override until upstream permits a patched
+release; review it when updating vsce. No Rust registry dependency is added.

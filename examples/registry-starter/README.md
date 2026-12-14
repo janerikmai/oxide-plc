@@ -7,7 +7,7 @@ you may choose proprietary licensing for your own application additions.
 Install stable Rust 1.95+ with your platform's native build tools, then:
 
 ```sh
-cargo install cargo-oxideplc --version 1.0.0-alpha.2 --locked
+cargo install cargo-oxideplc --version 1.0.0-alpha.3 --locked
 cd examples/registry-starter
 cargo test
 cargo clippy --all-targets -- -D warnings

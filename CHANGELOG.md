@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-alpha.3 (unreleased)
+
+- Prepare the OxidePLC VS Code extension 0.1.0 prerelease for Marketplace, with the organization monogram, runtime-only VSIX and explicit compiler compatibility.
+- Add packaged-extension inspection/tampering checks and disposable trusted/restricted host tests.
+- Add main-only Marketplace OIDC publishing of the exact source-matching CI artifact.
+- Align the five Rust packages at alpha.3; compiler semantics and JSON schema remain unchanged.
+
 ## 1.0.0-alpha.2
 
 - Align all five product crates with exact first-party dependency versions and complete package notices.

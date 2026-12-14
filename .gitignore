@@ -16,3 +16,8 @@ __pycache__/
 
 # Native release staging
 /dist/
+
+# Extension development tools and packaged artifacts
+node_modules/
+.vscode-test/
+*.vsix

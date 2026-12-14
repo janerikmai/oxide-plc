@@ -13,6 +13,10 @@ Rust application or generated SCL/ST. See [licensing and output permissions](LIC
 This is experimental alpha software. Generated source requires engineering review: TIA Portal, PLCSIM and physical hardware compatibility
 remain unverified. There is no production-readiness or safety-certification claim.
 
+The source checkout is preparing **1.0.0-alpha.3** and extension prerelease
+**0.1.0**; [the release checklist](docs/releases/1.0.0-alpha.3.md) tracks remaining
+gates. The installation commands below use the currently published alpha.2.
+
 ## Quick start
 
 Download **1.0.0-alpha.2** tools for Linux x64, Windows x64 or macOS ARM64 from

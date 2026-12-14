@@ -1,7 +1,9 @@
 # Documentation
 
-OxidePLC **1.0.0-alpha.2** is experimental. Start with the [root README](../README.md)
+OxidePLC is experimental; the current source candidate is **1.0.0-alpha.3**. Start with the [root README](../README.md)
 for setup and Rust-to-SCL commands, then the [organization roadmap](roadmap.md) for version milestones and repository plans.
+
+- [Alpha.3 candidate and editor distribution](releases/1.0.0-alpha.3.md): current preparation gates.
 
 ## Using the alpha
 

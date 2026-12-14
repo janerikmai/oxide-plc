@@ -23,7 +23,7 @@ Starter files are Apache-2.0 licensed and include their license and attribution.
 for your own additions; proprietary applications and generated SCL/ST are allowed.
 See [output permissions](../LICENSING.md). The scalar example has no dependency.
 The function-block example uses the explicitly selected local oxideplc path and
-requires version `=1.0.0-alpha.2`; two instance recipes and a native isolation test
+requires version `=1.0.0-alpha.3`; two instance recipes and a native isolation test
 use the existing annotation/lifecycle API. Local dependency paths are escaped in
 the manifest. Creation checks a real directory and regular Cargo.toml, not package
 identity, dependency safety or trust. Review the selected support checkout.

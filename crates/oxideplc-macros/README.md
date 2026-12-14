@@ -6,7 +6,7 @@ this implementation crate directly:
 
 ```toml
 [dependencies]
-oxideplc = "=1.0.0-alpha.2"
+oxideplc = "=1.0.0-alpha.3"
 ```
 
 `function_block`, `cycle` and `data_block` annotate the documented restricted native
