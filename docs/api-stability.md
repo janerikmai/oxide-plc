@@ -1,6 +1,6 @@
 # API stability and compatibility
 
-Current candidate: **1.0.0-alpha.2**, Rust 1.95+, edition 2024.
+Current version: **1.0.0-alpha.2**, Rust 1.95+, edition 2024.
 This alpha is not a previously published stable artifact. Public Rust shapes,
 report schemas and generated behavior require compatibility review; version
 changes do not imply vendor validation or release approval.
@@ -89,5 +89,6 @@ compiler reports `oxideplc 1.0.0-alpha.2`; the local extension explicitly accept
 that identity and the previously published alpha.1 and alpha identities, with schema 1.
 The Cargo adapter remains `cargo oxideplc`. PLC semantics, CLI arguments and JSON
 schema are unchanged. No legacy `oxidec` alias is installed, avoiding a collision
-with an unrelated tool. Only the compiler/direct CLI have been published on crates.io, at 1.0.0-alpha;
-the 1.0.0-alpha.1 milestone adds downloadable executables.
+with an unrelated tool. The initial alpha published the compiler/direct CLI;
+alpha.1 added downloadable executables. Alpha.2 publishes the complete five-crate
+family at matching versions, including native support/macros and the Cargo adapter.
