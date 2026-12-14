@@ -36,6 +36,37 @@ for Marketplace installation or vendor validation. Additional patch/prerelease
 candidates may be scheduled to fix concrete problems; they require their own
 changelog and compatibility review.
 
+## Planned compiler maintenance
+
+### syn 3 parser migration
+
+**Target:** `1.0.0-alpha.2`. **Status:** Planned.
+**Blocks:** [Dependabot PR #2](https://github.com/oxide-plc/oxide-plc/pull/2).
+
+PR #2 upgrades the compiler and native annotation macros from syn 2 to syn 3,
+but currently fails to compile against changed syntax-tree APIs. Complete this
+migration before merging that upgrade. Keep the dependency bump and required
+compiler/macro changes together in PR #2 or a replacement PR that supersedes it.
+
+Acceptance criteria:
+
+- Adapt the compiler and trusted native annotation macros to the reviewed syn 3
+  APIs, including match guards, function safety, item modifiers and receivers.
+- Preserve the documented accepted Rust subset, rejection boundaries, located
+  diagnostics, typed IR and deterministic SCL/ST output. Review newly parsed
+  syntax explicitly and reject unsupported forms.
+- Add focused regression tests for affected accepted constructs and rejection
+  paths, especially match guards, unsafe declarations, impl modifiers and
+  receiver forms. Compare generated output with the syn 2 baseline.
+- Retain stable Rust 1.95 and edition 2024 compatibility. Pass formatting,
+  Clippy, workspace tests, release builds, documentation, release CLI corpus,
+  consumer-contract tests and native archive smoke checks on the supported hosts.
+- Review dependency maintenance, MSRV, advisories, licenses and checksums; update
+  lockfiles, applicable notices and [dependency decisions](dependencies.md).
+
+PR #2 remains blocked until the migration meets these criteria and its required
+CI checks pass. The current supported dependency stays on syn 2 until then.
+
 ## Repository structure
 
 | Repository | Purpose | When |
