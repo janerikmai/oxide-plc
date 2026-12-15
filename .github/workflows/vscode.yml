@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
           repository: oxide-plc/vscode-oxideplc
-          ref: de77c6b54873d1fdb3d05dc0ea1a66bec133ff62
+          ref: 15866c8faaefa1843c4d61f8c6991ea90e5ebab8
           path: .editor-contract
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
