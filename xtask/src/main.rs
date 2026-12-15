@@ -5,7 +5,6 @@ mod homebrew;
 mod lsp;
 mod registry;
 mod support;
-mod vscode;
 
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
@@ -54,21 +53,6 @@ enum Task {
         #[arg(long)]
         report: PathBuf,
     },
-    /// Run installed VS Code in disposable trusted and restricted profiles.
-    CheckVscode {
-        #[arg(long)]
-        code: PathBuf,
-        /// Editor application binary for the host (CLI remains responsible for installation).
-        #[arg(long)]
-        code_executable: Option<PathBuf>,
-        #[arg(long)]
-        oxideplc: PathBuf,
-        /// Install and exercise a reviewed VSIX in disposable editor profiles.
-        #[arg(long)]
-        vsix: Option<PathBuf>,
-        #[arg(long)]
-        report: PathBuf,
-    },
 }
 
 fn run() -> Result<()> {
@@ -86,19 +70,6 @@ fn run() -> Result<()> {
             oxideplc,
             report,
         } => lsp::run(&rust_analyzer, &oxideplc, &report),
-        Task::CheckVscode {
-            code,
-            code_executable,
-            oxideplc,
-            vsix,
-            report,
-        } => vscode::run(
-            &code,
-            code_executable.as_deref(),
-            &oxideplc,
-            vsix.as_deref(),
-            &report,
-        ),
     }
 }
 

@@ -29,13 +29,12 @@ snapshot does not establish vendor syntax or runtime correctness. The state-desi
 fixture under `crates/oxide-compiler/tests/fixtures` is ordinary Rust syntax and
 is statically checked as part of the suite.
 
-The local editor consumer tests use Node:
+Editor consumer tests live in [the extension repository](https://github.com/oxide-plc/vscode-oxideplc).
+The compiler's `Released editor consumer contract` workflow checks out an immutable
+editor commit and runs `node --test .editor-contract/test/*.test.js` with
+`OXIDEPLC_TEST_COMPILER` pointing to the candidate compiler's absolute path.
+Standalone editor CI uses pinned published compiler artifacts for its native hosts.
 
-```sh
-node --test editors/vscode/test/core.test.js editors/vscode/test/controller.test.js
-```
-
-Some editor integration tests use `target/release/oxideplc`; build it first.
 `cargo test -p oxideplc --release --locked` runs optimized native-model tests.
 Native builds, macros, test harnesses and adapters execute trusted code; source
 submitted to compiler check/build is never executed.
