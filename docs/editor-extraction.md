@@ -1,49 +1,53 @@
-# Selected task: independent VS Code extension maintenance
+# VS Code repository migration
 
-Owner-selected scope: move the extension to oxide-plc/vscode-oxideplc, preserving
-its Marketplace identity and relevant history. Compiler version remains alpha.3;
-extension candidate is 0.1.1. This is the editor-maintenance portion of the alpha.4
-roadmap, not an automatic new compiler release or broader roadmap execution.
+The editor is maintained in [oxide-plc/vscode-oxideplc](https://github.com/oxide-plc/vscode-oxideplc).
+Extension **0.1.1** keeps Marketplace identity **oxide-plc.oxideplc** and the existing
+prerelease update channel. Compiler release **1.0.0-alpha.3** remains current; this
+editor-maintenance work does not publish compiler alpha.4.
 
-Dependency: alpha.3 artifacts and Marketplace 0.1.0 are published; public installation
-and runtime byte equality are verified. The final alpha.3 documentation is PR #11.
-This cutover PR is stacked on that record until it merges.
+## Ownership and compatibility
 
-## Prepared implementation
+Editor issues, packaging, native editor host checks, dependency/security updates
+and Marketplace publishing belong to the extension repository. Compiler language,
+CLI/report semantics, native support and compiler distribution remain here.
+The old editor directory, full editor workflow and `check-vscode` xtask command
+move out through [cutover PR #12](https://github.com/oxide-plc/oxide-plc/pull/12).
 
-- History-preserving subtree export with an audited object-format mapping in the new
-  repository. Authors, timestamps, messages and tracked file bytes were verified.
-- Same oxide-plc.oxideplc identity, Apache LICENSE/NOTICE, monogram and runtime modules.
-- Standalone official packaging/editor SDK tools and private Rust host checker.
-- Compiler archives pinned by release, source commit and SHA-256; no sibling compiler
-  checkout, runtime downloads, PATH search, telemetry or input execution is added.
-- Compiler CI pins an exact editor commit and tests its dependency-free consumer
-  contract against the candidate compiler. This protects future report/version changes.
-- Protected main, five required editor checks, immutable release tags, dependency
-  maintenance and a main-only vscode-marketplace environment in the new repository.
+The runtime modules, Apache LICENSE/NOTICE, organization monogram, user-level
+`oxideplc.compilerPath` and supported alpha–alpha.3 compiler identities are preserved.
+Users upgrade the installed extension normally; no duplicate Marketplace extension
+or compiler download on activation is introduced. See [editor setup](vscode.md).
 
-## Local evidence
+Relevant source history was split and imported with verified authors, timestamps,
+messages and file bytes. [The history map](https://github.com/oxide-plc/vscode-oxideplc/blob/v0.1.1/HISTORY-MAP.json)
+records the original SHA-256 to GitHub SHA-1 commit conversion; the extension's
+[migration record](https://github.com/oxide-plc/vscode-oxideplc/blob/v0.1.1/MIGRATION.md)
+retains the extraction provenance.
 
-Compiler-side fmt, Clippy, 166 Rust tests (three intentional ignores), release build
-and fourteen external consumer tests passed. Seven actual VSIX tests also pass. The extracted VSIX passed
-trusted and Restricted Mode tests in native macOS ARM64 VS Code 1.150.0 using the
-checksum-verified public alpha.3 compiler. The Rust host checker passes MSRV 1.95
-build/tests, fmt and Clippy; its registry dependencies match the reviewed compiler
-lockfile. Linux current/minimum-editor standalone hosted checks pass. Windows found
-a PowerShell runtime mismatch in the downloader; the focused fix is under CI in
-oxide-plc/vscode-oxideplc#3. Native macOS hosted CI remains required.
+## Independent checks in both directions
 
-## Remaining cutover gates
+Editor CI downloads reviewed compiler archives pinned by version, source commit
+and SHA-256, then tests one identical VSIX on native Windows x64, Linux x64 and
+macOS ARM64. Linux also exercises the minimum VS Code 1.100 API baseline.
+No sibling compiler checkout is needed. The standalone private Rust host checker
+uses the same reviewed registry dependencies as the compiler's previous harness;
+none of those development tools ship in the VSIX.
 
-1. Standalone Windows/Linux/macOS and minimum-editor CI pass on the final source.
-2. The compiler's pinned reverse consumer contract and required CI pass.
-3. Owner-approved Marketplace policy is Active for: repository oxide-plc/vscode-oxideplc,
-   workflow publish.yml, environment vscode-marketplace; retain the old policy until
-   the new workflow succeeds. Its numeric repository ID is 1497486058.
-4. Publish/reinstall the exact CI-tested 0.1.1 VSIX through OIDC and verify identity,
-   update behavior and runtime bytes. No duplicate Marketplace extension is created.
-5. Merge the reviewed compiler cutover, update ownership/issue links and retire the
-   old publishing policy. Record immutable new source/artifact/CI evidence here.
+Compiler CI checks out editor commit
+`15866c8faaefa1843c4d61f8c6991ea90e5ebab8` and runs its dependency-free consumer
+suite against the candidate compiler. That reverse contract has passed hosted CI.
+Compatibility changes must update these explicit pins with reviewed evidence;
+neither repository silently consumes the other's latest main.
 
-Broad alpha feedback and TIA/PLCSIM/vendor/runtime/hardware/safety evidence remain
-separate. No such validation or production readiness is claimed by this extraction.
+## Release and handover evidence
+
+- Immutable editor tag: [v0.1.1](https://github.com/oxide-plc/vscode-oxideplc/tree/v0.1.1), source `15866c8faaefa1843c4d61f8c6991ea90e5ebab8`.
+- [Standalone CI](https://github.com/oxide-plc/vscode-oxideplc/actions/runs/49500605794): packaging plus Windows/Linux/macOS current-editor hosts and Linux minimum-editor host passed.
+- All four downloaded native reports reference VSIX SHA-256 `d76118257b320d2fea8186781ad3be9ef53edc4783d2ebf8214a2700f464de78` and pass trusted/Restricted Mode cases. Independent archive digests, exact ten-entry payload and runtime/manifest/icon/license checks passed.
+- [New-repository OIDC publication](https://github.com/oxide-plc/vscode-oxideplc/actions/runs/49502453790) succeeded using the exact tested VSIX. Its environment allows only main; no Marketplace PAT is configured.
+- Public gallery upgrade from 0.1.0 to 0.1.1 succeeded in a disposable macOS ARM64 VS Code 1.150.0 profile. Exactly one extension identity remained active; the full manifest (excluding installer metadata), runtime modules and icon match the reviewed source.
+- Standalone local checks passed 14 consumers, seven real VSIX contract/tampering tests, Rust 1.95 host-checker tests/build/Clippy/fmt and trusted/restricted native editor hosts. Compiler-side fmt/Clippy, 166 Rust tests (three intentional ignores), release build and the 14 external consumers passed.
+- New repository protection requires five editor checks, protects main from force-push/deletion and makes version tags immutable. CodeQL setup passed JavaScript, Rust and workflow analysis; dependency alerts/updates are configured.
+
+Broader alpha-user feedback remains to be collected. These source/software/editor
+checks do not establish TIA/PLCSIM, vendor runtime, hardware or safety certification.

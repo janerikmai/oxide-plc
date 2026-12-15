@@ -19,7 +19,7 @@ package rollout completed in alpha.2.
 | **1.0.0-alpha.1** | Downloadable compiler tools | Native Linux x64, Windows x64 and macOS ARM64 archives; checksums/notices; clean-machine smoke tests; owner-approved GitHub prerelease | Completed; [published archives and native verification](releases/1.0.0-alpha.1.md) |
 | **1.0.0-alpha.2** | Complete crates.io package family | Publish native support/macros and the Cargo adapter after packaging checks; test a registry-only starter project and family upgrades | Completed; [five published crates, registry starter/upgrade checks and native downloads](releases/1.0.0-alpha.2.md) |
 | **1.0.0-alpha.3** | Installable VS Code integration | Marketplace publisher/extension identity, reviewed VSIX, trusted/restricted host tests and documented compiler compatibility; first extension prerelease **0.1.0** | Completed; compiler packages/downloads/Homebrew and Marketplace 0.1.0 with verified gallery installation; [alpha.3 release record](releases/1.0.0-alpha.3.md); extension stays in the main repository |
-| **1.0.0-alpha.4** | Independent editor maintenance | Extraction criteria below met; extension moves to `oxide-plc/vscode-oxideplc`; standalone CI, issue routing and compatibility checks; extension prerelease **0.1.1** | In progress: history-preserving standalone repository and pinned cross-repository CI; publishing-policy cutover/0.1.1 validation pending. Compiler remains alpha.3. |
+| **1.0.0-alpha.4** | Independent editor maintenance | Extraction criteria below met; extension moves to `oxide-plc/vscode-oxideplc`; standalone CI, issue routing and compatibility checks; extension prerelease **0.1.1** | Editor portion delivered as [0.1.1](editor-extraction.md): standalone repository, pinned cross-repository CI and verified Marketplace upgrade. Compiler alpha.4 is not published. |
 | **1.0.0-beta.1** | Evidence-backed vendor profiles | Documented alpha feedback disposition; exact STEP 7/TIA import/compile profiles and PLCSIM behavior for the advertised subset; remaining gaps explicitly excluded | Gated on access to licensed engineering tools and validation evidence |
 | **1.0.0-rc.1** | Stable release candidate | Required vendor, isolated hardware and release evidence complete for the proposed stable scope; API/install/upgrade checks, exact artifacts and remaining exclusions reviewed | Gated; current software CI is insufficient |
 | **1.0.0** | Scoped stable Community release | RC evidence accepted, public compatibility/support statement, reviewed artifacts and owner release approval | Gated; not a safety certification or general production-readiness claim |
@@ -30,11 +30,10 @@ uses that channel independently of compiler prerelease numbering. The exact CLI 
 updated and tested for each supported compiler candidate. See the
 [distribution plan](distribution-plan.md) for packaging and compatibility details.
 
-If editor extraction is not ready at alpha.4, keep the extension in the main
-repository and retarget that work explicitly. Moving files is not a prerequisite
-for Marketplace installation or vendor validation. Additional patch/prerelease
-candidates may be scheduled to fix concrete problems; they require their own
-changelog and compatibility review.
+Editor maintenance shipped independently as extension 0.1.1. Compiler alpha.4 still
+requires its own selected scope and release approval; extracting the editor does
+not change compiler package versions. Further releases require their own changelog,
+compatibility review and applicable vendor/runtime evidence gates.
 
 ## Planned compiler maintenance
 
