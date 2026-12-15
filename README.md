@@ -4,7 +4,7 @@
 
 OxidePLC is an experimental compiler for a restricted subset of ordinary
 Rust. It checks source, lowers it into typed IR and emits readable Siemens SCL
-or scalar IEC Structured Text. Current version: **1.0.0-alpha.2**.
+or scalar IEC Structured Text. Current version: **1.0.0-alpha.3**.
 
 OxidePLC is licensed under **Apache-2.0**. Commercial use and proprietary PLC
 applications are allowed; using the compiler does not require publishing your
@@ -13,19 +13,15 @@ Rust application or generated SCL/ST. See [licensing and output permissions](LIC
 This is experimental alpha software. Generated source requires engineering review: TIA Portal, PLCSIM and physical hardware compatibility
 remain unverified. There is no production-readiness or safety-certification claim.
 
-The source checkout is preparing **1.0.0-alpha.3** and extension prerelease
-**0.1.0**; [the release checklist](docs/releases/1.0.0-alpha.3.md) tracks remaining
-gates. The installation commands below use the currently published alpha.2.
-
 ## Quick start
 
-Download **1.0.0-alpha.2** tools for Linux x64, Windows x64 or macOS ARM64 from
-[GitHub Releases](https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.2).
+Download **1.0.0-alpha.3** tools for Linux x64, Windows x64 or macOS ARM64 from
+[GitHub Releases](https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.3).
 Verify `SHA256SUMS`, extract the archive and add its directory to PATH. Each archive
 includes `oxideplc` and `cargo-oxideplc`; the direct compiler needs no Rust installation.
 See [platform requirements and extraction instructions](docs/installation.md#downloadable-tools).
 
-All five Rust packages are published at alpha.2. Homebrew
+All five Rust packages are published at alpha.3. Homebrew
 release updates arrive through tested PRs in the project-owned tap.
 
 On macOS, install the experimental alpha from the project-owned Homebrew tap:
@@ -42,19 +38,23 @@ Alternatively, with Rust **1.95+** and Cargo installed, use the published
 [`oxideplc-cli`](https://crates.io/crates/oxideplc-cli) prerelease:
 
 ```sh
-cargo install oxideplc-cli --version 1.0.0-alpha.2 --locked
+cargo install oxideplc-cli --version 1.0.0-alpha.3 --locked
 oxideplc --version
 ```
 
 For a native Rust application that also emits SCL, start with the
 [registry-only example](examples/registry-starter). Install the adapter with
-`cargo install cargo-oxideplc --version 1.0.0-alpha.2 --locked`, then follow its
+`cargo install cargo-oxideplc --version 1.0.0-alpha.3 --locked`, then follow its
 native test and PLC source-generation commands.
 
 The executable is `oxideplc`. The unrelated crates.io package named `oxidec` is
 not this project. See [installation and migration](docs/installation.md) for all
 methods, Cargo adapter setup and editor paths, or the
-[alpha.2 distribution record](docs/releases/1.0.0-alpha.2.md) for checksums/evidence.
+[alpha.3 distribution record](docs/releases/1.0.0-alpha.3.md) for checksums/evidence.
+
+The [VS Code extension](https://marketplace.visualstudio.com/items?itemName=oxide-plc.oxideplc) is available on the
+prerelease channel. Install with `code --install-extension oxide-plc.oxideplc --pre-release`,
+then set the reviewed absolute compiler path in user settings; see [editor setup](docs/vscode.md).
 
 For source builds, install stable Rust **1.95 or newer**, Cargo, rustfmt and Clippy.
 Windows MSVC builds also need the matching C++ build tools and Windows SDK; Windows ARM64
@@ -165,7 +165,7 @@ END_FUNCTION
 ```
 
 The generated SCL block’s `VERSION : 0.1` is block metadata, separate from the
-compiler package version `1.0.0-alpha.2`.
+compiler package version `1.0.0-alpha.3`.
 
 ## Supported behavior and boundaries
 

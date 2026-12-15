@@ -1,23 +1,19 @@
 # Installation and command names
 
-Current release: **1.0.0-alpha.2**, available as native downloads and all five
-Rust packages. See [publication evidence](releases/1.0.0-alpha.2.md).
+Current release: **1.0.0-alpha.3**, available as native downloads and all five
+Rust packages. See [publication evidence](releases/1.0.0-alpha.3.md).
 Homebrew follows reviewed release updates in the [tap](https://github.com/oxide-plc/homebrew-tap). The executable is **oxideplc**;
 the crates.io package is **oxideplc-cli**. The old `oxidec` name refers to an
 unrelated registry project. See the [distribution record](releases/1.0.0-alpha.md)
 for published package checksums, source identity and validation limits.
 
-The source checkout currently prepares alpha.3 and reports `oxideplc 1.0.0-alpha.3`;
-its [release checklist](releases/1.0.0-alpha.3.md) remains open. Published installation
-commands below continue to use alpha.2 until that release completes.
-
 ## Choose an installation method
 
 | Method | Command | What it provides |
 | --- | --- | --- |
-| GitHub Releases | Download and verify the matching native archive | Both executables, version 1.0.0-alpha.2; direct compiler needs no Rust |
+| GitHub Releases | Download and verify the matching native archive | Both executables, version 1.0.0-alpha.3; direct compiler needs no Rust |
 | Homebrew on macOS | `brew install oxide-plc/tap/oxideplc` | Source-built direct compiler from the project-owned tap; Rust build dependency managed by Homebrew |
-| Cargo with Rust 1.95+ | `cargo install oxideplc-cli --version 1.0.0-alpha.2 --locked` | Registry-built direct compiler, including Windows/Linux/macOS hosts with the required native build tools |
+| Cargo with Rust 1.95+ | `cargo install oxideplc-cli --version 1.0.0-alpha.3 --locked` | Registry-built direct compiler, including Windows/Linux/macOS hosts with the required native build tools |
 | Trusted source checkout | `cargo install --path crates/oxideplc-cli --locked` | Direct compiler built from that checkout |
 
 Windows MSVC needs the matching C++ build tools and Windows SDK; Windows ARM64
@@ -32,7 +28,7 @@ oxideplc --version
 oxideplc --help
 ```
 
-Expected identity: `oxideplc 1.0.0-alpha.2`. Homebrew reports the version
+Expected identity: `oxideplc 1.0.0-alpha.3`. Homebrew reports the version
 pinned in its reviewed formula; check it with `oxideplc --version`.
 
 To update an existing Homebrew installation after a tap update merges:
@@ -50,7 +46,7 @@ merge; publication does not immediately change the installed formula. See
 
 ## Downloadable tools
 
-Open [release v1.0.0-alpha.2](https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.2)
+Open [release v1.0.0-alpha.3](https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.3)
 and download your archive and `SHA256SUMS` into a new directory:
 
 | Archive suffix | Native test platform / requirements |
@@ -117,12 +113,12 @@ The direct compiler does **not** install the `cargo oxideplc` adapter. Install i
 separately, or use both tools from a downloadable archive:
 
 ```sh
-cargo install cargo-oxideplc --version 1.0.0-alpha.2 --locked
+cargo install cargo-oxideplc --version 1.0.0-alpha.3 --locked
 cargo oxideplc --help
 ```
 
 The [registry-only starter](../examples/registry-starter) uses
-`oxideplc = "=1.0.0-alpha.2"`; its matching annotation macros resolve transitively.
+`oxideplc = "=1.0.0-alpha.3"`; its matching annotation macros resolve transitively.
 Run its native tests and generate SCL using the commands in its README. Keep your
 application's generated Cargo.lock and use `--locked` for subsequent builds.
 
@@ -153,7 +149,12 @@ The Rust library names are `oxide_compiler` (published compiler package) and
 
 ## VS Code and existing installations
 
-The extension is local/source-only; Marketplace installation is not available yet.
+Install [OxidePLC 0.1.0](https://marketplace.visualstudio.com/items?itemName=oxide-plc.oxideplc) from the Marketplace prerelease channel:
+
+```sh
+code --install-extension oxide-plc.oxideplc --pre-release
+```
+
 Follow [the extension setup guide](vscode.md). Find the compiler's full path:
 
 ```sh

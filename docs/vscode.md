@@ -6,12 +6,16 @@ installed direct oxideplc CLI, not Cargo project discovery. Standard Rust editin
 macros, hover, navigation and native diagnostics remain with rust-analyzer; this
 extension registers no Rust parser, language server, completion or hover provider.
 
-## Candidate installation
+## Installation
 
-Extension prerelease **0.1.0** is being prepared for Marketplace under the proposed
-identity `oxide-plc.oxideplc`. Publisher registration and release are pending; see
-[the alpha.3 checklist](releases/1.0.0-alpha.3.md). Until publication, use the reviewed
-CI VSIX or the development checkout below.
+Install [OxidePLC 0.1.0](https://marketplace.visualstudio.com/items?itemName=oxide-plc.oxideplc) from the Marketplace prerelease channel:
+
+```sh
+code --install-extension oxide-plc.oxideplc --pre-release
+```
+
+The public gallery installation was verified in a disposable profile; its runtime
+and icon match the frozen CI-tested artifact. See [alpha.3 release evidence](releases/1.0.0-alpha.3.md).
 
 Install a reviewed VSIX in desktop VS Code with **Extensions → Install from VSIX**,
 or use `code --install-extension /absolute/path/to/oxideplc.vsix`. Install/review
@@ -43,11 +47,11 @@ scoped; the implementation reads only its plain user/global value and ignores
 workspace/folder/language overrides. There is no PATH search, automatic installation
 or Cargo fallback. The selected executable and its inherited environment must be
 trusted; a version handshake is compatibility checking, not authentication or a
-sandbox. The extension accepts exactly `oxideplc 1.0.0-alpha`, `oxideplc 1.0.0-alpha.1` `oxideplc 1.0.0-alpha.2` or `oxideplc 1.0.0-alpha.3`
+sandbox. The extension accepts exactly `oxideplc 1.0.0-alpha`, `oxideplc 1.0.0-alpha.1`, `oxideplc 1.0.0-alpha.2` or `oxideplc 1.0.0-alpha.3`
 and schema version 1.
 A mismatched or missing tool fails explicitly before compilation. Extension version is 0.1.0 on the prerelease channel, independently of compiler
-version 1.0.0-alpha.3. The declared API baseline is VS Code 1.100. Candidate
-packaged-host evidence is tracked in the release checklist; it does not attest
+version 1.0.0-alpha.3. The declared API baseline is VS Code 1.100.
+Packaged-host evidence is tracked in the release record; it does not attest
 every possible editor/OS combination.
 
 Open a local workspace, decide whether to trust its contents using VS Code's normal
@@ -130,24 +134,30 @@ behavior, timing, safe state, retention, certification or production readiness.
 
 ```sh
 node --test editors/vscode/test/*.test.js
-cargo xtask check-vscode --code /absolute/native/editor/executable --oxideplc /absolute/oxideplc --report /private/path/editor-results.json
+cargo xtask check-vscode --code /absolute/editor/cli --code-executable /absolute/editor/application --oxideplc /absolute/oxideplc --vsix /absolute/oxideplc.vsix --report /private/path/editor-results.json
 ```
 
-On macOS the native executable is typically
-`/Applications/Visual Studio Code.app/Contents/MacOS/Code`, not the shell launcher.
-The harness uses only the already-installed editor/compiler. It creates disposable
+On macOS, `--code` is typically
+`/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code`, while
+`--code-executable` is `/Applications/Visual Studio Code.app/Contents/MacOS/Code`.
+The CLI installs the reviewed VSIX; the application runs the test host. Omitting
+`--vsix` tests the source extension instead of an installed package.
+
+The harness uses an already-installed editor/compiler. It creates disposable
 user/extension/workspace profiles, disables updates/telemetry/recommendations/AI
 features there, and uses scripted selections/notifications with real VS Code
 commands, documents, Problems collection and origin selection. The trusted test
 profile alone disables the trust prompt; a separate default Restricted Mode profile
-must deny tooling with zero compiler invocations. It never changes the owner's
-normal profile, installs an extension or downloads an editor. Failed raw logs remain
+must deny tooling with zero compiler invocations. A supplied VSIX is installed only
+into those disposable profiles. It never changes the owner's normal profile or
+downloads an editor. Failed raw logs remain
 only in the OS temporary directory; the explicit report contains version/case results.
 macOS GUI launch can require permission outside the filesystem sandbox. Tests are
 not a manual GUI/UX certification or proof of editor-wide network isolation.
 
-See [validation scope](testing.md), [validation scope](testing.md),
-[validation scope](testing.md) and [validation scope](testing.md).
+The packaging and hosted-editor workflows use separately locked official tools;
+see [tooling reproduction](../editors/vscode/tools/README.md),
+[release evidence](releases/1.0.0-alpha.3.md) and [validation scope](testing.md).
 The ordinary node tests additionally cover executable errors, malformed reports,
 quoting, Unicode, timeout/cancellation/overflow, trust/configuration guards, changed
 source and same-length stale output hashes. No npm dependency is introduced.

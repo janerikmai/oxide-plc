@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-alpha.3 (unreleased)
+## 1.0.0-alpha.3 (2026-12-15)
 
 - Prepare the OxidePLC VS Code extension 0.1.0 prerelease for Marketplace, with the organization monogram, runtime-only VSIX and explicit compiler compatibility.
 - Add packaged-extension inspection/tampering checks and disposable trusted/restricted host tests.
