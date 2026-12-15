@@ -6,14 +6,16 @@ installed direct oxideplc CLI, not Cargo project discovery. Standard Rust editin
 macros, hover, navigation and native diagnostics remain with rust-analyzer; this
 extension registers no Rust parser, language server, completion or hover provider.
 
-## Candidate installation
+## Installation
 
-Extension prerelease **0.1.0** has been submitted to Marketplace under
-identity `oxide-plc.oxideplc`. The owner-controlled `oxide-plc` publisher and its
-Trusted Publishing policy are active; Microsoft verification and gallery
-installation checks are pending. See
-[the alpha.3 checklist](releases/1.0.0-alpha.3.md). Until publication, use the reviewed
-CI VSIX or the development checkout below.
+Install [OxidePLC 0.1.0](https://marketplace.visualstudio.com/items?itemName=oxide-plc.oxideplc) from the Marketplace prerelease channel:
+
+```sh
+code --install-extension oxide-plc.oxideplc --pre-release
+```
+
+The public gallery installation was verified in a disposable profile; its runtime
+and icon match the frozen CI-tested artifact. See [alpha.3 release evidence](releases/1.0.0-alpha.3.md).
 
 Install a reviewed VSIX in desktop VS Code with **Extensions → Install from VSIX**,
 or use `code --install-extension /absolute/path/to/oxideplc.vsix`. Install/review

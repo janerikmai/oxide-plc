@@ -149,9 +149,12 @@ The Rust library names are `oxide_compiler` (published compiler package) and
 
 ## VS Code and existing installations
 
-Extension 0.1.0 was submitted to Marketplace through Trusted Publishing and is
-awaiting Microsoft verification. Gallery installation has not passed yet; use the
-reviewed VSIX or development setup until that gate closes.
+Install [OxidePLC 0.1.0](https://marketplace.visualstudio.com/items?itemName=oxide-plc.oxideplc) from the Marketplace prerelease channel:
+
+```sh
+code --install-extension oxide-plc.oxideplc --pre-release
+```
+
 Follow [the extension setup guide](vscode.md). Find the compiler's full path:
 
 ```sh

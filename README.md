@@ -52,6 +52,10 @@ not this project. See [installation and migration](docs/installation.md) for all
 methods, Cargo adapter setup and editor paths, or the
 [alpha.3 distribution record](docs/releases/1.0.0-alpha.3.md) for checksums/evidence.
 
+The [VS Code extension](https://marketplace.visualstudio.com/items?itemName=oxide-plc.oxideplc) is available on the
+prerelease channel. Install with `code --install-extension oxide-plc.oxideplc --pre-release`,
+then set the reviewed absolute compiler path in user settings; see [editor setup](docs/vscode.md).
+
 For source builds, install stable Rust **1.95 or newer**, Cargo, rustfmt and Clippy.
 Windows MSVC builds also need the matching C++ build tools and Windows SDK; Windows ARM64
 needs the ARM64 toolset. From the repository root:
