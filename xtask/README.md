@@ -9,7 +9,7 @@ cargo test -p xtask --locked
 
 - `benchmark build|measure|compare`: [protocol and reproduction](../docs/performance.md).
 - `check-native-ide`: [installed rust-analyzer LSP check](../docs/ide-setup.md).
-- `check-vscode`: [installed VS Code host check](../docs/vscode.md).
+- VS Code host checks now live in the [standalone editor harness](https://github.com/oxide-plc/vscode-oxideplc/tree/main/tools/host-check); see [editor integration](../docs/vscode.md).
 
 Commands use local trusted tools and disposable test trees. They do not install
 editors/toolchains, download tools, start containers or run PLC input. Build/cache
