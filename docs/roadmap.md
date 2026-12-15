@@ -19,7 +19,7 @@ package rollout completed in alpha.2.
 | **1.0.0-alpha.1** | Downloadable compiler tools | Native Linux x64, Windows x64 and macOS ARM64 archives; checksums/notices; clean-machine smoke tests; owner-approved GitHub prerelease | Completed; [published archives and native verification](releases/1.0.0-alpha.1.md) |
 | **1.0.0-alpha.2** | Complete crates.io package family | Publish native support/macros and the Cargo adapter after packaging checks; test a registry-only starter project and family upgrades | Completed; [five published crates, registry starter/upgrade checks and native downloads](releases/1.0.0-alpha.2.md) |
 | **1.0.0-alpha.3** | Installable VS Code integration | Marketplace publisher/extension identity, reviewed VSIX, trusted/restricted host tests and documented compiler compatibility; first extension prerelease **0.1.0** | Completed; compiler packages/downloads/Homebrew and Marketplace 0.1.0 with verified gallery installation; [alpha.3 release record](releases/1.0.0-alpha.3.md); extension stays in the main repository |
-| **1.0.0-alpha.4** | Independent editor maintenance | Extraction criteria below met; extension moves to `oxide-plc/vscode-oxideplc`; standalone CI, issue routing and compatibility checks; extension prerelease **0.1.1** | Planned; extract only if ready |
+| **1.0.0-alpha.4** | Independent editor maintenance | Extraction criteria below met; extension moves to `oxide-plc/vscode-oxideplc`; standalone CI, issue routing and compatibility checks; extension prerelease **0.1.1** | In progress: history-preserving standalone repository and pinned cross-repository CI; publishing-policy cutover/0.1.1 validation pending. Compiler remains alpha.3. |
 | **1.0.0-beta.1** | Evidence-backed vendor profiles | Documented alpha feedback disposition; exact STEP 7/TIA import/compile profiles and PLCSIM behavior for the advertised subset; remaining gaps explicitly excluded | Gated on access to licensed engineering tools and validation evidence |
 | **1.0.0-rc.1** | Stable release candidate | Required vendor, isolated hardware and release evidence complete for the proposed stable scope; API/install/upgrade checks, exact artifacts and remaining exclusions reviewed | Gated; current software CI is insufficient |
 | **1.0.0** | Scoped stable Community release | RC evidence accepted, public compatibility/support statement, reviewed artifacts and owner release approval | Gated; not a safety certification or general production-readiness claim |
@@ -82,7 +82,7 @@ any vendor/hardware validation gate.
 | --- | --- | --- |
 | [`oxide-plc/oxide-plc`](https://github.com/oxide-plc/oxide-plc) | Compiler, CLI, Cargo integration, support crates, user/developer docs and current editor integration | Now; keep the Rust workspace together through this plan |
 | `oxide-plc/.github` | Small organization profile pointing to the project, roadmap, contribution and security guides | Alongside alpha.1; create only with real profile content |
-| `oxide-plc/vscode-oxideplc` | Independently released VS Code extension | Target alpha.4, after the extraction gate |
+| [oxide-plc/vscode-oxideplc](https://github.com/oxide-plc/vscode-oxideplc) | Independently released VS Code extension | Target alpha.4, after the extraction gate |
 | Separate documentation, examples or Professional repositories | Only when there is maintained content, a distinct audience or a demonstrated release/access need | No committed version; no empty placeholder repositories |
 
 Crates can be published from the shared Rust workspace. Neither crates.io nor
@@ -92,25 +92,19 @@ publisher identity.
 
 ## When to extract the VS Code extension
 
-Keep it in `editors/vscode` while compiler/report changes require frequent atomic
-updates across the compiler and editor tests. Extract after all of these are true:
+The owner selected extraction after 0.1.0 was published and its gallery installation
+was verified. Broader alpha-user feedback remains to be collected; automated host
+tests do not establish that field feedback. The cutover is tracked in
+[editor extraction](editor-extraction.md).
 
-- A working extension prerelease has been packaged and exercised by alpha users.
-- The CLI/report contract and compatibility policy are documented. Exact-version
-  checking is acceptable initially; a broader supported range needs explicit tests.
-- Editor CI can obtain reviewed compiler artifacts by immutable version/checksum
-  and run consumer plus real host tests without a sibling source checkout.
-- Compiler CI retains consumer-contract checks that catch changes affecting the
-  released editor; neither repository silently relies on the other's latest main.
-- A maintainer can own editor issues, releases, security updates and the publisher
-  account independently of compiler releases.
-- The move preserves relevant source history, Apache notices and stable publisher/
-  extension IDs, with old-path links and issue-routing guidance updated.
-
-Release the extension from the original repository first. At extraction, retain
-its Marketplace identity so users receive an ordinary update rather than being
-asked to install a duplicate extension. Keep compiler and extension version
-numbers independent, with a tested compatibility table.
+The extraction must preserve publisher/extension identity, Apache notices and source
+history, use pinned published compilers in standalone editor CI, and retain a pinned
+editor consumer contract in compiler CI. The new repository owns editor issues,
+security/dependency maintenance, native host checks and Marketplace releases.
+The old directory/publishing workflow is removed only through the reviewed cutover
+PR, after standalone CI passes. The old Marketplace policy is retired after the
+new publisher workflow proves OIDC publication. Editor 0.1.1 is independent of
+compiler versions; this work does not publish compiler alpha.4.
 
 Initial distribution evidence is recorded in [the alpha distribution record](releases/1.0.0-alpha.md).
 

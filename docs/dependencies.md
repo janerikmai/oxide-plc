@@ -160,3 +160,10 @@ actual package allowlists, packaging and negative artifact tests verify this
 major-version override. The complete development lockfile passed `npm audit` with
 zero findings on 2026-12-14. Keep this override until upstream permits a patched
 release; review it when updating vsce. No Rust registry dependency is added.
+
+## Editor extraction
+
+The editor development npm dependencies and Rust host checker move to
+[oxide-plc/vscode-oxideplc](https://github.com/oxide-plc/vscode-oxideplc).
+Compiler CI checks out only a pinned editor consumer suite, which has no npm
+runtime dependencies. No compiler dependency or language semantic change is made.

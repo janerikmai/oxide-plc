@@ -36,7 +36,8 @@ results or claim production readiness.
 - `crates/`: compiler, direct CLI, Cargo adapter and trusted native support.
 - `examples/`: accepted source and deliberate rejection/native-model fixtures.
 - `docs/`: user/developer guides and generated examples.
-- `editors/vscode/`: local extension and its consumer tests.
+- Editor changes belong in https://github.com/oxide-plc/vscode-oxideplc.
+  This repository retains a pinned editor consumer contract in CI.
 - `xtask/`: Rust development verification and benchmark tooling.
 
 The local extension remains with the compiler so exact-version/schema changes and

@@ -1,168 +1,26 @@
-# Minimal local VS Code integration
+# VS Code integration
 
-The compiler provides the local desktop [OxidePLC extension](../editors/vscode/README.md)
-for explicit check/build actions on the saved active `.rs` file. It uses the
-installed direct oxideplc CLI, not Cargo project discovery. Standard Rust editing,
-macros, hover, navigation and native diagnostics remain with rust-analyzer; this
-extension registers no Rust parser, language server, completion or hover provider.
-
-## Installation
-
-Install [OxidePLC 0.1.0](https://marketplace.visualstudio.com/items?itemName=oxide-plc.oxideplc) from the Marketplace prerelease channel:
+The extension is maintained at [oxide-plc/vscode-oxideplc](https://github.com/oxide-plc/vscode-oxideplc).
+Its Marketplace identity remains [oxide-plc.oxideplc](https://marketplace.visualstudio.com/items?itemName=oxide-plc.oxideplc).
+Existing users receive ordinary updates. Install the prerelease channel and configure
+a reviewed absolute compiler path in the user setting `oxideplc.compilerPath`.
 
 ```sh
 code --install-extension oxide-plc.oxideplc --pre-release
 ```
 
-The public gallery installation was verified in a disposable profile; its runtime
-and icon match the frozen CI-tested artifact. See [alpha.3 release evidence](releases/1.0.0-alpha.3.md).
+Install the compiler separately using [these methods](installation.md). The editor
+never downloads a compiler or runs tools in Restricted Mode. It provides explicit
+check/build/source-origin commands; Rust editing and native diagnostics belong to
+rust-analyzer. See the [extension guide](https://github.com/oxide-plc/vscode-oxideplc#readme)
+for commands, trust limits, supported compiler identities and source development.
 
-Install a reviewed VSIX in desktop VS Code with **Extensions → Install from VSIX**,
-or use `code --install-extension /absolute/path/to/oxideplc.vsix`. Install/review
-`oxideplc` separately through [Cargo, Homebrew or source](installation.md).
-The extension does not install a compiler or rust-analyzer.
+Editor CI pins published native compiler archives by checksum and source identity;
+compiler CI pins an immutable editor commit and exercises its dependency-free
+consumer tests against the compiler candidate. Deliberate compatibility changes
+must update those pins with reviewed evidence, never use latest main implicitly.
 
-For source development:
-
-```sh
-code --extensionDevelopmentPath=/physical/path/to/oxide-plc/editors/vscode /physical/path/to/project
-```
-
-This opens a local Extension Development Host. The extension runtime is plain
-CommonJS and has no npm dependencies or compilation step. Packaging/test tools
-are isolated in `editors/vscode/tools` and excluded from the VSIX.
-
-Find the installed executable with `command -v oxideplc` (PowerShell:
-`(Get-Command oxideplc).Source`). In **user settings**, configure that reviewed
-absolute path. For example, a source-built compiler might use:
-
-```json
-{
-  "oxideplc.compilerPath": "/physical/path/to/oxide-plc/target/release/oxideplc"
-}
-```
-
-Use the corresponding absolute oxideplc.exe path on Windows. The setting is machine
-scoped; the implementation reads only its plain user/global value and ignores
-workspace/folder/language overrides. There is no PATH search, automatic installation
-or Cargo fallback. The selected executable and its inherited environment must be
-trusted; a version handshake is compatibility checking, not authentication or a
-sandbox. The extension accepts exactly `oxideplc 1.0.0-alpha`, `oxideplc 1.0.0-alpha.1`, `oxideplc 1.0.0-alpha.2` or `oxideplc 1.0.0-alpha.3`
-and schema version 1.
-A mismatched or missing tool fails explicitly before compilation. Extension version is 0.1.0 on the prerelease channel, independently of compiler
-version 1.0.0-alpha.3. The declared API baseline is VS Code 1.100.
-Packaged-host evidence is tracked in the release record; it does not attest
-every possible editor/OS combination.
-
-Open a local workspace, decide whether to trust its contents using VS Code's normal
-Workspace Trust UI, and open a saved UTF-8 `.rs` source file. Native rust-analyzer
-execution has its own [trusted-code boundary](ide-setup.md); this extension does
-not change those settings or install rust-analyzer. A [generated scalar project](project-templates.md)
-or the annotated IDE example's src/logic.rs provides a suitable entry file.
-
-## Existing private development installs
-
-Disable/remove the old `oxideplc-local.oxideplc-local` development installation,
-or stop its development host, before enabling the new `oxide-plc.oxideplc` identity.
-Both use the same command IDs; running both can conflict. The user setting
-`oxideplc.compilerPath` remains the same.
-
-## Explicit commands
-
-Run from the Command Palette:
-
-- **OxidePLC: Check Active PLC File**: select s7-1200, s7-1500 or iec-st. The
-  compiler checks that file only, with no generated output.
-- **OxidePLC: Build Active PLC File**: select the explicit target and a new local
-  `.scl` or `.st` file in the save dialog. Existing output paths are always refused
-  by the compiler, even if an OS dialog offers replacement. Success displays the
-  schema-1 source map in an untitled JSON editor. This preview can be edited/saved
-  by the user; navigation retains the original validated in-memory map.
-- **OxidePLC: Show Generated Source Origin**: choose a mapped generated byte range
-  to reveal/select its original Rust span. The last successful build must remain
-  current. Source edits/closure invalidate the cache; exact source contents and a
-  SHA-256 digest of the generated bytes are rechecked before navigation. Editing
-  the JSON preview cannot change navigation. Rebuild stale artifacts into a new
-  output file. Headers/declarations without mappings are not invented as origins.
-
-Compiler diagnostics appear under **OxidePLC** in Problems, retaining stable
-OXIDE-E codes and point locations. One-based Unicode-scalar coordinates are
-converted to zero-based UTF-16; diagnostic end spans are not invented. Source maps
-validate identities, target, byte length, ordered UTF-8 ranges and Rust spans before
-use. Reports from another file/package, unknown schema versions and conflicting
-stdout/stderr records fail rather than attach misleading diagnostics. Native Rust
-errors remain separate. Operational failures are notifications/output messages,
-not fabricated source errors. The OxidePLC output channel contains bounded status
-and diagnostic messages, not source dumps or raw compiler stderr.
-
-Save before checking; the extension does not save automatically or run editor save
-hooks. The source must be a regular file no larger than 256 KiB and resolve inside
-its local workspace. Dirty, changed, outside-root or virtual files are refused.
-Cancel the progress notification to terminate the current compiler process. Concurrent
-PLC requests are refused; edits during a request cancel it or reject stale results.
-
-## Execution, permissions and limits
-
-Activation registers commands/events and UI collections only. Opening a workspace,
-editing or saving never launches tools. Both command enablement and runtime guards
-require Workspace Trust; programmatic invocation is guarded too. Restricted Mode,
-remote extension sessions and virtual workspaces cannot launch this tool. No task
-provider, shell command string, input macro expansion, native build or build-script
-execution is added. The direct absolute executable is spawned with argument arrays,
-`shell: false`, ignored stdin and bounded stdout/stderr. Version checks allow five
-seconds/1 KiB; check/build allows 30 seconds/8 MiB combined output. Local file reads
-are bounded too. These limits can reject a large otherwise valid map explicitly.
-
-Cancellation/timeout/output overflow terminates this child, escalating to a forced
-kill after one second if needed. This is not arbitrary process-tree isolation;
-only the reviewed direct compiler, which spawns no input processes, is supported.
-The inherited local environment and operator-controlled filesystem namespace remain
-trusted. Concurrent hostile path replacement is not prevented. On cancellation,
-report failure or a late validation failure, a completed output can remain: the
-extension never deletes a file whose ownership it cannot establish. The compiler's
-own ordinary write cleanup/exclusive-create rules still apply. Map identity/hash
-checks are local consistency checks, not an authenticity or safety proof.
-
-No source/telemetry/network request, automatic native compilation, vendor command,
-physical deployment, editor account or release flow exists in the extension. VS
-Code/rust-analyzer/other installed extensions have their own permissions and privacy
-behavior. The owner must approve any publication or visibility change separately.
-No native/source/editor success establishes TIA/PLCSIM compatibility, hardware
-behavior, timing, safe state, retention, certification or production readiness.
-
-## Verification and reproduction
-
-```sh
-node --test editors/vscode/test/*.test.js
-cargo xtask check-vscode --code /absolute/editor/cli --code-executable /absolute/editor/application --oxideplc /absolute/oxideplc --vsix /absolute/oxideplc.vsix --report /private/path/editor-results.json
-```
-
-On macOS, `--code` is typically
-`/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code`, while
-`--code-executable` is `/Applications/Visual Studio Code.app/Contents/MacOS/Code`.
-The CLI installs the reviewed VSIX; the application runs the test host. Omitting
-`--vsix` tests the source extension instead of an installed package.
-
-The harness uses an already-installed editor/compiler. It creates disposable
-user/extension/workspace profiles, disables updates/telemetry/recommendations/AI
-features there, and uses scripted selections/notifications with real VS Code
-commands, documents, Problems collection and origin selection. The trusted test
-profile alone disables the trust prompt; a separate default Restricted Mode profile
-must deny tooling with zero compiler invocations. A supplied VSIX is installed only
-into those disposable profiles. It never changes the owner's normal profile or
-downloads an editor. Failed raw logs remain
-only in the OS temporary directory; the explicit report contains version/case results.
-macOS GUI launch can require permission outside the filesystem sandbox. Tests are
-not a manual GUI/UX certification or proof of editor-wide network isolation.
-
-The packaging and hosted-editor workflows use separately locked official tools;
-see [tooling reproduction](../editors/vscode/tools/README.md),
-[release evidence](releases/1.0.0-alpha.3.md) and [validation scope](testing.md).
-The ordinary node tests additionally cover executable errors, malformed reports,
-quoting, Unicode, timeout/cancellation/overflow, trust/configuration guards, changed
-source and same-length stale output hashes. No npm dependency is introduced.
-The extension is Apache-2.0; see [Licensing](../LICENSING.md).
-
-API decisions follow the official [Workspace Trust guide](https://code.visualstudio.com/api/extension-guides/workspace-trust),
-[stable API reference](https://code.visualstudio.com/api/references/vscode-api) and
-[Extension Host testing guide](https://code.visualstudio.com/api/working-with-extensions/testing-extension).
+The `cargo xtask check-vscode` harness moved to the private standalone Rust tool in
+[tools/host-check](https://github.com/oxide-plc/vscode-oxideplc/tree/main/tools/host-check).
+Full editor host tests and Marketplace publishing are owned by that repository.
+Source/editor tests do not establish TIA/PLCSIM, hardware or safety certification.
