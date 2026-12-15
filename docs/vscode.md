@@ -8,9 +8,10 @@ extension registers no Rust parser, language server, completion or hover provide
 
 ## Candidate installation
 
-Extension prerelease **0.1.0** is being prepared for Marketplace under
+Extension prerelease **0.1.0** has been submitted to Marketplace under
 identity `oxide-plc.oxideplc`. The owner-controlled `oxide-plc` publisher and its
-Trusted Publishing policy are active; extension publication is pending. See
+Trusted Publishing policy are active; Microsoft verification and gallery
+installation checks are pending. See
 [the alpha.3 checklist](releases/1.0.0-alpha.3.md). Until publication, use the reviewed
 CI VSIX or the development checkout below.
 

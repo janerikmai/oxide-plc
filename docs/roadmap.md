@@ -1,6 +1,6 @@
 # OxidePLC organization roadmap
 
-Current compiler/workspace candidate: **1.0.0-alpha.3**. Organization:
+Current compiler/workspace release: **1.0.0-alpha.3**. Organization:
 [oxide-plc](https://github.com/oxide-plc). Main repository:
 [oxide-plc/oxide-plc](https://github.com/oxide-plc/oxide-plc).
 
@@ -18,15 +18,15 @@ package rollout completed in alpha.2.
 | **1.0.0-alpha** | Public source alpha | Organization-owned Apache-2.0 source, onboarding, explicit target limits, compiler/native/CLI tests and host CI | Completed; compiler/CLI published on crates.io and source-built Homebrew tap verified |
 | **1.0.0-alpha.1** | Downloadable compiler tools | Native Linux x64, Windows x64 and macOS ARM64 archives; checksums/notices; clean-machine smoke tests; owner-approved GitHub prerelease | Completed; [published archives and native verification](releases/1.0.0-alpha.1.md) |
 | **1.0.0-alpha.2** | Complete crates.io package family | Publish native support/macros and the Cargo adapter after packaging checks; test a registry-only starter project and family upgrades | Completed; [five published crates, registry starter/upgrade checks and native downloads](releases/1.0.0-alpha.2.md) |
-| **1.0.0-alpha.3** | Installable VS Code integration | Marketplace publisher/extension identity, reviewed VSIX, trusted/restricted host tests and documented compiler compatibility; first extension prerelease **0.1.0** | In progress; [alpha.3 release checklist](releases/1.0.0-alpha.3.md); extension stays in the main repository |
+| **1.0.0-alpha.3** | Installable VS Code integration | Marketplace publisher/extension identity, reviewed VSIX, trusted/restricted host tests and documented compiler compatibility; first extension prerelease **0.1.0** | Compiler distributed; Marketplace verification/gallery installation pending; [alpha.3 release checklist](releases/1.0.0-alpha.3.md); extension stays in the main repository |
 | **1.0.0-alpha.4** | Independent editor maintenance | Extraction criteria below met; extension moves to `oxide-plc/vscode-oxideplc`; standalone CI, issue routing and compatibility checks; extension prerelease **0.1.1** | Planned; extract only if ready |
 | **1.0.0-beta.1** | Evidence-backed vendor profiles | Documented alpha feedback disposition; exact STEP 7/TIA import/compile profiles and PLCSIM behavior for the advertised subset; remaining gaps explicitly excluded | Gated on access to licensed engineering tools and validation evidence |
 | **1.0.0-rc.1** | Stable release candidate | Required vendor, isolated hardware and release evidence complete for the proposed stable scope; API/install/upgrade checks, exact artifacts and remaining exclusions reviewed | Gated; current software CI is insufficient |
 | **1.0.0** | Scoped stable Community release | RC evidence accepted, public compatibility/support statement, reviewed artifacts and owner release approval | Gated; not a safety certification or general production-readiness claim |
 
 The extension versions above are separate from compiler versions. VS Code uses
-numeric `major.minor.patch` versions with a prerelease channel; it cannot publish
-the current local `1.0.0-alpha` manifest version as-is. The exact CLI guard must be
+numeric `major.minor.patch` versions with a prerelease channel; extension 0.1.0
+uses that channel independently of compiler prerelease numbering. The exact CLI guard must be
 updated and tested for each supported compiler candidate. See the
 [distribution plan](distribution-plan.md) for packaging and compatibility details.
 
