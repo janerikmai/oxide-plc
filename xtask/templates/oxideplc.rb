@@ -1,6 +1,6 @@
 class Oxideplc < Formula
   desc "Compile bounded Rust into experimental PLC source"
-  homepage "https://github.com/oxide-plc/oxide-plc"
+  homepage "https://oxide-plc.github.io/"
   url "https://github.com/oxide-plc/oxide-plc/archive/{{COMMIT}}.tar.gz"
   version "{{VERSION}}"
   sha256 "{{SHA256}}"

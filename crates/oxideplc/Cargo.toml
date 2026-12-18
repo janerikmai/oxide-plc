@@ -7,6 +7,7 @@ publish = ["crates-io"]
 license.workspace = true
 description = "Native annotations and explicit in-memory PLC lifecycle, task, timer and counter models"
 repository = "https://github.com/oxide-plc/oxide-plc"
+homepage.workspace = true
 readme = "README.md"
 keywords = ["plc", "structured-text", "siemens", "simulation"]
 categories = ["development-tools", "simulation"]
