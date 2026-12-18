@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try OxidePLC, an experimental Rust compiler that generates Siemens SCL and IEC Structured Text.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'">
+  <title>OxidePLC · From Rust to PLC source</title>
+  <link rel="icon" href="./oxideplc.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./playground.mjs"></script>
+  <script type="module" src="./install.mjs"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="brand" href="./"><img src="./oxideplc.png" width="32" height="32" alt="">OxidePLC</a>
+    <nav aria-label="Main">
+      <a href="#playground">Playground</a>
+      <a href="#install">Install</a>
+      <a href="#docs">Docs</a>
+      <a href="https://github.com/oxide-plc/oxide-plc">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Open source · Community alpha</p>
+        <h1 id="headline">Write Rust.<br><em>Generate PLC source.</em></h1>
+        <p class="lede">Compile a bounded subset of Rust into readable Siemens SCL or IEC Structured Text. Try it in your browser, then take the same workflow to your terminal.</p>
+        <div class="actions">
+          <a class="button primary" href="#playground">Try the playground <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#install">Install the CLI</a>
+        </div>
+      </div>
+      <aside class="pipeline" aria-label="Compilation workflow">
+        <p class="eyebrow">From source to source</p>
+        <ol>
+          <li><span>01</span><strong>Write bounded Rust</strong><small>Functions and supported PLC forms</small></li>
+          <li><span>02</span><strong>Compile with OxidePLC</strong><small>Check the Rust subset and target rules</small></li>
+          <li><span>03</span><strong>Review SCL or ST</strong><small>Validate separately in your engineering tools</small></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section id="playground" aria-labelledby="playground-title">
+      <p class="eyebrow">01 / Try it</p>
+      <h2 id="playground-title">Playground</h2>
+      <p class="section-copy">Pick an example, edit the Rust, and choose an output target. Compilation runs in your browser.</p>
+      <div class="workbench" aria-describedby="playground-note">
+        <div class="toolbar">
+          <label for="example">Example</label>
+          <select id="example" aria-describedby="example-detail" disabled>
+            <option value="tank-fill" selected>Tank filling controller</option>
+            <option value="starter">Motor start condition</option>
+          </select>
+          <label for="profile">Target</label>
+          <select id="profile">
+            <option value="s7-1500">Siemens S7-1500 · SCL</option>
+            <option value="s7-1200">Siemens S7-1200 · SCL</option>
+            <option value="iec-st">Generic IEC · ST</option>
+          </select>
+          <button class="primary" type="button" id="compile" disabled>Generate <span aria-hidden="true">↵</span></button>
+          <button type="button" id="reset" disabled>Reset example</button>
+        </div>
+        <p class="example-detail" id="example-detail">The tank example uses a function block and instance data blocks. Choose a Siemens SCL target for it. Generic IEC ST supports scalar functions.</p>
+        <section class="tank-simulation" id="tank-simulation" aria-labelledby="tank-title" hidden>
+          <div class="tank-graphic" aria-hidden="true">
+            <div class="tank-water"></div>
+            <span class="tank-threshold tank-stop">80% stop</span>
+            <span class="tank-threshold tank-start">25% start</span>
+          </div>
+          <div class="tank-controls">
+            <h3 id="tank-title">Tank simulation</h3>
+            <p>Lower the level to 25% to start the pump. The tank fills at 5 percentage points per second until the pump stops at 80%. A reading outside 0–100% or a failed supply latches a fault.</p>
+            <div class="tank-level">
+              <label for="tank-level">Water level</label>
+              <input id="tank-level" type="range" min="0" max="100" value="50">
+              <label for="tank-reading">Sensor reading (%)</label>
+              <input id="tank-reading" type="number" step="1" value="50" aria-describedby="tank-help">
+            </div>
+            <div class="tank-actions">
+              <label><input id="tank-auto" type="checkbox" checked> Automatic mode</label>
+              <label><input id="tank-supply" type="checkbox" checked> Supply available</label>
+              <button id="tank-acknowledge" type="button" disabled>Acknowledge fault</button>
+              <button id="tank-restart" type="button">Restart simulation</button>
+            </div>
+            <p class="tank-state"><span id="tank-current-level"></span><span id="tank-state" role="status"></span></p>
+            <p id="tank-help">Restore the supply and a valid sensor reading, then acknowledge the fault. The pump can start on a later scan if automatic mode is on and the level is at or below 25%.</p>
+          </div>
+        </section>
+        <div class="panes">
+          <div class="pane">
+            <div class="filebar"><label for="source">playground.rs</label><span>RUST INPUT</span></div>
+            <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">pub fn motor_control(start: bool, stop: bool, fault: bool) -&gt; bool {
+    start &amp;&amp; !stop &amp;&amp; !fault
+}
+</textarea>
+          </div>
+          <div class="pane">
+            <div class="filebar">
+              <label id="output-label" for="output">Generated source</label>
+              <button type="button" id="copy" disabled>Copy</button>
+            </div>
+            <textarea id="output" readonly spellcheck="false" wrap="off" placeholder="Generated source or a compiler diagnostic will appear here."></textarea>
+          </div>
+        </div>
+        <p class="status" id="status" role="status">JavaScript and WebAssembly are needed to run the playground.</p>
+      </div>
+      <p class="note" id="playground-note">The playground compiles edited Rust to PLC source. The tank simulation runs the bundled example in your browser. TIA Portal, PLCSIM and hardware behavior still need validation.</p>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <p class="eyebrow">02 / Run it locally</p>
+      <h2 id="install-title">Install OxidePLC</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Homebrew</h3>
+          <p>Build from the official tap on macOS.</p>
+          <div class="command">
+            <pre><code>brew install oxide-plc/tap/oxideplc</code></pre>
+            <button type="button" aria-label="Copy Homebrew command" hidden>Copy</button>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Cargo</h3>
+          <p>Install with Rust 1.95 or later.</p>
+          <div class="command">
+            <pre><code>cargo install oxideplc-cli --version 1.0.0-alpha.3 --locked</code></pre>
+            <button type="button" aria-label="Copy Cargo command" hidden>Copy</button>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Native download</h3>
+          <p>Choose Linux x64, Windows x64, or macOS ARM64. Verify the archive against <code>SHA256SUMS</code>, extract it, and add its folder to PATH.</p>
+          <a href="https://github.com/oxide-plc/oxide-plc/releases/tag/v1.0.0-alpha.3">Download 1.0.0-alpha.3 ↗</a>
+        </article>
+      </div>
+      <h3>VS Code extension</h3>
+      <p class="section-copy">Install the prerelease extension, then set the compiler path using the <a href="https://github.com/oxide-plc/oxide-plc/blob/main/docs/vscode.md">VS Code setup guide</a>.</p>
+      <div class="command cli">
+        <pre><code>code --install-extension oxide-plc.oxideplc --pre-release</code></pre>
+        <button type="button" aria-label="Copy VS Code extension install command" hidden>Copy</button>
+      </div>
+      <p class="section-copy">Check your installation.</p>
+      <div class="command cli">
+        <pre><code>oxideplc --version</code></pre>
+        <button type="button" aria-label="Copy version check command" hidden>Copy</button>
+      </div>
+      <p class="section-copy">Choose <strong>Motor start condition</strong> in the playground and save it as <code>motor.rs</code>. Run this command to generate SCL.</p>
+      <div class="command cli">
+        <pre><code>oxideplc build motor.rs --target s7-1500 --output motor.scl</code></pre>
+        <button type="button" aria-label="Copy example build command" hidden>Copy</button>
+      </div>
+      <p class="command-feedback" id="install-feedback" role="status"></p>
+      <a href="https://github.com/oxide-plc/oxide-plc/blob/main/docs/installation.md">Full installation guide ↗</a>
+    </section>
+
+    <section id="docs" aria-labelledby="docs-title">
+      <p class="eyebrow">03 / Learn more</p>
+      <h2 id="docs-title">Documentation</h2>
+      <div class="doc-links">
+        <a href="https://github.com/oxide-plc/oxide-plc/blob/main/README.md#from-rust-to-step-7--tia-portal"><strong>Rust to STEP 7</strong><span>Generate SCL and understand the TIA Portal workflow. ↗</span></a>
+        <a href="https://github.com/oxide-plc/oxide-plc/blob/main/docs/language-subset.md"><strong>Language subset</strong><span>See what Rust forms the compiler accepts. ↗</span></a>
+        <a href="https://github.com/oxide-plc/oxide-plc/blob/main/docs/cargo-integration.md"><strong>Cargo integration</strong><span>Generate PLC source from a Cargo project. ↗</span></a>
+        <a href="https://marketplace.visualstudio.com/items?itemName=oxide-plc.oxideplc"><strong>VS Code extension</strong><span>Install the editor extension from the Marketplace. ↗</span></a>
+      </div>
+      <a href="https://github.com/oxide-plc/oxide-plc/tree/main/docs">Browse all documentation ↗</a>
+    </section>
+  </main>
+  <footer class="shell">
+    <span>OxidePLC · Experimental compiler</span>
+    <a href="./LICENSE">Apache-2.0</a>
+    <a href="https://github.com/oxide-plc">GitHub organization ↗</a>
+  </footer>
+</body>
+</html>

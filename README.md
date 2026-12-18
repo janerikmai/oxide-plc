@@ -2,6 +2,9 @@
 
 **Compile bounded Rust into reviewable PLC source.**
 
+Try the [browser playground](https://oxide-plc.github.io/oxide-plc/) to generate
+SCL or Structured Text, or watch the tank controller run in the simulator.
+
 OxidePLC is an experimental compiler for a restricted subset of ordinary
 Rust. It checks source, lowers it into typed IR and emits readable Siemens SCL
 or scalar IEC Structured Text. Current version: **1.0.0-alpha.3**.

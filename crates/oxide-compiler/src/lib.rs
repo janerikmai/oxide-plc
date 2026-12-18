@@ -45,6 +45,18 @@ pub fn analyze(source: &str) -> Result<ir::Module, Diagnostic> {
             "source exceeds the 256 KiB limit",
         ));
     }
+    lower_on_host(source)
+}
+
+// The browser host runs this compiler in a Web Worker with an explicit WASM
+// stack reservation. wasm32-unknown-unknown does not provide Rust threads.
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
+fn lower_on_host(source: &str) -> Result<ir::Module, Diagnostic> {
+    frontend::lower(source)
+}
+
+#[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]
+fn lower_on_host(source: &str) -> Result<ir::Module, Diagnostic> {
     // syn's recursive AST parser exceeds Windows' default main-thread stack even
     // within our source budgets. Give every caller the same bounded worker stack.
     std::thread::scope(|scope| {
